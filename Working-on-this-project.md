@@ -1,15 +1,15 @@
 This project uses git submodules, so the correct way to get it is:
 
 ```bash
-git clone --recursive git@github.com:uhop/tape6.git
-cd tape6
+git clone --recursive git@github.com:uhop/tape-six.git
+cd tape-six
 ```
 
 For older versions of `git`:
 
 ```bash
-git clone git@github.com:uhop/tape6.git
-cd tape6
+git clone git@github.com:uhop/tape-six.git
+cd tape-six
 git submodule update --init --recursive
 ```
 
@@ -34,9 +34,9 @@ Even if we disregard for a moment CommonJS modules and consider just ES6 ones, m
 
 Alternatively, all dependent packages should be copied and served locally. Unfortunately, it doesn't solve the problem of libraries: if a library has dependencies, developers should know them recursively to copy and arrange properly. Likely a source code should be modified locally to accommodate the placement of referred dependencies. It breaks updating/upgrading that dependencies and introduces too much burden on developers.
 
-Of course, there are solutions specifically for browsers: `npm` + `webpack` + `babel` or similar toolchains. While they clearly work, they require a complicated setup, introduce even more dependencies with their hell: constant security warnings, updates, upgrades, deprecations, not supporting new versions of other tools, and so on. They make life hard for simple things. Like running a test.
+Of course, there are solutions specifically for browsers: `npm` + `webpack` + `babel` or similar toolchains. While they clearly work, they require a complicated setup, and introduce even more dependencies with their hell: constant security warnings, updates, upgrades, deprecations, not supporting new versions of other tools, and so on. They make life hard for simple things. Like running a test.
 
-Internally `tape6` uses files from `deep6`. I wanted `tape6` to be used in browsers without requiring transpilers, bundlers, or any other tools. That's why I decided to use a time-tested technique of git submodules. Yet, because I provide modules transpiled to CommonJS, so you don't have to do it, I have to transpile the dependency ([deep6](https://github.com/uhop/deep6)) selectively.
+Internally `tape-six` uses files from `deep6`. I wanted `tape-six` to be used in browsers without requiring transpilers, bundlers, or any other tools. That's why I decided to use a time-tested technique of git submodules. Yet, because I provide modules transpiled to CommonJS, so you don't have to do it, I have to transpile the dependency ([deep6](https://github.com/uhop/deep6)) selectively.
 
 So I decided to do the following:
 
