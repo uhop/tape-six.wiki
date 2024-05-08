@@ -19,5 +19,5 @@ node ./bin/tape6.js --flags FO
 Running `tape6-server`:
 
 ```bash
-node ./bin/tape6-server.js
+node ./bin/tape6-server.js --trace
 ```
