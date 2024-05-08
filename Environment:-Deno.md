@@ -30,5 +30,5 @@ deno run --allow-read --allow-hrtime --allow-env --allow-sys ./bin/tape6.js --fl
 Running `tape6-server`:
 
 ```bash
-deno run --allow-read --allow-env --allow-net ./bin/tape6-server.js
+deno run --allow-read --allow-env --allow-net ./bin/tape6-server.js --trace
 ```
