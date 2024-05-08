@@ -15,7 +15,7 @@ Don't forget to specify `--allow-all` so tests can be run, or individual permiss
 
 That are all permissions required to run `tape-six`. If your code does something extra, like writing files, using the network, and so on, don't forget to specify those permissions as well.
 
-If you are unclear about what permissions are required for your code please consult the documentation: [Deno's permissions](https://deno.land/manual/getting_started/permissions).
+If you are unclear about what permissions are required for your code please consult the documentation: [Deno's permissions](https://docs.deno.com/runtime/manual/basics/permissions).
 
 # Running utilities
 
