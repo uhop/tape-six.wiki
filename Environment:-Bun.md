@@ -21,5 +21,5 @@ bun ./bin/tape6.js --flags FO
 Running `tape6-server`:
 
 ```bash
-bun ./bin/tape6-server.js
+bun ./bin/tape6-server.js --trace
 ```
