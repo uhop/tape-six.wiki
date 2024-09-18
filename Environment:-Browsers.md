@@ -5,7 +5,7 @@ The `tape-six` tests can be run in a browser using a web server. A server can be
 Example:
 
 ```bash
-bun ./bin/tape6-server.js --trace
+node ./bin/tape6-server.js --trace
 # or
 tape6-server --trace
 ```
