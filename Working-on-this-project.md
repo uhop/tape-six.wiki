@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-next-line first-line-heading -->
 This project uses git submodules, so the correct way to get it is:
 
 ```bash

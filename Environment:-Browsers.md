@@ -1,3 +1,4 @@
+<!-- markdownlint-disable single-title no-bare-urls -->
 # Running tests
 
 The `tape-six` tests can be run in a browser using a web server. A server can be something like `nginx` or `Apache`. Or you can use `tape6-server` to serve a project directory as root. See other command line environments for how to run the server.
