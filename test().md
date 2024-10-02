@@ -5,6 +5,8 @@
 import test from 'tape-six';
 ```
 
+# Signatures
+
 This function registers a test suite. Available options:
 
 * `async test(name, options, testFn)` &mdash; registers a test suite to be executed asynchronously.
@@ -19,6 +21,8 @@ This function registers a test suite. Available options:
 * `test.asPromise(name, options, testPromiseFn)` &mdash; registers a test suite to be executed asynchronously
   using the callback-style API to notify that the test suite is finished.
   * The test function has a different signature: `testPromiseFn(tester, resolve, reject)`.
+
+# Arguments
 
 The arguments mentioned above are:
 
@@ -42,6 +46,8 @@ The arguments mentioned above are:
   * `testPromiseFn` &mdash; the test function to be executed. It will be called with the `tester` object
     and two callbacks: `resolve` and `reject` are modeled on the
     [Promise API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise). The result will be ignored.
+
+# Examples
 
 Given all that `test` and its helpers can be called like this:
 
