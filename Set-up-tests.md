@@ -31,6 +31,13 @@ Browser tests read the string of flags from a query parameter called `flags`.
 
 Example: `http://localhost:3000/?flags=FO`
 
+Additional flags used by the web application:
+
+* `S` id "show Stack". It used to show the stack of a failed test in the report. This setting can be
+  changed in the UI of the web application. It is used to define the initial state of the flag.
+* `C` is "show log". If it is set, the TAP reporter (see below) will duplicate the log of each test
+  in the browser console.
+
 ## `TAPE6_PAR`
 
 `TAPE6_PAR` is a number of parallel tests to run. The default is 0.
