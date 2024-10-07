@@ -36,8 +36,8 @@ Test files are directly executable with `node` or `deno` or `bun` or in a browse
 Yet for a superior developer experience, a number of utilities are available:
 
 * [tape6](./Utility-‐-tape6) for running tests.
-* [tape6-server](./Utility-‐-tape6-server) for serving files and running tests in a web server.
-* [tape6-runner](./Utility-‐-tape6-runner) for helping writing custom shell scripts.
+* [tape6-server](./Utility-‐-tape6‐server) for serving files and running tests in a web server.
+* [tape6-runner](./Utility-‐-tape6‐runner) for helping writing custom shell scripts.
 
 Check out the sister project: [tape-six-proc](https://www.npmjs.com/package/tape-six-proc) &mdash;
 it runs tests in separate processes.
