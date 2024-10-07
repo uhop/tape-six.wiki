@@ -75,8 +75,6 @@ the test harness.
 * `N` is "show assert Number". It controls if a assert number is shown in the report.
 * `M` is "Monochrome". It controls if colors can be used in console output.
   * Used only by the TAP reporter.
-* `J` is "use JSONL". It controls if JSONL reporter is used instead of the TAP reporter.
-  * Used only if `TAPE6_TAP` or `TAPE6_JSONL` are not set (see below).
 
 If a flag is capitalized, the corresponding setting is enabled, otherwise it is disabled. The default is
 no flags set.
@@ -99,6 +97,7 @@ Additional flags used by the web application:
   changed in the UI of the web application. It is used to define the initial state of the flag.
 * `C` is "show log". If it is set, the TAP reporter (see below) will duplicate the log of each test
   in the browser console.
+* `J` is "use JSONL". It controls if JSONL reporter is used instead of the TAP reporter.
 
 ### `TAPE6_PAR`
 
