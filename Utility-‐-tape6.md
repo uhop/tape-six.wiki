@@ -74,6 +74,9 @@ the test harness.
 * `O` is "fail Once". If a test fails, the testing is immediately stopped.
 * `N` is "show assert Number". It controls if a assert number is shown in the report.
 * `M` is "Monochrome". It controls if colors can be used in console output.
+  * Used only by the TAP reporter.
+* `J` is "use JSONL". It controls if JSONL reporter is used instead of the TAP reporter.
+  * Used only if `TAPE6_TAP` or `TAPE6_JSONL` are not set (see below).
 
 If a flag is capitalized, the corresponding setting is enabled, otherwise it is disabled. The default is
 no flags set.
@@ -146,6 +149,8 @@ TAPE6_JSONL=y node tests/test-general.js
 If no `TAPE6_TAP` or `TAPE6_JSONL` is set, the TTY reporter is used by default.
 
 Browser tests use a special web application to display the test results in the browser.
+If the web application is not used and the `J` flag is not set, the TAP reporter is used by default.
+Otherwise, the JSONL reporter is used.
 
 # Implementation details
 
