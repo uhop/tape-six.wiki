@@ -3,24 +3,26 @@
 
 `tape-six` tests are directly executable with [bun](https://bun.sh/).
 
-Example:
+Example (use one of):
 
 ```bash
 bun tests/manual/test-three-tests.js
+bun run tests/manual/test-three-tests.js
 ```
 
 # Running utilities
 
-Running `tape6`:
+Running `tape6` (use one of):
 
 ```bash
-bun ./bin/tape6.js --flags FO
+tape6-bun
+bun run `npx tape6 --self`
+bun run `npx tape6-runner bun`
 ```
-
-**Warning**: unfortunately it wouldn't run because as of this writing (5/8/2024) Bun does not implement `node:cluster`.
 
 Running `tape6-server`:
 
 ```bash
-bun ./bin/tape6-server.js --trace
+bun run `npx tape6-server --self` --trace
+bun run `npx tape6-runner server` --trace
 ```

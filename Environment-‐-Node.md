@@ -11,14 +11,19 @@ node tests/manual/test-three-tests.js
 
 # Running utilities
 
-Running `tape6`:
+Running `tape6` (use one of):
 
 ```bash
-node ./bin/tape6.js --flags FO
+tape6
+tape6-node
+node `npx tape6 --self`
+node `npx tape6-runner node`
 ```
 
-Running `tape6-server`:
+Running `tape6-server` (use one of):
 
 ```bash
-node ./bin/tape6-server.js --trace
+tape6-server --trace
+node `npx tape6-server --self` --trace
+node `npx tape6-runner server` --trace
 ```

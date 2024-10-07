@@ -20,16 +20,19 @@ If you are unclear about what permissions are required for your code please cons
 
 # Running utilities
 
-Running `tape6`:
+Running `tape6` (use one of):
 
 ```bash
-deno run --allow-read --allow-hrtime --allow-env --allow-sys ./bin/tape6.js --flags FO
+tape6-deno # doesn't work as of 10/6/2024
+deno run -A `npx tape6 --self`
+deno run -A `npx tape6-runner node`
 ```
 
-**Warning**: unfortunately it wouldn't run because as of this writing (5/8/2024) Deno does not implement `node:cluster`.
+**Warning:** `-A` allows everything. You may want to use the proper set of permissions.
 
 Running `tape6-server`:
 
 ```bash
-deno run --allow-read --allow-env --allow-net ./bin/tape6-server.js --trace
+deno run --allow-read --allow-env --allow-net `npx tape6-server --self` --trace
+deno run --allow-read --allow-env --allow-net `npx tape6-runner server` --trace
 ```

@@ -6,12 +6,20 @@ The `tape-six` tests can be run in a browser using a web server. A server can be
 Example:
 
 ```bash
-node ./bin/tape6-server.js --trace
-# or
 tape6-server --trace
 ```
 
-`tape6-server` will serve a web application that executes tests and shows results. Just navigate to (typical location): http://localhost:3000/
+See notes on how to run `tape6-server` in different environments:
+
+* [Node](./Environment-‐-Node)
+* [Bun](./Environment-‐-Bun)
+* [Deno](./Environment-‐-Deno)
+
+`tape6-server` will serve the web application that executes tests and shows results. Just navigate
+to (the typical location): http://localhost:3000/
+
+Don't forget to set up the `importmap` to specify paths used by your tests.
+See [Set-up tests](./Set-up-tests.md) for details.
 
 # Individual tests
 
@@ -26,7 +34,17 @@ Example of a shim located at [/tests/web/test-simple.html](https://github.com/uh
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tape-six tests</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "tape-six": "/node_modules/tape-six/index.js",
+          "tape-six/": "/node_modules/tape-six/src/"
+        }
+      }
+    </script>
     <script type="module" src="../manual/test-three-tests.js"></script>
+    <!-- <script type="module" src="/tests/test-sample.js"></script> -->
+    <!-- could be more tests scripts -->
   </head>
   <body>
     <h1>Tape-six tests</h1>
