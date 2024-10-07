@@ -193,3 +193,11 @@ Now you know why we need the `--self` flag.
 * [Node](./Environment-‐-Node)
 * [Bun](./Environment-‐-Bun)
 * [Deno](./Environment-‐-Deno)
+
+## Test environment
+
+All environments use [Worker](https://developer.mozilla.org/en-US/docs/Web/API/Worker) to run tests.
+Deno and Bun use standard web workers. Node uses [worker threads](https://nodejs.org/api/worker_threads.html).
+
+If you like to run tests in separate processes, consider using
+[tape-six-proc](https://www.npmjs.com/package/tape-six-proc), which is a companion package.
