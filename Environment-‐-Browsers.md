@@ -59,7 +59,7 @@ it can be reached at http://localhost:3000/tests/web/test-simple.html
 # Puppeteer
 
 Puppeteer is a browser automation library. It can be used to run individual tests in a browser using
-a command-line interface.
+a command-line interface. If you want to use it, you need to install Puppeteer.
 
 Example of a Puppeteer script for the previous test, which assumes that the server is running
 at `http://localhost:3000`:
