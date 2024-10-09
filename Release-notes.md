@@ -1,5 +1,7 @@
 # The current version: 1.x
 
+* 1.0.2 *Bugfix for Deno using the JSONL reporter.*
+* 1.0.1 *Technical release: added more links.*
 * 1.0.0 *The first official release.*
 * 0.12.3 *Technical release: exposed internal classes for external utilities.*
 * 0.12.2 *Fixed a minor serialization issue.*
