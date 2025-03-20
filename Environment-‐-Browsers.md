@@ -19,7 +19,7 @@ See notes on how to run `tape6-server` in different environments:
 to (the typical location): http://localhost:3000/
 
 Don't forget to set up the `importmap` to specify paths used by your tests.
-See [Set-up tests](./Set-up-tests.md) for details.
+See [Set-up tests](./Set-up-tests) for details.
 
 # Individual tests
 
