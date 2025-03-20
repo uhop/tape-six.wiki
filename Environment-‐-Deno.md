@@ -1,4 +1,5 @@
 <!-- markdownlint-disable single-title -->
+
 # Individual tests
 
 `tape-six` tests are directly executable with [deno](https://deno.land/).
@@ -11,8 +12,9 @@ deno run --allow-read --allow-hrtime tests/manual/test-three-tests.js
 
 Don't forget to specify `--allow-all` so tests can be run, or individual permissions:
 
-* `--allow-read` &mdash; so deno can read and load files from a file system, including JavaScript files.
-* `--allow-hrtime` &mdash; so tests can use a high-resolution timer. This permission is optional. No need to specify it if you don't care about the exact time spent on individual tests.
+- `--allow-read` &mdash; so deno can read and load files from a file system, including JavaScript files.
+- `--allow-hrtime` &mdash; so tests can use a high-resolution timer. This permission is optional. No need to specify it if you don't care about the exact time spent on individual tests.
+  - This permission is obsolete in Deno 2 &mdash; it always allowed.
 
 That are all permissions required to run `tape-six`. If your code does something extra, like writing files, using the network, and so on, don't forget to specify those permissions as well.
 

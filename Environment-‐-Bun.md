@@ -1,4 +1,5 @@
 <!-- markdownlint-disable single-title -->
+
 # Individual tests
 
 `tape-six` tests are directly executable with [bun](https://bun.sh/).

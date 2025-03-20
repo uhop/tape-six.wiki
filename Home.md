@@ -1,4 +1,5 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
+
 `tape-six` is a [TAP](https://en.wikipedia.org/wiki/Test_Anything_Protocol)-based library for unit tests.
 It is written in the modern JavaScript for the modern JavaScript and works in [Node](https://nodejs.org/),
 [Deno](https://deno.land/), [Bun](https://bun.sh/) and browsers.
@@ -26,7 +27,7 @@ test('Sample test', t => {
 
 # Writing tests
 
-To register a function as a test, use the [test()](./test()) function.
+To register a function as a test, use the [test()](<./test()>) function.
 
 That function is called with a tester object as the first argument. See [Tester](./Tester) for details.
 
@@ -35,9 +36,9 @@ That function is called with a tester object as the first argument. See [Tester]
 Test files are directly executable with `node` or `deno` or `bun` or in a browser.
 Yet for a superior developer experience, a number of utilities are available:
 
-* [tape6](./Utility-‐-tape6) for running tests.
-* [tape6-server](./Utility-‐-tape6‐server) for serving files and running tests in a web server.
-* [tape6-runner](./Utility-‐-tape6‐runner) for helping writing custom shell scripts.
+- [tape6](./Utility-‐-tape6) for running tests.
+- [tape6-server](./Utility-‐-tape6‐server) for serving files and running tests in a web server.
+- [tape6-runner](./Utility-‐-tape6‐runner) for helping writing custom shell scripts.
 
 Check out the sister project: [tape-six-proc](https://www.npmjs.com/package/tape-six-proc) &mdash;
 it runs tests in separate processes.
@@ -46,10 +47,10 @@ it runs tests in separate processes.
 
 `tape-six` is used in different environments:
 
-* [Node](./Environment-‐-Node)
-* [Deno](./Environment-‐-Deno)
-* [Bun](./Environment-‐-Bun)
-* [Browsers](./Environment-‐-Browsers)
+- [Node](./Environment-‐-Node)
+- [Deno](./Environment-‐-Deno)
+- [Bun](./Environment-‐-Bun)
+- [Browsers](./Environment-‐-Browsers)
 
 # Formalities
 
@@ -57,5 +58,5 @@ The project is distributed under the 3-clause BSD license.
 
 Other pertinent information:
 
-* [Release notes](./Release-notes).
-* [Working on this project](./Working-on-this-project).
+- [Release notes](./Release-notes).
+- [Working on this project](./Working-on-this-project).

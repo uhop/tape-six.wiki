@@ -1,84 +1,85 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
+
 `Tester` helps to do asserts and provides an interface between a test suite and the test harness.
 
 # Available tests
 
 The following methods are available (all `msg` arguments are optional):
 
-* Asserts:
-  * `pass(msg)` &mdash; asserts that the test passed.
-  * `fail(msg)` &mdash; asserts that the test failed.
-  * `ok(val, msg)` &mdash; asserts that `val` is truthy.
-    * `true()` &mdash; an alias of `ok()`.
-    * `assert()` &mdash; an alias of `ok()`.
-  * `notOk(val, msg)` &mdash; asserts that `val` is falsy.
-    * `false()` &mdash; an alias of `notOk()`.
-    * `notok()` &mdash; an alias of `notOk()`.
-  * `error(err, msg)` &mdash; asserts that `err` is falsy.
-    * `ifError()` &mdash; an alias of `error()`.
-    * `ifErr()` &mdash; an alias of `error()`.
-    * `iferror()` &mdash; an alias of `error()`.
-  * `strictEqual(a, b, msg)` &mdash; asserts that `a` and `b` are strictly equal.
-    * Strict equality is defined as `a === b`.
-    * `is()` &mdash; an alias of `strictEqual()`.
-    * `equal()` &mdash; an alias of `strictEqual()`.
-    * `isEqual()` &mdash; an alias of `strictEqual()`.
-    * `equals()` &mdash; an alias of `strictEqual()`.
-    * `strictEquals()` &mdash; an alias of `strictEqual()`.
-  * `notStrictEqual(a, b, msg)` &mdash; asserts that `a` and `b` are not strictly equal.
-    * `not()` &mdash; an alias of `notStrictEqual()`.
-    * `notEqual()` &mdash; an alias of `notStrictEqual()`.
-    * `notEquals()` &mdash; an alias of `notStrictEqual()`.
-    * `notStrictEquals()` &mdash; an alias of `notStrictEqual()`.
-    * `doesNotEqual()` &mdash; an alias of `notStrictEqual()`.
-    * `isUnequal()` &mdash; an alias of `notStrictEqual()`.
-  * `looseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are loosely equal.
-    * Loose equality is defined as `a == b`.
-    * `looseEquals()` &mdash; an alias of `looseEqual()`.
-  * `notLooseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are not loosely equal.
-    * `notLooseEquals()` &mdash; an alias of `notLooseEqual()`.
-  * `deepEqual(a, b, msg)` &mdash; asserts that `a` and `b` are deeply equal.
-    * Individual components of `a` and `b` are compared recursively using the strict equality.
-    * See [deep6's equal()](https://github.com/uhop/deep6/wiki/equal()) for details.
-    * `same()` &mdash; an alias of `deepEqual()`.
-    * `deepEquals()` &mdash; an alias of `deepEqual()`.
-    * `isEquivalent()` &mdash; an alias of `deepEqual()`.
-  * `notDeepEqual(a, b, msg)` &mdash; asserts that `a` and `b` are not deeply equal.
-    * `notSame()` &mdash; an alias of `notDeepEqual()`.
-    * `notDeepEquals()` &mdash; an alias of `notDeepEqual()`.
-    * `notEquivalent()` &mdash; an alias of `notDeepEqual()`.
-    * `notDeeply()` &mdash; an alias of `notDeepEqual()`.
-    * `isNotDeepEqual()` &mdash; an alias of `notDeepEqual()`.
-    * `isNotEquivalent()` &mdash; an alias of `notDeepEqual()`.
-  * `deepLooseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are deeply loosely equal.
-    * Individual components of `a` and `b` are compared recursively using the loose equality.
-  * `notDeepLooseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are not deeply loosely equal.
-  * `throws(fn, msg)` &mdash; asserts that `fn` throws.
-    * `fn` is called with no arguments in the global context.
-  * `doesNotThrow(fn, msg)` &mdash; asserts that `fn` does not throw.
-  * `matchString(string, regexp, msg)` &mdash; asserts that `string` matches `regexp`.
-  * `doesNotMatchString(string, regexp, msg)` &mdash; asserts that `string` does not match `regexp`.
-  * `match(a, b, msg)` &mdash; asserts that `a` matches `b`.
-    * See [deep6's match()](https://github.com/uhop/deep6/wiki/match()) for details.
-  * `doesNotMatch(a, b, msg)` &mdash; asserts that `a` does not match `b`.
-  * `rejects(promise, msg)` &mdash; asserts that `promise` rejects.
-    * This is an asynchronous method. It is likely to be waited for.
-    * `doesNotResolve()` &mdash; an alias of `rejects()`.
-  * `resolves(promise, msg)` &mdash; asserts that `promise` resolves.
-    * This is an asynchronous method. It is likely to be waited for.
-    * `doesNotReject()` &mdash; an alias of `resolves()`.
-* Embedded test suites (all of them are asynchronous and should be waited for):
-  * `test(name, options, testFn)` &mdash; runs a test suite asynchronously. See `test()` above.
-  * `skip(name, options, testFn)` &mdash; skips a test suite asynchronously. See `test.skip()` above.
-  * `todo(name, options, testFn)` &mdash; runs a provisional test suite asynchronously. See `test.todo()` above.
-  * `asPromise(name, options, testPromiseFn)` &mdash; runs a test suite asynchronously. See `test.asPromise()` above.
-* Miscellaneous:
-  * `any` &mdash; returns the `any` object. It can be used in deep equivalency asserts to match any value.
+- Asserts:
+  - `pass(msg)` &mdash; asserts that the test passed.
+  - `fail(msg)` &mdash; asserts that the test failed.
+  - `ok(val, msg)` &mdash; asserts that `val` is truthy.
+    - `true()` &mdash; an alias of `ok()`.
+    - `assert()` &mdash; an alias of `ok()`.
+  - `notOk(val, msg)` &mdash; asserts that `val` is falsy.
+    - `false()` &mdash; an alias of `notOk()`.
+    - `notok()` &mdash; an alias of `notOk()`.
+  - `error(err, msg)` &mdash; asserts that `err` is falsy.
+    - `ifError()` &mdash; an alias of `error()`.
+    - `ifErr()` &mdash; an alias of `error()`.
+    - `iferror()` &mdash; an alias of `error()`.
+  - `strictEqual(a, b, msg)` &mdash; asserts that `a` and `b` are strictly equal.
+    - Strict equality is defined as `a === b`.
+    - `is()` &mdash; an alias of `strictEqual()`.
+    - `equal()` &mdash; an alias of `strictEqual()`.
+    - `isEqual()` &mdash; an alias of `strictEqual()`.
+    - `equals()` &mdash; an alias of `strictEqual()`.
+    - `strictEquals()` &mdash; an alias of `strictEqual()`.
+  - `notStrictEqual(a, b, msg)` &mdash; asserts that `a` and `b` are not strictly equal.
+    - `not()` &mdash; an alias of `notStrictEqual()`.
+    - `notEqual()` &mdash; an alias of `notStrictEqual()`.
+    - `notEquals()` &mdash; an alias of `notStrictEqual()`.
+    - `notStrictEquals()` &mdash; an alias of `notStrictEqual()`.
+    - `doesNotEqual()` &mdash; an alias of `notStrictEqual()`.
+    - `isUnequal()` &mdash; an alias of `notStrictEqual()`.
+  - `looseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are loosely equal.
+    - Loose equality is defined as `a == b`.
+    - `looseEquals()` &mdash; an alias of `looseEqual()`.
+  - `notLooseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are not loosely equal.
+    - `notLooseEquals()` &mdash; an alias of `notLooseEqual()`.
+  - `deepEqual(a, b, msg)` &mdash; asserts that `a` and `b` are deeply equal.
+    - Individual components of `a` and `b` are compared recursively using the strict equality.
+    - See [deep6's equal()](<https://github.com/uhop/deep6/wiki/equal()>) for details.
+    - `same()` &mdash; an alias of `deepEqual()`.
+    - `deepEquals()` &mdash; an alias of `deepEqual()`.
+    - `isEquivalent()` &mdash; an alias of `deepEqual()`.
+  - `notDeepEqual(a, b, msg)` &mdash; asserts that `a` and `b` are not deeply equal.
+    - `notSame()` &mdash; an alias of `notDeepEqual()`.
+    - `notDeepEquals()` &mdash; an alias of `notDeepEqual()`.
+    - `notEquivalent()` &mdash; an alias of `notDeepEqual()`.
+    - `notDeeply()` &mdash; an alias of `notDeepEqual()`.
+    - `isNotDeepEqual()` &mdash; an alias of `notDeepEqual()`.
+    - `isNotEquivalent()` &mdash; an alias of `notDeepEqual()`.
+  - `deepLooseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are deeply loosely equal.
+    - Individual components of `a` and `b` are compared recursively using the loose equality.
+  - `notDeepLooseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are not deeply loosely equal.
+  - `throws(fn, msg)` &mdash; asserts that `fn` throws.
+    - `fn` is called with no arguments in the global context.
+  - `doesNotThrow(fn, msg)` &mdash; asserts that `fn` does not throw.
+  - `matchString(string, regexp, msg)` &mdash; asserts that `string` matches `regexp`.
+  - `doesNotMatchString(string, regexp, msg)` &mdash; asserts that `string` does not match `regexp`.
+  - `match(a, b, msg)` &mdash; asserts that `a` matches `b`.
+    - See [deep6's match()](<https://github.com/uhop/deep6/wiki/match()>) for details.
+  - `doesNotMatch(a, b, msg)` &mdash; asserts that `a` does not match `b`.
+  - `rejects(promise, msg)` &mdash; asserts that `promise` rejects.
+    - This is an asynchronous method. It is likely to be waited for.
+    - `doesNotResolve()` &mdash; an alias of `rejects()`.
+  - `resolves(promise, msg)` &mdash; asserts that `promise` resolves.
+    - This is an asynchronous method. It is likely to be waited for.
+    - `doesNotReject()` &mdash; an alias of `resolves()`.
+- Embedded test suites (all of them are asynchronous and should be waited for):
+  - `test(name, options, testFn)` &mdash; runs a test suite asynchronously. See `test()` above.
+  - `skip(name, options, testFn)` &mdash; skips a test suite asynchronously. See `test.skip()` above.
+  - `todo(name, options, testFn)` &mdash; runs a provisional test suite asynchronously. See `test.todo()` above.
+  - `asPromise(name, options, testPromiseFn)` &mdash; runs a test suite asynchronously. See `test.asPromise()` above.
+- Miscellaneous:
+  - `any` &mdash; returns the `any` object. It can be used in deep equivalency asserts to match any value.
     See [deep6's any](https://github.com/uhop/deep6/wiki/any) for details.
-  * `plan(n)` &mdash; sets the number of tests in the test suite. Rarely used.
-  * `comment(msg)` &mdash; sends a comment to the test harness. Rarely used.
-  * `skipTest(...args, msg)` &mdash; skips the current test yet sends a message to the test harness.
-  * `bailOut(msg)` &mdash; stops the test suite and sends a message to the test harness.
+  - `plan(n)` &mdash; sets the number of tests in the test suite. Rarely used.
+  - `comment(msg)` &mdash; sends a comment to the test harness. Rarely used.
+  - `skipTest(...args, msg)` &mdash; skips the current test yet sends a message to the test harness.
+  - `bailOut(msg)` &mdash; stops the test suite and sends a message to the test harness.
 
 In all cases, the `msg` message is optional. If it is not provided, some suitable generic message will be used.
 

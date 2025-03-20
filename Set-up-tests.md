@@ -21,9 +21,7 @@ Example of `tape6.json` or the `tape6` section of `package.json`:
 
 ```json
 {
-  "tests": [
-    "/tests/test-*.*js"
-  ],
+  "tests": ["/tests/test-*.*js"],
   "importmap": {
     "imports": {
       "tape-six": "../index.js",
