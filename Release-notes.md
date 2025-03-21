@@ -1,5 +1,8 @@
 # The current version: 1.x
 
+- 1.1.0 _Added TypeScript support._
+- 1.0.4 _Bugfix for platform-specific tests, old platforms, minor updates to accommodate Deno 2, updated dev deps._
+- 1.0.3 _Minor update to accommodate changes in Bun and updated dev deps._
 - 1.0.2 _Bugfix for Deno using the JSONL reporter._
 - 1.0.1 _Technical release: added more links._
 - 1.0.0 _The first official release._
