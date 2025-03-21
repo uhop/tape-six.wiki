@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.1.1 _Technical re-release with the missing `index.d.ts` file._
 - 1.1.0 _Added TypeScript support._
 - 1.0.4 _Bugfix for platform-specific tests, old platforms, minor updates to accommodate Deno 2, updated dev deps._
 - 1.0.3 _Minor update to accommodate changes in Bun and updated dev deps._
