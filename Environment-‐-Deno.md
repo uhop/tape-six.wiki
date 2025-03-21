@@ -26,8 +26,6 @@ Running `tape6` (use one of):
 
 ```bash
 tape6-deno
-
-# workarounds for older (1.x) versions of Deno:
 deno run -A `npx tape6 --self`
 deno run -A `npx tape6-runner node`
 ```
