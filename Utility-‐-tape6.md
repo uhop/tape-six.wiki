@@ -73,7 +73,7 @@ the test harness.
 - `B` is "show Banner". It controls if the highly visible banner is shown in the report.
 - `D` is "show Data". It controls if the data of a failed test is shown in the report.
 - `O` is "fail Once". If a test fails, the testing is immediately stopped.
-- `N` is "show assert Number". It controls if a assert number is shown in the report.
+- `N` is "show assert Number". It controls if an assert number is shown in the report.
 - `M` is "Monochrome". It controls if colors can be used in console output.
   - Used only by the TAP reporter.
 
@@ -114,7 +114,7 @@ Example:
 ```js
 TAPE6_PAR=2 tape6
 // the same as:
-// tape6 --parallel 2
+// tape6 --par 2
 ```
 
 ### `TAPE6_TAP`
