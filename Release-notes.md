@@ -1,5 +1,7 @@
 # The current version: 1.x
 
+- 1.3.0 _Bugfixes, updated dependencies, new feature: proxied console calls._
+- 1.2.0 _Updated dependencies + added an optional prefix for JSON lines._
 - 1.1.2 _Updated dependencies._
 - 1.1.1 _Technical re-release with the missing `index.d.ts` file._
 - 1.1.0 _Added TypeScript support._
