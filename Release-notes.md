@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.3.5 _Minor improvements, better docs._
 - 1.3.4 _Minor bugfixes and improvements._
 - 1.3.3 _Added a way to hide console/streams output, better support for file tests, better TTY formatting._
 - 1.3.2 _Internal refactoring (capture console calls), updated dependencies._
@@ -14,6 +15,9 @@
 - 1.0.2 _Bugfix for Deno using the JSONL reporter._
 - 1.0.1 _Technical release: added more links._
 - 1.0.0 _The first official release._
+
+# 0.x releases
+
 - 0.12.3 _Technical release: exposed internal classes for external utilities._
 - 0.12.2 _Fixed a minor serialization issue._
 - 0.12.1 _Minor Deno-related refactoring, fixed the way tests are triggered._
