@@ -50,6 +50,34 @@ To register a function as a test, use the [test()](<./test()>) function. That fu
 
 If your tests require callbacks (streams, events, callback-based APIs), you can use `test.asPromise()` helper. A test function is called with three arguments: a tester object, `resolve()` and `reject()` functions.
 
+# Configuring your project
+
+TLDR version &mdash; add to your `package.json`:
+
+```jsonc
+{
+  // ...
+  "scripts": {
+    "test": "tape6 --flags FO",
+    "start": "tape6-server --trace"
+  }
+  // ...
+  "tape6": {
+    "tests": ["/tests/test-*.*js"],
+    "importmap": {
+      "imports": {
+        "tape-six": "/node_modules/tape-six/index.js",
+        "tape-six/": "/node_modules/tape-six/src/",
+        "my-package": "/index.js",
+        "my-package/": "/src/"
+      }
+    }
+  }
+}
+```
+
+For more details, see [Set-up tests](./Set-up-tests).
+
 # Available utilities
 
 Test files are directly executable with Node, Bun, Deno or in a browser.

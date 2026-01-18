@@ -58,3 +58,33 @@ Any JavaScript files can be used as test files. It includes files with the follo
 All modern runtimes (Node, Bun, Deno) support running TypeScript files directly without transpilation. It includes files with `.ts`, `.cts`, `.mts` extensions. Browsers cannot handle TypeScript files directly.
 
 Browsers can support HTML files, which can be loaded in an `iframe`. Otherwise they can load JavaScript files as ES modules. CommonJS modules are not supported.
+
+# Running tests
+
+When tests are properly configured, they can be run using the following commands (a snippet from `package.json`):
+
+```json
+{
+  "scripts": {
+    "test": "tape6 --flags FO",
+    "test:node": "tape6-node --flags FO",
+    "test:bun": "tape6-bun --flags FO",
+    "test:deno": "tape6-deno --flags FO",
+    "test:deno-alt": "deno run --allow-read --allow-env --allow-run `tape6-runner main` --flags FO",
+    "test:server": "tape6-server --trace"
+  }
+}
+```
+
+The scripts above allow running tests in different environments. `test:deno-alt` shows how to specify detailed permissions for Deno. They can be used like that:
+
+```bash
+npm test              # Node
+npm run test          # Node
+npm run test:node     # Node
+npm run test:bun      # Bun
+npm run test:deno     # Deno
+npm run test:deno-alt # Deno
+```
+
+`npm run test:server` starts a server that serves tests and the `tape6` web application for browsers. You can navigate to the shown URL (by default `http://localhost:3000`) or use a script based on tools like [Puppeteer](https://pptr.dev/) or  [Playwright](https://playwright.dev/). An example script for Puppeteer can be found in [Environment: Browsers](./Environment-‐-Browsers).
