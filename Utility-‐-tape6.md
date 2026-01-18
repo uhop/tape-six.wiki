@@ -56,8 +56,7 @@ The flags can be one of the following:
 - `--self` &mdash; prints its path to `stdout` and quits. It is used for scripting to avoid
   some problems with particular runtime environments.
 
-All other arguments are treated as test files. If files are specified they are used as tests. Otherwise,
-the tests are taken from the configuration. See [Set-up tests](./Set-up-tests) for details.
+All other arguments are treated as test files. If files are specified they are used as tests. Otherwise, the tests are taken from the configuration. See [Set-up tests](./Set-up-tests) for details.
 
 ## Environment variables
 
@@ -66,7 +65,7 @@ the test harness.
 
 ### `TAPE6_FLAGS`
 
-`TAPE6_FLAGS` is a string of options, each of which can be one of the following:
+`TAPE6_FLAGS` is a string of options as characters, each of which can be one of the following:
 
 - `F` is "Failures only". Only failed tests are shown in the report.
 - `T` is "show Time". It controls if the time taken to run the test is shown in the report.
@@ -76,9 +75,10 @@ the test harness.
 - `N` is "show assert Number". It controls if an assert number is shown in the report.
 - `M` is "Monochrome". It controls if colors can be used in console output.
   - Used only by the TAP reporter.
+- `C` is "don't Capture Console". By default, console output is captured and shown in the report. If you want to disable it, e.g., you capture logging separately, set this flag.
+- `H` is "Hide streams". By default, streams and console output are shown in the report. If you want to disable it, set this flag.
 
-If a flag is capitalized, the corresponding setting is enabled, otherwise it is disabled. The default is
-no flags set.
+If a flag is capitalized, the corresponding setting is enabled, otherwise it is disabled. The default is no flags set.
 
 Example:
 
@@ -96,7 +96,7 @@ Additional flags used by the web application:
 
 - `S` id "show Stack". It used to show the stack of a failed test in the report. This setting can be
   changed in the UI of the web application. It is used to define the initial state of the flag.
-- `C` is "show log". If it is set, the TAP reporter (see below) will duplicate the log of each test
+- `L` is "show Log". If it is set, the TAP reporter (see below) will duplicate the log of each test
   in the browser console.
 - `J` is "use JSONL". It controls if JSONL reporter is used instead of the TAP reporter.
 
@@ -180,13 +180,14 @@ npm run test:bun
 npm run test:deno
 ```
 
-**Warning:** As of 10/6/2024 Deno doesn't run the test harness as expected. The workaround is to set it up
-like that:
+## Deno
+
+If you want to specify detailed permissions, use `deno run ...` variant instead:
 
 ```json
 {
   "scripts": {
-    "test:deno": "deno run -A `npx tape6 --self` --flags FO"
+    "test:deno": "deno run --allow-read --allow-env --allow-net `npx tape6 --self` --flags FO"
   }
 }
 ```

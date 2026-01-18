@@ -4,6 +4,23 @@
 It is written in the modern JavaScript for the modern JavaScript and works in [Node](https://nodejs.org/),
 [Deno](https://deno.land/), [Bun](https://bun.sh/) and browsers.
 
+Major features:
+
+- ES and CommonJS modules are fully supported.
+- Supports Node, Bun and Deno.
+- Supports browsers.
+- TypeScript support:
+  - Runs TypeScript code with modern versions of Node, Bun and Deno without transpilation.
+  - TS bindings are included.
+- Test files can be run directly.
+  - They can be debugged without any transpilation.
+    - Your code is not obfuscated by the test harness.
+  - You can include console output to trace execution.
+- You control how much information should be shown when tests are run.
+  - For example, you can skip output for passing tests, which don't need your attention.
+- You can run tests in parallel to speed up test execution.
+- Many more features...
+
 It uses a familiar API for unit testing and supports browser-based and command-line testing,
 debugging and visualizing results.
 
@@ -18,6 +35,8 @@ Example:
 
 ```js
 import test from 'tape-six';
+// CommonJS:
+// const {test} = require('tape-six');
 
 test('Sample test', t => {
   t.ok(1 < 2, '1 is less than 2');
@@ -27,9 +46,9 @@ test('Sample test', t => {
 
 # Writing tests
 
-To register a function as a test, use the [test()](<./test()>) function.
+To register a function as a test, use the [test()](<./test()>) function. That function is called with a tester object as the first argument. See [Tester](./Tester) for details. The test function can be synchronous or asynchronous.
 
-That function is called with a tester object as the first argument. See [Tester](./Tester) for details.
+If your tests require callbacks (streams, events, callback-based APIs), you can use `test.asPromise()` helper. A test function is called with three arguments: a tester object, `resolve()` and `reject()` functions.
 
 # Available utilities
 
@@ -37,6 +56,10 @@ Test files are directly executable with `node` or `deno` or `bun` or in a browse
 Yet for a superior developer experience, a number of utilities are available:
 
 - [tape6](./Utility-‐-tape6) for running tests.
+  - `tape6-node` for running tests in Node.js.
+  - `tape6-bun` for running tests in Bun.
+  - `tape6-deno` for running tests in Deno.
+  - Otherwise `tape6` will detect the environment and use the appropriate runner.
 - [tape6-server](./Utility-‐-tape6‐server) for serving files and running tests in a web server.
 - [tape6-runner](./Utility-‐-tape6‐runner) for helping writing custom shell scripts.
 
@@ -48,8 +71,8 @@ it runs tests in separate processes.
 `tape-six` is used in different environments:
 
 - [Node](./Environment-‐-Node)
-- [Deno](./Environment-‐-Deno)
 - [Bun](./Environment-‐-Bun)
+- [Deno](./Environment-‐-Deno)
 - [Browsers](./Environment-‐-Browsers)
 
 # Formalities

@@ -50,3 +50,11 @@ Example of `tape6` section of `package.json` with tests for different environmen
   }
 }
 ```
+
+## Types of test files
+
+Any JavaScript files can be used as test files. It includes files with the following extensions: `.js`, `.cjs`, `.mjs`.
+
+All modern runtimes (Node, Bun, Deno) support running TypeScript files directly without transpilation. It includes files with `.ts`, `.cts`, `.mts` extensions. Browsers cannot handle TypeScript files directly.
+
+Browsers can support HTML files, which can be loaded in an `iframe`. Otherwise they can load JavaScript files as ES modules. CommonJS modules are not supported.

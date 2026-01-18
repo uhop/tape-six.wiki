@@ -2,7 +2,7 @@
 
 # Running tests
 
-The `tape-six` tests can be run in a browser using a web server. A server can be something like `nginx` or `Apache`. Or you can use `tape6-server` to serve a project directory as root. See other command line environments for how to run the server.
+The `tape-six` tests can be run in a browser using a web server. A server can be something like `nginx` or `Apache`. Or you can use `tape6-server` to serve your project directory as a root. See other command line environments for how to run the server.
 
 Example:
 
@@ -54,8 +54,12 @@ Example of a shim located at [/tests/web/test-simple.html](https://github.com/uh
 </html>
 ```
 
-The results can be viewed in the browser console. If you used `localhost:3000` as the host,
-it can be reached at http://localhost:3000/tests/web/test-simple.html
+If you used `localhost:3000` as the host, it can be reached at http://localhost:3000/tests/web/test-simple.html
+
+Running HTML files is fully supported, but it doesn't show the results on the web page.
+Use the console tab of your browser to view the results.
+
+HTML files can be included in the configuration together with JavaScript/TypeScript files, but only for browser environments.
 
 # Puppeteer
 
