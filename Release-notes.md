@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.3.3 _Added a way to hide console/streams output, better support for file tests, better TTY formatting._
 - 1.3.2 _Internal refactoring (capture console calls), updated dependencies._
 - 1.3.1 _Bugfix for web browser using JSONL reporter._
 - 1.3.0 _Bugfixes, updated dependencies, new feature: proxied console calls._
