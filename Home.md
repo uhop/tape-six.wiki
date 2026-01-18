@@ -52,7 +52,7 @@ If your tests require callbacks (streams, events, callback-based APIs), you can 
 
 # Available utilities
 
-Test files are directly executable with `node` or `deno` or `bun` or in a browser.
+Test files are directly executable with Node, Bun, Deno or in a browser.
 Yet for a superior developer experience, a number of utilities are available:
 
 - [tape6](./Utility-‐-tape6) for running tests.
@@ -62,6 +62,8 @@ Yet for a superior developer experience, a number of utilities are available:
   - Otherwise `tape6` will detect the environment and use the appropriate runner.
 - [tape6-server](./Utility-‐-tape6‐server) for serving files and running tests in a web server.
 - [tape6-runner](./Utility-‐-tape6‐runner) for helping writing custom shell scripts.
+
+Test output can be controlled by flags. See [Supported flags](./Supported-flags) for details.
 
 Check out the sister project: [tape-six-proc](https://www.npmjs.com/package/tape-six-proc) &mdash;
 it runs tests in separate processes.
