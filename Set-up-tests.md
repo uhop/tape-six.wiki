@@ -14,11 +14,11 @@ To determine what tests to run and how to access them the test harness uses the 
 
 When the configuration snippet is found, it is used to configure the test harness:
 
-1. A type-related subsection is read. It can be one of the following: `node`, `deno`, `bun`, or `browser`
-   depending on the type of the test harness. It is a list of test patterns.
-2. A `tests` subsection is read. It is a list of test patterns. It is added to the list of patterns
-   retrieved previously.
-3. A browser reads the `importmap` section. It is used to configure the browser test harness.
+1. We start with an empty list of patterns.
+2. A type-related subsection is read. It can be one of the following: `node`, `deno`, `bun`, or `browser` depending on the type of the test harness. If present, it is added to the list of patterns.
+3. If the type is not `browser`, a `cli` subsection is read. If it is present, it is added to the list of patterns.
+4. A `tests` subsection is read. If it is present, it is added to the list of patterns.
+5. A browser reads the `importmap` section. It is used to configure the browser test harness.
 
 `importmap` is the standard import map used in browser tests.
 See [importmap](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) for more details.
