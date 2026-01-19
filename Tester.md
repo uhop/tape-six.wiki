@@ -80,6 +80,22 @@ The following methods are available (all `msg` arguments are optional):
   - `comment(msg)` &mdash; sends a comment to the test harness. Rarely used.
   - `skipTest(...args, msg)` &mdash; skips the current test yet sends a message to the test harness.
   - `bailOut(msg)` &mdash; stops the test suite and sends a message to the test harness.
+- Evaluators:
+  - `OK(condition, msg, options)` &mdash; a high-level helper for evaluating simple expressions. It takes a code snippet as a string and returns a code snippet as a string that checks the condition when evaluated with `eval()`.
+    - _Available since 1.4.0._
+    - Arguments:
+      - `condition` is a simple JavaScript expression (a code snippet) as a string.
+      - `msg` is a string that describes the condition.
+      - `options` is an object that can contain additional options. Right now the only supported option is `self` &mdash; a string that represents the name of the tester object. Default: `"t"`.
+    - Return value: a code as a string that checks the condition when evaluated with `eval()`.
+    - Supported signatures:
+      - `OK(condition)`
+      - `OK(condition, msg)`
+      - `OK(condition, msg, options)`
+      - `OK(condition, options)`
+    - If `msg` is not provided, `condition` will be used.
+    - Aliases: `TRUE()`, `ASSERT()`.
+    - If fails, it provides a dictionary of all top-level variables in the `condition` and their values helping to see what went wrong.
 
 In all cases, the `msg` message is optional. If it is not provided, some suitable generic message will be used.
 
@@ -95,5 +111,25 @@ test('Sample test', async t => {
   t.ok(manager, 'the manager is retrieved');
   t.equal(manager.first, 'Jane', 'the manager is Jane');
   t.deepEqual(manager.employees, ['Bob Smith'], 'Jane manages only Bob Smith');
+});
+```
+
+Examples on using `OK()` (AKA `TRUE()`, AKA `ASSERT()`):
+
+```js
+test('Use OK()', t => {
+  const a = 1, b = 2, c = 'three';
+  eval(t.OK('a + b + c === "3three"'));
+  // when the condition fails we'll see:
+  // actual: {"a":1,"b":2,"c":"three"}
+  eval(t.OK('a + (b + c) === "12three"'));
+});
+
+test('Use ASSERT() with custom tester name', tester => {
+  const a = 1, b = 2, c = 'three';
+  eval(tester.ASSERT('a + b + c === "3three"', {self: 'tester'}));
+
+  // lets log the evaluated code to inspect it:
+  console.log(tester.ASSERT('a + b + c === "3three"', {self: 'tester'}));
 });
 ```
