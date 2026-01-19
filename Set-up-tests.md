@@ -4,7 +4,13 @@ To determine what tests to run and how to access them the test harness uses the 
 
 1. In the current directory it tries to read `tape6.json` file.
 2. If it is not present, it tries to read `tape6` section of `package.json` file.
-3. Otherwise it assumes the default value: `{"tests": ["/tests/test-*.*js"]}`.
+3. Otherwise it assumes the default value:
+   ```json
+   {
+     "tests": ["/tests/test-*.js", "/tests/test-*.mjs"],
+     "cli": ["/tests/test-*.cjs"]
+   }
+   ```
 
 When the configuration snippet is found, it is used to configure the test harness:
 
