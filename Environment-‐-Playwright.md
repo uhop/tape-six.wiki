@@ -1,0 +1,1 @@
+This environment is based on [Environment - browsers](./Environment-‐-Browsers). Read it first to learn how to run a server and write tests.
