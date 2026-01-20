@@ -104,6 +104,8 @@ it runs tests in separate processes.
 - [Bun](./Environment-‐-Bun)
 - [Deno](./Environment-‐-Deno)
 - [Browsers](./Environment-‐-Browsers)
+  - [Playwright](./Environment-‐-Playwright)
+  - [Puppeteer](./Environment-‐-Puppeteer)
 
 # Formalities
 
