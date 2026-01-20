@@ -61,49 +61,10 @@ Use the console tab of your browser to view the results.
 
 HTML files can be included in the configuration together with JavaScript/TypeScript files, but only for browser environments.
 
-# Puppeteer
+# Browser automation
 
-Puppeteer is a browser automation library. It can be used to run individual tests in a browser using
-a command-line interface. If you want to use it, you need to install Puppeteer.
+Browser automation can be used to run individual tests in a browser using a command-line interface.
+You can find example scripts in the following environments:
 
-Example of a Puppeteer script for the previous test, which assumes that the server is running
-at `http://localhost:3000`:
-
-```js
-import process from 'node:process';
-import puppeteer from 'puppeteer';
-
-const main = async () => {
-  const browser = await puppeteer.launch({
-    headless: true,
-    args: ['--no-sandbox']
-  });
-  const page = await browser.newPage();
-
-  page.on('console', msg =>
-    console[typeof console[msg.type()] == 'function' ? msg.type() : 'log'](msg.text())
-  );
-  page.on('error', e => console.error(e));
-
-  await page.exposeFunction('__tape6_reportResults', async text => {
-    await browser.close();
-    switch (text) {
-      case 'success':
-        process.exit(0);
-        break;
-      case 'failure':
-        process.exit(1);
-        break;
-    }
-  });
-
-  await page.goto('http://localhost:3000/tests/web/test-simple.html?flags=M');
-};
-
-main().then(
-  () => console.log('Done.'),
-  error => console.error('ERROR:', error)
-);
-```
-
-Running the above script with Node will produce results in the console.
+- [Playwright](./Environment-‐-Playwright)
+- [Puppeteer](./Environment-‐-Puppeteer)
