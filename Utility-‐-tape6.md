@@ -58,6 +58,32 @@ The flags can be one of the following:
 
 All other arguments are treated as test files. If files are specified they are used as tests. Otherwise, the tests are taken from the configuration. See [Set-up tests](./Set-up-tests) for details.
 
+## Examples
+
+Running all configured tests:
+
+```bash
+npm test
+```
+
+Running an individual test:
+
+```bash
+npm test -- tests/test-general.js
+```
+
+Running specific files:
+
+```bash
+npm test -- tests/test-general.js tests/test-async.js
+```
+
+Running specific tests using a glob pattern:
+
+```bash
+npm test -- tests/web/test-*.js
+```
+
 ## Environment variables
 
 `tape6` supports environment variables starting with `TAPE6_` to configure certain aspects of
