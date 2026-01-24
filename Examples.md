@@ -113,3 +113,11 @@ directly.
 The other case for a test runner is when we want to run tests in a special environment with
 some convenience features. For example, we can use a test runner to run tests in
 a browser environment. See [Environment: browsers](./Environment-‐-Browsers) for more details.
+
+If we start a bundled test server `tape6-server` and navigate to `http://localhost:3000/web-app/?q=/tests/manual/test-demo.js` we'll get it running in a browser:
+
+![Demo - browser 1](./images/demo-browser1.png)
+
+_(Note that we renamed the file to `test-demo.js` because unlike Node, Bun and Deno, browsers
+cannot run TypeScript directly. But our test file can be run as JavaScript because
+it doesn't include any TypeScript-specific features like explicit types.)_
