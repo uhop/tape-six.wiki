@@ -4,6 +4,8 @@
 It is written in the modern JavaScript for the modern JavaScript and works in [Node](https://nodejs.org/),
 [Deno](https://deno.land/), [Bun](https://bun.sh/) and browsers.
 
+See [Examples](./Examples.md).
+
 Major features:
 
 - ES and CommonJS modules are fully supported.
