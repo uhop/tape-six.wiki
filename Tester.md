@@ -83,6 +83,7 @@ The following methods are available (all `msg` arguments are optional):
 - Evaluators:
   - `OK(condition, msg, options)` &mdash; a high-level helper for evaluating simple expressions. It takes a code snippet as a string and returns a code snippet as a string that checks the condition when evaluated with `eval()`.
     - _Available since 1.4.0._
+    - Aliases: `TRUE()`, `ASSERT()`.
     - Arguments:
       - `condition` is a simple JavaScript expression (a code snippet) as a string.
       - `msg` is a string that describes the condition.
@@ -94,7 +95,6 @@ The following methods are available (all `msg` arguments are optional):
       - `OK(condition, msg, options)`
       - `OK(condition, options)`
     - If `msg` is not provided, `condition` will be used.
-    - Aliases: `TRUE()`, `ASSERT()`.
     - If fails, it provides a dictionary of all top-level variables in the `condition` and their values helping to see what went wrong.
 
 In all cases, the `msg` message is optional. If it is not provided, some suitable generic message will be used.
