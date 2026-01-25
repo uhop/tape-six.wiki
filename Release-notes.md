@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.4.5 _Internal: added flags support for custom test runners._
 - 1.4.4 _Refreshed the lock file._
 - 1.4.3 _Updated dev dependencies + a minor bugfix._
 - 1.4.2 _Improved documentation._
