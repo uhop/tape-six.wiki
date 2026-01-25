@@ -93,4 +93,4 @@ npm run test:deno     # Deno
 npm run test:deno-alt # Deno
 ```
 
-`npm run test:server` starts a server that serves tests and the `tape6` web application for browsers. You can navigate to the shown URL (by default `http://localhost:3000`) or use a script based on tools like [Puppeteer](https://pptr.dev/) or  [Playwright](https://playwright.dev/). An example script for Puppeteer can be found in [Environment: Browsers](./Environment-‐-Browsers).
+`npm run test:server` starts a server that serves tests and the `tape6` web application for browsers. You can navigate to the shown URL (by default `http://localhost:3000`) or use a script based on tools like [Puppeteer](https://pptr.dev/) or [Playwright](https://playwright.dev/). An example script for Puppeteer can be found in [Environment: Browsers](./Environment-‐-Browsers).

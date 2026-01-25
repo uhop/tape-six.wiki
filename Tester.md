@@ -118,7 +118,9 @@ Examples on using `OK()` (AKA `TRUE()`, AKA `ASSERT()`):
 
 ```js
 test('Use OK()', t => {
-  const a = 1, b = 2, c = 'three';
+  const a = 1,
+    b = 2,
+    c = 'three';
   eval(t.OK('a + b + c === "3three"'));
   // when the condition fails we'll see:
   // actual: {"a":1,"b":2,"c":"three"}
@@ -126,7 +128,9 @@ test('Use OK()', t => {
 });
 
 test('Use ASSERT() with custom tester name', tester => {
-  const a = 1, b = 2, c = 'three';
+  const a = 1,
+    b = 2,
+    c = 'three';
   eval(tester.ASSERT('a + b + c === "3three"', {self: 'tester'}));
 
   // lets log the evaluated code to inspect it:
