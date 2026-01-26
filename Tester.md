@@ -128,6 +128,8 @@ test('Use OK()', t => {
 });
 
 test('Use ASSERT() with custom tester name', tester => {
+  // in this example we use a custom tester name "tester" instead of the default "t"
+  // it should be supplied as an option in the call (see below)
   const a = 1,
     b = 2,
     c = 'three';
