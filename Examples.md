@@ -2,6 +2,8 @@
 
 Let's assume that we work with a single test file (we'll use TypeScript in this example):
 
+<!-- prettier-ignore-start -->
+
 ```ts
 // import test from 'tape-six';
 import test from '../../index.js';
@@ -14,6 +16,8 @@ test('demo', t => {
   eval(t.OK('a + b + c === 6')); // error
 });
 ```
+
+<!-- prettier-ignore-end -->
 
 The test has four assertions. The first assertion is a simple truth check, the second assertion checks if the product of two numbers is equal to some constant, the third assertion checks if an array is equal to another array with a wildcard value, and the fourth assertion evaluates an expression.
 
