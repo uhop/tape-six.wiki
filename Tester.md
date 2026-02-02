@@ -2,6 +2,10 @@
 
 `Tester` helps to do asserts and provides an interface between a test suite and the test harness.
 
+# Available properties
+
+- `signal` &mdash; a signal to cancel asynchronous operations. It is aborted when the test is stopped.
+
 # Available tests
 
 The following methods are available (all `msg` arguments are optional):
@@ -90,9 +94,7 @@ The following methods are available (all `msg` arguments are optional):
       - `options` is an object that can contain additional options. Right now the only supported option is `self` &mdash; a string that represents the name of the tester object. Default: `"t"`.
     - Return value: a code as a string that checks the condition when evaluated with `eval()`.
     - Supported signatures:
-      - `OK(condition)`
-      - `OK(condition, msg)`
-      - `OK(condition, msg, options)`
+      - `OK(condition[, msg[, options]])`
       - `OK(condition, options)`
     - If `msg` is not provided, `condition` will be used.
     - If fails, it provides a dictionary of all top-level variables in the `condition` and their values helping to see what went wrong.
