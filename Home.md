@@ -21,6 +21,7 @@ Major features:
 - You control how much information should be shown when tests are run.
   - For example, you can skip output for passing tests, which don't need your attention.
 - You can run tests in parallel to speed up test execution.
+- You can use [AssertionError](https://nodejs.org/api/assert.html#class-assertassertionerror) and assertion libraries based on it like [node:assert](https://nodejs.org/api/assert.html) and [chai](https://www.chaijs.com/).
 - Many more features...
 
 It uses a familiar API for unit testing and supports browser-based and command-line testing,
@@ -45,6 +46,21 @@ test('Sample test', t => {
   t.deepEqual([1], [1], '[1] is equal to [1]');
 });
 ```
+
+The same example using `chai` assertions:
+
+```js
+import test from 'tape-six';
+import {assert, expect} from 'chai';
+
+test('Sample test', t => {
+  // two different styles
+  expect(1).to.be.lessThan(2);
+  assert.deepEqual([1], [1], '[1] is equal to [1]');
+});
+```
+
+See [3rd-party assertion libraries](./3rd‐party-assertion-libraries) to learn more.
 
 # Writing tests
 
