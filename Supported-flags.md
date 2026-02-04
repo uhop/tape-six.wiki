@@ -14,13 +14,18 @@ The following flags are available:
 - `C` is "don't Capture Console". By default, console output is captured and shown in the report. If you want to disable it, e.g., you capture logging separately, set this flag.
 - `H` is "Hide streams". By default, streams and console output are shown in the report. If you want to disable it, set this flag.
 
-For command-line tests, you can set the flags using the `TAPE6_FLAGS` environment variable.
-
-Example:
+Utilities like `tape6`, `tape6-bun`, `tape6-node`, `tape6-deno` take flags using `--flags` option:
 
 ```bash
 # show only failures
 # stop at the first error
+tape6 --flags FO tests/test-general.js
+```
+
+When you run individual test files and want to change defaults,
+you can set the flags using the `TAPE6_FLAGS` environment variable:
+
+```bash
 TAPE6_FLAGS=FO node tests/test-general.js
 ```
 

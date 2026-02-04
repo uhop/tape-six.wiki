@@ -22,6 +22,14 @@ to (the typical location): http://localhost:3000/
 Don't forget to set up the `importmap` to specify paths used by your tests.
 See [Set-up tests](./Set-up-tests) for details.
 
+# Supported search parameters
+
+- `?flags=FO` &mdash; a way to supply flags to the test runner. See [supported flags](./Supported-flags).
+  - Supports multiple parameters, e.g., `?flags=FO&flags=M`.
+- `?par=5` &mdash; a way to specify the number of parallel tests to run. Default: `1`.
+- `?q=/tests/test-general.js` &mdash; a way to specify a test file to run. Default: whatever is specified in the configuration. See [set-up tests](./Set-up-tests).
+  - Supports multiple parameters to specify multiple test files.
+
 # Individual tests
 
 Individual tests can be run using a shim HTML and a web server (e.g., `tape6-server`).

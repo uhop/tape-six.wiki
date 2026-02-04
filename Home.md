@@ -68,9 +68,21 @@ To register a function as a test, use the [test()](<./test()>) function. That fu
 
 If your tests require callbacks (streams, events, callback-based APIs), you can use `test.asPromise()` helper. A test function is called with three arguments: a tester object, `resolve()` and `reject()` functions.
 
+`tape-six` supports set-up and tear-down hooks that run regardless of test outcome. Read all about it in [before and after hooks](./Before-and-after-hooks).
+
+The test files are directly runnable.
+
+If for some reason you want to split your tests into multiple files, yet run them as one file,
+it is possible: just `import` other test files into some "main" file.
+It will still be directly runnable.
+
+When you run test files directly all tests in them run sequentially. Obviously it doesn't
+scale well if you have a lot of tests (you should!). In this case `tape6` utility helps
+run tests in parallel.
+
 # Configuring your project
 
-TLDR version &mdash; add to your `package.json`:
+TL;DR version &mdash; add to your `package.json`:
 
 ```jsonc
 {
@@ -94,7 +106,7 @@ TLDR version &mdash; add to your `package.json`:
 }
 ```
 
-For more details, see [Set-up tests](./Set-up-tests).
+For more details, see [set-up tests](./Set-up-tests).
 
 # Available utilities
 

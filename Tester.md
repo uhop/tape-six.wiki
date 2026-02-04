@@ -4,7 +4,9 @@
 
 # Available properties
 
-- `signal` &mdash; a signal to cancel asynchronous operations. It is aborted when the test is stopped.
+- `signal` &mdash; a signal ([AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal)) to cancel asynchronous operations.
+  - It is triggered when the test is stopped or timed out.
+  - It is useful to control potentially run-away asynchronous operations.
 
 # Available tests
 
@@ -98,6 +100,13 @@ The following methods are available (all `msg` arguments are optional):
       - `OK(condition, options)`
     - If `msg` is not provided, `condition` will be used.
     - If fails, it provides a dictionary of all top-level variables in the `condition` and their values helping to see what went wrong.
+- Hooks (see [before and after hooks](./Before-and-after-hooks) for more information):
+  - `beforeEach(fn)` &mdash; a function that is called before each test in the current scope.
+  - `afterEach(fn)` &mdash; a function that is called after each test in the current scope.
+  - `beforeAll(fn)` &mdash; a function that is called before all tests in the current scope.
+  - `afterAll(fn)` &mdash; a function that is called after all tests in the current scope.
+  - `before(fn)` &mdash; an alias for `beforeAll(fn)`.
+  - `after(fn)` &mdash; an alias for `afterAll(fn)`.
 
 In all cases, the `msg` message is optional. If it is not provided, some suitable generic message will be used.
 

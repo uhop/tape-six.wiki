@@ -33,32 +33,49 @@ This function registers a test suite. Available options:
     - The `reject` function is used to notify that the test suite is finished with an error.
       - The error passed to `reject()` will be reported as a failure.
 
+All three arguments (`name`, `options`, `testFn` or `testPromiseFn`) are optional and can be used in any order (they are recognized by their types).
+
 # Arguments
 
 The arguments mentioned above are:
 
 - `name` &mdash; the optional name of the test suite. If not provided, it will be set to the name of the test function or `'(anonymous)'`.
 - `options` &mdash; the optional options object. Available options:
-  - `skip` &mdash; if `true`, the test suite will be skipped.
-  - `todo` &mdash; if `true`, the test suite will be marked as work in progress.
   - `name` &mdash; the optional name of the test suite. If not provided, it will be set to the name of the test function or `'(anonymous)'`.
     - Can be overridden by the `name` argument.
+  - `testFn` &mdash; the optional test function to be executed (see below).
+    - Can be overridden by the `testFn` argument.
+  - `skip` &mdash; if `true`, the test suite will be skipped.
+  - `todo` &mdash; if `true`, the test suite will be marked as work in progress.
   - `timeout` &mdash; the optional timeout in milliseconds. It is used for asynchronous tests.
     - If the timeout is exceeded, the test suite will be marked as failed.
     - **Important:** JavaScript does not provide a generic way to cancel asynchronous operations.
-      When the timeout is exceeded, `tape6` will stop waiting for the test to finish,
-      but it will continue running in the background.
+      When the timeout is exceeded, `tape6` will use `signal` property of the tester object
+      to indicate that the test should be cancelled. See [Tester](./Tester) for more details.
     - The default: no timeout.
-  - `testFn` &mdash; the optional test function to be executed (see below).
-    - Can be overridden by the `testFn` argument.
-  - `testPromiseFn` &mdash; the optional callback-based test function to be executed.
-    - Can be overridden by the `testPromiseFn` argument.
+  - Hooks (see below for details):
+    - `beforeAll` &mdash; a function to be executed before all tests in the suite.
+    - `afterAll` &mdash; a function to be executed after all tests in the suite.
+    - `beforeEach` &mdash; a function to be executed before each test in the suite.
+    - `afterEach` &mdash; a function to be executed after each test in the suite.
+    - `before` &mdash; an alias for `beforeAll`.
+      - If both are set, `beforeAll` will be executed before `before`.
+    - `after` &mdash; an alias for `afterAll`.
+      - If both are set, `afterAll` will be executed after `after`.
 - `testFn` &mdash; a test function to be executed. It will be called with the `tester` object.
   The result will be ignored.
   - This function can be synchronous or asynchronous.
 - `testPromiseFn` &mdash; a callback-based test function to be executed (see below). It will be called with the `tester` object and two callbacks: `resolve` and `reject` modeled on the [Promise API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise).
   - Value supplied to `resolve()` will be ignored.
   - Value supplied to `reject()` will be used as the error message.
+
+All hooks are functions with no arguments returning `void` or a `Promise<void>`:
+
+```ts
+() => void | Promise<void>;
+```
+
+Read more on hooks and their use in [before and after hooks](./Before-and-after-hooks).
 
 # Examples
 
@@ -114,3 +131,41 @@ test.asPromise('foo3', (t, resolve, reject) => {
   stream.on('error', error => reject(error));
 });
 ```
+
+# Embedded tests
+
+The canonical way to embed tests is to use the `test` method of the tester object:
+
+```js
+test('top', async t => {
+  t.pass();
+  await t.test('nested #1', async t => {
+    t.pass();
+  });
+  await t.test('nested #2', async t => {
+    t.pass();
+    await t.test('even more nested', async t => {
+      t.pass();
+    });
+  });
+});
+```
+
+Yet it is also possible to use the `test` function:
+
+```js
+test('top', async t => {
+  t.pass();
+  await test('nested #1', async t => {
+    t.pass();
+  });
+  await test('nested #2', async t => {
+    t.pass();
+    await test('even more nested', async t => {
+      t.pass();
+    });
+  });
+});
+```
+
+The same goes for other similar methods like `skip()`, `todo()` and `asPromise()`.
