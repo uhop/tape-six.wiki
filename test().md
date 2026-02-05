@@ -169,3 +169,122 @@ test('top', async t => {
 ```
 
 The same goes for other similar methods like `skip()`, `todo()` and `asPromise()`.
+
+# Asynchronous tests
+
+`test()` registers a test that will be executed asynchronously later.
+It returns a promise that resolves when the test is completed.
+Generally tests will be executed in the order of their registration in the file.
+In most cases there is no need to wait for the test to complete unless
+you want to analyze the results of the test.
+
+The situation is totally different for embedded tests because it may affect the order of execution.
+
+Let's start with a simple synchronous test:
+
+```ts
+test('foo', t => {
+  t.pass();
+});
+```
+
+As you can see we don't mark our test as asynchronous and everything works as expected.
+
+Now let's add an asynchronous embeddedtest:
+
+```ts
+test('bar', t => {
+  t.pass('pass #1');
+  t.test('nested', t => {
+    t.pass('nested pass');
+  });
+  t.pass('pass #2');
+});
+```
+
+Now if we run the test the result will be not exactly what we expected:
+
+```text
+○ bar
+  ✓ pass #1 - 0.856ms
+  ✓ pass #2 - 0.041ms
+  ○ nested
+    ✓ nested pass - 0.05ms
+  ✓ nested  1  0  - 0.157ms
+✓ bar  3  0  - 1.877ms
+```
+
+You can see that the order of execution is not what we expected:
+`nested` should be executed before `pass #2` yet we can clearly see
+that it is executed after `pass #2`.
+
+If we make this test more elaborate:
+
+```ts
+test('bar', t => {
+  t.pass('pass #1');
+  t.test('nested #1', t => {
+    t.pass('nested #1 pass');
+  });
+  t.pass('pass #2');
+  t.test('nested #2', t => {
+    t.pass('nested #2 pass');
+  });
+  t.pass('pass #3');
+});
+```
+
+The result will be:
+
+```text
+○ bar
+  ✓ pass #1 - 0.894ms
+  ✓ pass #2 - 0.051ms
+  ✓ pass #3 - 0.011ms
+  ○ nested #1
+    ✓ nested #1 pass - 0.059ms
+  ✓ nested #1  1  0  - 0.169ms
+  ○ nested #2
+    ✓ nested #2 pass - 0.048ms
+  ✓ nested #2  1  0  - 0.116ms
+✓ bar  5  0  - 2.217ms
+```
+
+As you can see all "synchronous" checks are executed before any asynchronous tests.
+All asynchronous tests are executed at the end of an outer test in the order of their declaration.
+The outer test (`bar`) didn't finish untill all embedded tests are executed.
+Every embedded test has waited for the previous test, if any, to finish.
+
+Most probably it is not what you expected. How to fix it? Use `async` and `await` properly:
+
+```ts
+test('bar', async t => {
+  t.pass('pass #1');
+  await t.test('nested #1', t => {
+    t.pass('nested #1 pass');
+  });
+  t.pass('pass #2');
+  await t.test('nested #2', t => {
+    t.pass('nested #2 pass');
+  });
+  t.pass('pass #3');
+});
+```
+
+The result:
+
+```text
+○ bar
+  ✓ pass #1 - 0.866ms
+  ○ nested #1
+    ✓ nested #1 pass - 0.077ms
+  ✓ nested #1  1  0  - 0.375ms
+  ✓ pass #2 - 0.561ms
+  ○ nested #2
+    ✓ nested #2 pass - 0.039ms
+  ✓ nested #2  1  0  - 0.123ms
+  ✓ pass #3 - 0.187ms
+✓ bar  5  0  - 2.156ms
+```
+
+Now this is what we really wanted.
