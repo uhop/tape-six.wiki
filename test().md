@@ -11,6 +11,10 @@ import test from 'tape-six';
 // const {default: test} = require('tape-six');
 ```
 
+In order to help porting tests from other frameworks, `test()` function
+is aliased as `suite()`, `describe()` and `it()`. The aliases are exported
+from the package.
+
 # Signatures
 
 This function registers a test suite. Available options:

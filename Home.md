@@ -62,6 +62,9 @@ test('Sample test', t => {
 
 See [3rd-party assertion libraries](./3rd‐party-assertion-libraries) to learn more.
 
+In order to help porting tests from other frameworks, [test()](<./test()>) function
+is aliased as `suite()`, `describe()` and `it()`.
+
 # Writing tests
 
 To register a function as a test, use the [test()](<./test()>) function. That function is called with a tester object as the first argument. See [Tester](./Tester) for details. The test function can be synchronous or asynchronous.
