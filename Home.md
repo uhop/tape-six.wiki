@@ -109,6 +109,8 @@ TL;DR version &mdash; add to your `package.json`:
 }
 ```
 
+(You want to add `tape6-server` only if you plan to run browser-based tests).
+
 For more details, see [set-up tests](./Set-up-tests).
 
 # Available utilities
@@ -121,6 +123,7 @@ Yet for a superior developer experience, a number of utilities are available:
   - `tape6-bun` for running tests in Bun.
   - `tape6-deno` for running tests in Deno.
   - Otherwise `tape6` will detect the environment and use the appropriate runner.
+  - `tape6-seq` for running tests in sequence without spinning off threads.
 - [tape6-server](./Utility-‐-tape6‐server) for serving files and running tests in a web server.
 - [tape6-runner](./Utility-‐-tape6‐runner) for helping writing custom shell scripts.
 

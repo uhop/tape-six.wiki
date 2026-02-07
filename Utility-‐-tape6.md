@@ -1,6 +1,14 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
 
-The main utility of the package is `tape6`.
+The main utility of the package is `tape6`. It runs individual files using separate threads.
+
+There are companion utilities that can be very useful as well:
+
+- `tape6-seq` &mdash; an in-process sequential test runner described below.
+  - Can be faster than `tape6` because no need to spin up a thread.
+  - Doesn't run tests in parallel so global updates do not affect other tests.
+- `tape6-proc` &mdash; a process-based test runner available as a separate package [tape-six-proc](https://www.npmjs.com/package/tape-six-proc).
+  - Useful when your tests modify globals that can affect other tests when they are running in parallel.
 
 # Usage
 
@@ -199,3 +207,22 @@ Deno and Bun use standard web workers. Node uses [worker threads](https://nodejs
 
 If you like to run tests in separate processes, consider using
 [tape-six-proc](https://www.npmjs.com/package/tape-six-proc), which is a companion package.
+
+# `tape6-seq`
+
+`tape6-seq` is an in-process sequential test runner. It runs tests one by one in the same process.
+This can be faster than `tape6` because no need to spin up a thread. It doesn't run tests in parallel so global updates do not affect other tests.
+
+It supports the same options and configuration as `tape6`.
+
+By default, `tape6-seq` runs using Node. If you want to run it with Bun or Deno, use the following commands:
+
+```jsonc
+// a fragment of package.json
+{
+  "scripts": {
+    "test:seq:bun": "bun run `npx tape6-seq --self` --flags FO",
+    "test:seq:deno": "deno run -A `npx tape6-seq --self` --flags FO"
+  }
+}
+```
