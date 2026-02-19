@@ -6,6 +6,8 @@ It is written in the modern JavaScript for the modern JavaScript and works in [N
 
 See [Examples](./Examples).
 
+For AI assistants: see [llms.txt](https://raw.githubusercontent.com/uhop/tape-six/master/llms.txt) and [llms-full.txt](https://raw.githubusercontent.com/uhop/tape-six/master/llms-full.txt) for LLM-optimized documentation.
+
 Major features:
 
 - ES and CommonJS modules are fully supported.
