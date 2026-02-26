@@ -10,6 +10,7 @@ For AI assistants: see [llms.txt](https://raw.githubusercontent.com/uhop/tape-si
 
 Major features:
 
+- **Zero runtime dependencies.**
 - ES and CommonJS modules are fully supported.
 - Supports Node, Bun and Deno.
 - Supports browsers.
@@ -23,8 +24,9 @@ Major features:
 - You control how much information should be shown when tests are run.
   - For example, you can skip output for passing tests, which don't need your attention.
 - You can run tests in parallel to speed up test execution.
+- Before/after hooks (`beforeAll`, `afterAll`, `beforeEach`, `afterEach`) for set-up and tear-down.
+- `signal` property on the tester for cancelling pending async operations on timeout or bail-out.
 - You can use [AssertionError](https://nodejs.org/api/assert.html#class-assertassertionerror) and assertion libraries based on it like [node:assert](https://nodejs.org/api/assert.html) and [chai](https://www.chaijs.com/).
-- Many more features...
 
 It uses a familiar API for unit testing and supports browser-based and command-line testing,
 debugging and visualizing results.
