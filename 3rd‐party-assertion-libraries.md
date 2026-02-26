@@ -17,6 +17,33 @@ Popular libraries based on `AssertionError` include:
 
 This support helps porting tests from other test frameworks to `tape-six`.
 
+# Quick reference: Chai → tape-six
+
+Chai's `expect`/`should`/`assert` styles all throw `AssertionError`, so they work inside `tape-six` tests as-is. You can also replace them with native `t.*` assertions:
+
+| Chai | tape-six equivalent |
+|---|---|
+| `expect(a).to.equal(b)` | `t.equal(a, b)` or keep `expect` |
+| `expect(a).to.deep.equal(b)` | `t.deepEqual(a, b)` or keep `expect` |
+| `expect(a).to.be.ok` | `t.ok(a)` or keep `expect` |
+| `expect(fn).to.throw()` | `t.throws(fn)` or keep `expect` |
+| `assert.equal(a, b)` | `t.equal(a, b)` or keep `assert` |
+| `assert.deepEqual(a, b)` | `t.deepEqual(a, b)` or keep `assert` |
+
+You can mix both styles in the same test:
+
+```js
+import {describe, it} from 'tape-six';
+import {expect} from 'chai';
+
+describe('mixed assertions', () => {
+  it('uses both', t => {
+    expect(1).to.be.lessThan(2);      // Chai — caught automatically
+    t.equal(1 + 1, 2);                // tape-six native
+  });
+});
+```
+
 # Notable differences
 
 There are some differences between native `tape-six` assertions and assertions based on throwing errors. Here are the most notable ones:

@@ -16,11 +16,13 @@ There are two types of hooks:
 
 These functions are available as:
 
-- Top-level standalone functions.
-- Instance methods on [test()](<./test()>).
-- Instance methods on [Tester](./Tester) objects used as arguments for test functions.
+- Top-level standalone functions exported from `tape-six`.
+- Instance methods on [test()](<./test()>): `test.beforeAll()`, `test.before()`, etc.
+- Instance methods on [Tester](./Tester) objects: `t.beforeAll()`, `t.before()`, etc.
 
 Additionally these names are used as properties for test options (see [test()](<./test()>)).
+
+When called inside a test body, the top-level hook functions automatically delegate to the current tester. This means `beforeEach(fn)` inside a test body is equivalent to `t.beforeEach(fn)`. Using `t.beforeEach()` directly is still the preferred way because it makes the delegation explicit. The top-level form is convenient when porting tests from frameworks like Mocha or Jest.
 
 # Examples for nested tests
 
@@ -66,7 +68,8 @@ log: global afterAll
 
 As you can see, global hooks run only for top-level tests, not for nested ones.
 
-Let's define hooks for nested tests at the top-level test:
+Let's define hooks for nested tests at the top-level test.
+The preferred way is to use `t.` methods:
 
 ```ts
 import {test, beforeAll, afterAll, beforeEach, afterEach} from 'tape-six';
@@ -127,6 +130,36 @@ Highlights:
 - Like before no global hooks run for nested tests.
 
 We can nest tests as deep as we like but at every scope we should define hooks if we want to run them.
+
+Since top-level hook functions auto-delegate to the current tester when called inside a test body, the following produces the same result:
+
+```ts
+import {test, beforeAll, afterAll, beforeEach, afterEach} from 'tape-six';
+
+beforeAll(() => console.log('global beforeAll'));
+afterAll(() => console.log('global afterAll'));
+
+beforeEach(() => console.log('global beforeEach'));
+afterEach(() => console.log('global afterEach'));
+
+test('top level', async t => {
+  beforeAll(() => console.log('top-level beforeAll'));
+  afterAll(() => console.log('top-level afterAll'));
+
+  beforeEach(() => console.log('top-level beforeEach'));
+  afterEach(() => console.log('top-level afterEach'));
+
+  t.pass();
+  await t.test('nested #1', async t => {
+    t.pass();
+  });
+  await t.test('nested #2', async t => {
+    t.pass();
+  });
+});
+```
+
+Using `t.beforeAll()`, `t.afterAll()`, etc. is still preferred because it makes the scope explicit. The top-level form is convenient for porting tests from Mocha or Jest where `before()`/`after()` are globals.
 
 # Examples of reusing hooks
 

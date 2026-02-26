@@ -15,6 +15,8 @@ In order to help porting tests from other frameworks, `test()` function
 is aliased as `suite()`, `describe()` and `it()`. The aliases are exported
 from the package.
 
+When called inside a test body, `test()` and its aliases automatically delegate to the current tester's `t.test()` method. The same applies to `test.skip()`, `test.todo()`, and `test.asPromise()`. This means you can use top-level functions at any nesting level and they will do the right thing. Using `t.test()` directly is still the preferred way because it makes the delegation explicit.
+
 # Signatures
 
 This function registers a test suite. Available options:
@@ -138,7 +140,7 @@ test.asPromise('foo3', (t, resolve, reject) => {
 
 # Embedded tests
 
-The canonical way to embed tests is to use the `test` method of the tester object:
+The preferred way to embed tests is to use the `test` method of the tester object:
 
 ```js
 test('top', async t => {
@@ -155,7 +157,7 @@ test('top', async t => {
 });
 ```
 
-Yet it is also possible to use the `test` function:
+Since top-level `test()` (and its aliases `describe()`, `it()`, `suite()`) automatically delegate to the current tester when called inside a test body, the following is equivalent:
 
 ```js
 test('top', async t => {
@@ -172,7 +174,9 @@ test('top', async t => {
 });
 ```
 
-The same goes for other similar methods like `skip()`, `todo()` and `asPromise()`.
+Using `t.test()` is preferred because it makes the delegation explicit. The top-level form is convenient when porting tests from frameworks like Mocha or Jest that use `describe()`/`it()` without a tester object.
+
+The same delegation applies to `test.skip()`, `test.todo()`, and `test.asPromise()`.
 
 # Asynchronous tests
 
@@ -194,7 +198,7 @@ test('foo', t => {
 
 As you can see we don't mark our test as asynchronous and everything works as expected.
 
-Now let's add an asynchronous embeddedtest:
+Now let's add an asynchronous embedded test:
 
 ```ts
 test('bar', t => {

@@ -65,7 +65,7 @@ test('Sample test', t => {
 See [3rd-party assertion libraries](./3rd‐party-assertion-libraries) to learn more.
 
 In order to help porting tests from other frameworks, [test()](<./test()>) function
-is aliased as `suite()`, `describe()` and `it()`.
+is aliased as `suite()`, `describe()` and `it()`. When called inside a test body, these top-level functions automatically delegate to the current tester (see [test()](<./test()>) for details). Using `t.test()` directly is still preferred because it makes the delegation explicit.
 
 # Writing tests
 
@@ -73,7 +73,7 @@ To register a function as a test, use the [test()](<./test()>) function. That fu
 
 If your tests require callbacks (streams, events, callback-based APIs), you can use `test.asPromise()` helper. A test function is called with three arguments: a tester object, `resolve()` and `reject()` functions.
 
-`tape-six` supports set-up and tear-down hooks that run regardless of test outcome. Read all about it in [before and after hooks](./Before-and-after-hooks).
+`tape-six` supports set-up and tear-down hooks that run regardless of test outcome. Like `test()` and its aliases, the top-level hook functions (`beforeAll`, `afterAll`, `beforeEach`, `afterEach` and their `before`/`after` aliases) auto-delegate to the current tester when called inside a test body. Using `t.beforeAll()`, etc. is still preferred. Read all about it in [before and after hooks](./Before-and-after-hooks).
 
 The test files are directly runnable.
 

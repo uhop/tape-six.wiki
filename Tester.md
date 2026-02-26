@@ -81,6 +81,7 @@ The following methods are available (all `msg` arguments are optional):
   - `skip(name, options, testFn)` &mdash; skips a test suite asynchronously. See `test.skip()` above.
   - `todo(name, options, testFn)` &mdash; runs a provisional test suite asynchronously. See `test.todo()` above.
   - `asPromise(name, options, testPromiseFn)` &mdash; runs a test suite asynchronously. See `test.asPromise()` above.
+  - Note: the top-level `test()` and its aliases (`describe()`, `it()`, `suite()`) auto-delegate to `t.test()` when called inside a test body. Using `t.test()` directly is preferred.
 - Miscellaneous:
   - `any` &mdash; returns the `any` object. It can be used in deep equivalency asserts to match any value.
     See [deep6's any](https://github.com/uhop/deep6/wiki/any) for details.
@@ -110,6 +111,7 @@ The following methods are available (all `msg` arguments are optional):
   - `afterAll(fn)` &mdash; a function that is called after all tests in the current scope.
   - `before(fn)` &mdash; an alias for `beforeAll(fn)`.
   - `after(fn)` &mdash; an alias for `afterAll(fn)`.
+  - Note: the top-level hook functions auto-delegate to the current tester when called inside a test body. Using `t.beforeAll()`, etc. is preferred.
 
 In all cases, the `msg` message is optional. If it is not provided, some suitable generic message will be used.
 
