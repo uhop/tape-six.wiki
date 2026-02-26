@@ -21,14 +21,14 @@ This support helps porting tests from other test frameworks to `tape-six`.
 
 Chai's `expect`/`should`/`assert` styles all throw `AssertionError`, so they work inside `tape-six` tests as-is. You can also replace them with native `t.*` assertions:
 
-| Chai | tape-six equivalent |
-|---|---|
-| `expect(a).to.equal(b)` | `t.equal(a, b)` or keep `expect` |
+| Chai                         | tape-six equivalent                  |
+| ---------------------------- | ------------------------------------ |
+| `expect(a).to.equal(b)`      | `t.equal(a, b)` or keep `expect`     |
 | `expect(a).to.deep.equal(b)` | `t.deepEqual(a, b)` or keep `expect` |
-| `expect(a).to.be.ok` | `t.ok(a)` or keep `expect` |
-| `expect(fn).to.throw()` | `t.throws(fn)` or keep `expect` |
-| `assert.equal(a, b)` | `t.equal(a, b)` or keep `assert` |
-| `assert.deepEqual(a, b)` | `t.deepEqual(a, b)` or keep `assert` |
+| `expect(a).to.be.ok`         | `t.ok(a)` or keep `expect`           |
+| `expect(fn).to.throw()`      | `t.throws(fn)` or keep `expect`      |
+| `assert.equal(a, b)`         | `t.equal(a, b)` or keep `assert`     |
+| `assert.deepEqual(a, b)`     | `t.deepEqual(a, b)` or keep `assert` |
 
 You can mix both styles in the same test:
 
@@ -38,8 +38,8 @@ import {expect} from 'chai';
 
 describe('mixed assertions', () => {
   it('uses both', t => {
-    expect(1).to.be.lessThan(2);      // Chai — caught automatically
-    t.equal(1 + 1, 2);                // tape-six native
+    expect(1).to.be.lessThan(2); // Chai — caught automatically
+    t.equal(1 + 1, 2); // tape-six native
   });
 });
 ```
