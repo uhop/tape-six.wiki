@@ -10,7 +10,6 @@ The following flags are available:
 - `O` is "fail Once". If a test fails, the testing is immediately stopped.
 - `N` is "show assert Number". It controls if an assert number is shown in the report.
 - `M` is "Monochrome". It controls if colors can be used in console output.
-  - Used only by the TAP reporter.
 - `C` is "don't Capture Console". By default, console output is captured and shown in the report. If you want to disable it, e.g., you capture logging separately, set this flag.
 - `H` is "Hide streams". By default, streams and console output are shown in the report. If you want to disable it, set this flag.
 

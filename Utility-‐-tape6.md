@@ -144,9 +144,21 @@ Example:
 TAPE6_JSONL=y node tests/test-general.js
 ```
 
+### `TAPE6_MIN`
+
+This setting forces the use of a minimal reporter that logs basic test events. Any non-empty string is accepted. The default is empty.
+
+It is ignored by tests running in the browser.
+
+Example:
+
+```js
+TAPE6_MIN=y node tests/test-general.js
+```
+
 ### TTY and other reporters
 
-If no `TAPE6_TAP` or `TAPE6_JSONL` is set, the TTY reporter is used by default.
+If no `TAPE6_TAP`, `TAPE6_JSONL`, or `TAPE6_MIN` is set, the TTY reporter is used by default.
 
 Browser tests use a special web application to display the test results in the browser.
 If the web application is not used and the `J` flag is not set, the TAP reporter is used by default.

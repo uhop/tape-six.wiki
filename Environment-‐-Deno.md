@@ -21,7 +21,7 @@ Running `tape6` (use one of):
 ```bash
 tape6-deno
 deno run -A `npx tape6 --self`
-deno run -A `npx tape6-runner node`
+deno run -A `npx tape6-runner deno`
 ```
 
 **Warning:** `-A` allows everything. You may want to use a proper set of permissions.

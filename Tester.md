@@ -83,7 +83,7 @@ The following methods are available (all `msg` arguments are optional):
   - `asPromise(name, options, testPromiseFn)` &mdash; runs a test suite asynchronously. See `test.asPromise()` above.
   - Note: the top-level `test()` and its aliases (`describe()`, `it()`, `suite()`) auto-delegate to `t.test()` when called inside a test body. Using `t.test()` directly is preferred.
 - Miscellaneous:
-  - `any` &mdash; returns the `any` object. It can be used in deep equivalency asserts to match any value.
+  - `any` &mdash; a symbol that can be used in deep equivalency asserts to match any value.
     See [deep6's any](https://github.com/uhop/deep6/wiki/any) for details.
     - `_` &mdash; an alias of `any`.
   - `plan(n)` &mdash; sets the number of tests in the test suite. Rarely used.

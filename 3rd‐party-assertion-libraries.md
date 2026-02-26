@@ -49,7 +49,7 @@ describe('mixed assertions', () => {
 There are some differences between native `tape-six` assertions and assertions based on throwing errors. Here are the most notable ones:
 
 - `tape-six` assertions can fail yet the test can continue. This allows collecting multiple failures and reporting them all at once.
-  - Flag `failOnce` controls if a failed assertion terminates the test or not (see [supported flags](./Supported-flags)).
+  - Flag `O` (fail once) controls if a failed assertion terminates the test or not (see [supported flags](./Supported-flags)).
   - All exception-based assertions always terminate the test.
 - `tape-six` assertions record successful tests, so we can see how many assertions were made in the test and how many of them were successful or failed. Exception-based assertions do not. Only failed assertions are recorded.
 - In certain environments exception-based assertions are not effective. For example, if a test runs in an asynchronous callback, a thrown exception can be lost or misattributed.
