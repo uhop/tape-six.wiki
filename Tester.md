@@ -1,6 +1,6 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
 
-`Tester` helps to do asserts and provides an interface between a test suite and the test harness.
+`Tester` provides assertions and an interface between a test suite and the test harness.
 
 # Available properties
 

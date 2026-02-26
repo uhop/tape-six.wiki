@@ -24,7 +24,7 @@ npm run build
 
 # Details
 
-At the moment of this writing (November of 2020), ES6 modules are in their infancy. Which is surprising given that they are around for about 5 years now. To wit: [ES6 In Depth: Modules](https://hacks.mozilla.org/2015/08/es6-in-depth-modules/) written in 2015.
+When this project started (circa 2020), ES6 modules were still in their infancy — surprising given that they had been around for about 5 years. To wit: [ES6 In Depth: Modules](https://hacks.mozilla.org/2015/08/es6-in-depth-modules/) written in 2015.
 
 Even if we disregard for a moment CommonJS modules and consider just ES6 ones, modules that happily work on Node fail in browsers and vice versa. While Node relies on a local repository of dependencies created by `npm` and has a notion of a package, which can be delivered, unpacked, and installed, browsers have no such infrastructure. They rely on canonical URLs meaning that someone who publishes a package should take care of serving them using HTTP. It brings forward a multitude of well-known issues:
 

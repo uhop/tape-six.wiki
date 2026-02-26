@@ -1,4 +1,4 @@
-`tape-six` supports hooks that run before and after tests. These hooks can be used to set up and tear down resources, such as databases or file systems, that are required for the tests. These hooks are scoped and can run before and after tests within a test suite regardless if test has failed or passed.
+`tape-six` supports hooks that run before and after tests. Hooks set up and tear down resources (databases, file systems, etc.) required by the tests. They are scoped to a test suite and run regardless of whether a test passes or fails.
 
 There are two types of hooks:
 
@@ -22,7 +22,7 @@ These functions are available as:
 
 Additionally these names are used as properties for test options (see [test()](<./test()>)).
 
-When called inside a test body, the top-level hook functions automatically delegate to the current tester. This means `beforeEach(fn)` inside a test body is equivalent to `t.beforeEach(fn)`. Using `t.beforeEach()` directly is still the preferred way because it makes the delegation explicit. The top-level form is convenient when porting tests from frameworks like Mocha or Jest.
+When called inside a test body, top-level hook functions automatically delegate to the current tester — `beforeEach(fn)` inside a test body is equivalent to `t.beforeEach(fn)`. Using `t.beforeEach()` directly is still preferred because it makes the delegation explicit. The top-level form is convenient when porting tests from Mocha or Jest.
 
 # Examples for nested tests
 
@@ -127,7 +127,7 @@ Highlights:
 - Top-level `afterAll` runs after the last nested test.
 - Top-level `beforeEach` runs before each nested test.
 - Top-level `afterEach` runs after each nested test.
-- Like before no global hooks run for nested tests.
+- Like before, no global hooks run for nested tests.
 
 We can nest tests as deep as we like but at every scope we should define hooks if we want to run them.
 

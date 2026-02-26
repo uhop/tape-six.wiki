@@ -35,8 +35,8 @@ Example: `http://localhost:3000/?flags=FO`
 
 Additional flags used by the web application:
 
-- `S` id "show Stack". It used to show the stack of a failed test in the report. This setting can be
-  changed in the UI of the web application. It is used to define the initial state of the flag.
+- `S` is "show Stack". It is used to show the stack of a failed test in the report. This setting can be
+  changed in the UI of the web application. It defines the initial state of the flag.
 - `L` is "show Log". If it is set, the TAP reporter (see below) will duplicate the log of each test
   in the browser console.
 - `J` is "use JSONL". It controls if JSONL reporter is used instead of the TAP reporter.

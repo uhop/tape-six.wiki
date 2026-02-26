@@ -11,11 +11,9 @@ import test from 'tape-six';
 // const {default: test} = require('tape-six');
 ```
 
-In order to help porting tests from other frameworks, `test()` function
-is aliased as `suite()`, `describe()` and `it()`. The aliases are exported
-from the package.
+To help port tests from other frameworks, `test()` is aliased as `suite()`, `describe()` and `it()`. The aliases are exported from the package.
 
-When called inside a test body, `test()` and its aliases automatically delegate to the current tester's `t.test()` method. The same applies to `test.skip()`, `test.todo()`, and `test.asPromise()`. This means you can use top-level functions at any nesting level and they will do the right thing. Using `t.test()` directly is still the preferred way because it makes the delegation explicit.
+When called inside a test body, `test()` and its aliases automatically delegate to the current tester's `t.test()` method. The same applies to `test.skip()`, `test.todo()`, and `test.asPromise()`. Using `t.test()` directly is still preferred because it makes the delegation explicit.
 
 # Signatures
 
@@ -260,7 +258,7 @@ The result will be:
 
 As you can see all "synchronous" checks are executed before any asynchronous tests.
 All asynchronous tests are executed at the end of an outer test in the order of their declaration.
-The outer test (`bar`) didn't finish untill all embedded tests are executed.
+The outer test (`bar`) didn't finish until all embedded tests were executed.
 Every embedded test has waited for the previous test, if any, to finish.
 
 Most probably it is not what you expected. How to fix it? Use `async` and `await` properly:
