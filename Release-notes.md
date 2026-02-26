@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.7.3 _Bug fixes: corrected bail-out event mapping in reporters, fixed Deno worker env var name, fixed BypassReporter abort delegation, added missing `type: 'assert'` to exception reports, corrected default messages for deep loose equality asserts. Documentation: corrected and expanded wiki, README, and LLM docs. Removed dead code in MinReporter._
 - 1.7.2 _Minor internal refactoring and fixes._
 - 1.7.1 _Added AI support, added timeout to start test runners, fixed some bugs in the sequential test runner._
 - 1.7.0 _New features: after/before hooks for tests, aliases for `suite()`, `describe()`, `it()`, `tape6-seq` &mdash; an in-process sequential test runner. Improvements: stricter monochrome detection, refactoring, bugfixes, updated dev dependencies and the documentation._
