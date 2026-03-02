@@ -61,6 +61,7 @@ The flags can be one of the following:
 
 - `--flags FLAGS` &mdash; sets the flags to use. See [TAPE6_FLAGS](#tape6_flags) below for details.
 - `--par N` &mdash; sets the number of parallel tests to run. See [TAPE6_PAR](#tape6_par) below for details.
+- `--info` &mdash; prints the current configuration (runtime, reporter, flags, parallelism, resolved files) and exits without running tests.
 - `--self` &mdash; prints its path to `stdout` and quits. It is used for scripting to avoid
   some problems with particular runtime environments.
 
