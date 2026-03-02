@@ -19,6 +19,8 @@ Utilities like `tape6`, `tape6-bun`, `tape6-node`, `tape6-deno` take flags using
 # show only failures
 # stop at the first error
 tape6 --flags FO tests/test-general.js
+# equivalent:
+tape6 --flags=FO tests/test-general.js
 ```
 
 When you run individual test files and want to change defaults,

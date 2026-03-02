@@ -65,6 +65,10 @@ The flags can be one of the following:
 - `--self` &mdash; prints its path to `stdout` and quits. It is used for scripting to avoid
   some problems with particular runtime environments.
 
+Options that take a value accept both `--flags FO` (space-separated) and `--flags=FO` (`=`-separated) forms.
+
+> **Note:** the `=` form does not support shell-style quoting of the value (e.g. `--flags="FO"` won't work as expected). Use the space-separated form when values need quoting: `--flags "FO"`.
+
 All other arguments are treated as test files. If files are specified they are used as tests. Otherwise, the tests are taken from the configuration. See [Set-up tests](./Set-up-tests) for details.
 
 ## Examples
