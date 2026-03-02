@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.7.5 _Refactored CLI runners to use shared initialization from `config.js`. Added `--info` option to print current configuration without running tests. Renamed `dontCaptureConsole` to `noConsoleCapture`. Flags are now written back to the environment for worker processes._
 - 1.7.4 _Bug fixes: uncaught exception handlers now terminate the process immediately, added `suppressStopTest` to reporter `report()` methods, `EventServer` suppresses `StopTest` when replaying retained events, removed dead code in TestWorkers._
 - 1.7.3 _Bug fixes: corrected bail-out event mapping in reporters, fixed Deno worker env var name, fixed BypassReporter abort delegation, added missing `type: 'assert'` to exception reports, corrected default messages for deep loose equality asserts. Documentation: corrected and expanded wiki, README, and LLM docs. Removed dead code in MinReporter._
 - 1.7.2 _Minor internal refactoring and fixes._
