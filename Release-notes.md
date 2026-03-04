@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.7.7 _Bug fix: `tape6-server` now normalizes paths to Posix format for web clients on Windows. Documented `--flags=FO` option form._
 - 1.7.6 _Bug fix: `processArgs` now stores option values under canonical names instead of alias names. Removed dead code in `processArgs`. Added missing `TAPE6_MIN` to `TESTING.md`._
 - 1.7.5 _Refactored CLI runners to use shared initialization from `config.js`. Added `--info` option to print current configuration without running tests. Renamed `dontCaptureConsole` to `noConsoleCapture`. Flags are now written back to the environment for worker processes._
 - 1.7.4 _Bug fixes: uncaught exception handlers now terminate the process immediately, added `suppressStopTest` to reporter `report()` methods, `EventServer` suppresses `StopTest` when replaying retained events, removed dead code in TestWorkers._
