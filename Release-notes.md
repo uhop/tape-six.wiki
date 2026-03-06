@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.7.9 _Merged `ts-tests/` into `tests/`. Fixed `.d.ts` typing errors exposed by `skipLibCheck: false`. Added `ts-check` to CI. Removed standalone `ts-test` scripts._
 - 1.7.8 _Bug fix: flush stdout before exit in Deno runners to prevent truncated output caused by async `process.stdout.write()` in Deno's Node compat layer._
 - 1.7.7 _Bug fix: `tape6-server` now normalizes paths to Posix format for web clients on Windows. Documented `--flags=FO` option form._
 - 1.7.6 _Bug fix: `processArgs` now stores option values under canonical names instead of alias names. Removed dead code in `processArgs`. Added missing `TAPE6_MIN` to `TESTING.md`._
