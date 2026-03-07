@@ -6,9 +6,8 @@
 import test from 'tape-six';
 // import {test} from 'tape-six';
 
-// CommonJS:
+// CommonJS (named import is recommended):
 // const {test} = require('tape-six');
-// const {default: test} = require('tape-six');
 ```
 
 To help port tests from other frameworks, `test()` is aliased as `suite()`, `describe()` and `it()`. The aliases are exported from the package.
