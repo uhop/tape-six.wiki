@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.7.11 _Documentation consistency: added missing sequential test commands (`test:seq:bun`, `test:seq:deno`) to `AGENTS.md`, `ARCHITECTURE.md`, and agent rule files. Fixed stale `ts-test` glob reference in `prompts/write-test.md`. Added test-writing clarifications._
 - 1.7.10 _Switched shipped consumer artifacts from Windsurf workflows (`workflows/`) to vendor-neutral Agent Skills (`skills/`) following the [agentskills.io](https://agentskills.io) open standard. Improved CommonJS import documentation: named import `const {test} = require('tape-six')` is now explicitly recommended._
 - 1.7.9 _Merged `ts-tests/` into `tests/`. Fixed `.d.ts` typing errors exposed by `skipLibCheck: false`. Added `ts-check` to CI. Removed standalone `ts-test` scripts._
 - 1.7.8 _Bug fix: flush stdout before exit in Deno runners to prevent truncated output caused by async `process.stdout.write()` in Deno's Node compat layer._
