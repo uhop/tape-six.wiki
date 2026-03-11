@@ -44,9 +44,12 @@ Example of `tape6` section of `package.json` with tests for different environmen
 ```json
 {
   "tape6": {
-    "node": ["/tests/node/test-*.js", "/node/tests/test-*.js"],
-    "deno": ["/tests/deno/test-*.js", "/deno/tests/test-*.js"],
-    "tests": ["/tests/test-*.js"],
+    "tests": ["/tests/test-*.*js"],
+    "cli": ["/tests/test-*.cjs"],
+    "node": ["/tests/node/test-*.js"],
+    "bun": ["/tests/bun/test-*.js"],
+    "deno": ["/tests/deno/test-*.js"],
+    "browser": ["/tests/browser/test-*.html"],
     "importmap": {
       "imports": {
         "tape-six": "/node_modules/tape-six/index.js",

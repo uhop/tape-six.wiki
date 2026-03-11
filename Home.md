@@ -132,8 +132,11 @@ Yet for a superior developer experience, a number of utilities are available:
 
 Test output can be controlled by flags. See [Supported flags](./Supported-flags) for details.
 
-Check out the sister project: [tape-six-proc](https://www.npmjs.com/package/tape-six-proc) &mdash;
-it runs tests in separate processes.
+Check out the sister projects:
+
+- [tape-six-proc](https://www.npmjs.com/package/tape-six-proc) &mdash; runs test files in separate processes instead of worker threads.
+- [tape-six-puppeteer](https://www.npmjs.com/package/tape-six-puppeteer) &mdash; automates browser testing with Puppeteer.
+- [tape-six-playwright](https://www.npmjs.com/package/tape-six-playwright) &mdash; automates browser testing with Playwright.
 
 # Notes on various environments
 

@@ -34,7 +34,7 @@ See [Set-up tests](./Set-up-tests) for details.
 
 Individual tests can be run using a shim HTML and a web server (e.g., `tape6-server`).
 
-Example of a shim located at [/tests/web/test-simple.html](https://github.com/uhop/tape-six/blob/master/tests/web/test-simple.html):
+Example of a shim located at [/tests/browser/test-simple.html](https://github.com/uhop/tape-six/blob/master/tests/browser/test-simple.html):
 
 ```html
 <!DOCTYPE html>
@@ -62,7 +62,7 @@ Example of a shim located at [/tests/web/test-simple.html](https://github.com/uh
 </html>
 ```
 
-If you used `localhost:3000` as the host, it can be reached at http://localhost:3000/tests/web/test-simple.html
+If you used `localhost:3000` as the host, it can be reached at http://localhost:3000/tests/browser/test-simple.html
 
 Running HTML files is fully supported, but it doesn't show the results on the web page.
 Use the console tab of your browser to view the results.
@@ -71,8 +71,12 @@ HTML files can be included in the configuration together with JavaScript/TypeScr
 
 # Browser automation
 
-Browser automation can be used to run individual tests in a browser using a command-line interface.
-You can find example scripts in the following environments:
+For automated headless browser testing, use the dedicated packages:
+
+- [tape-six-puppeteer](https://www.npmjs.com/package/tape-six-puppeteer) — runs configured browser tests with Puppeteer.
+- [tape-six-playwright](https://www.npmjs.com/package/tape-six-playwright) — runs configured browser tests with Playwright.
+
+See also the wiki pages for reference:
 
 - [Playwright](./Environment-‐-Playwright)
 - [Puppeteer](./Environment-‐-Puppeteer)

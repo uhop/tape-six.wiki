@@ -3,9 +3,11 @@ This environment is based on [Environment - browsers](./Environment-‐-Browsers
 # Playwright
 
 [Playwright](https://npmjs.com/package/playwright) is a browser automation library. It can run individual tests in a browser using
-a command-line interface. If you want to use it, you need to install Playwright.
+a command-line interface.
 
-Example of a Playwright script for the test shown in [Environment - browsers](./Environment-‐-Browsers)
+For automated testing, consider the dedicated package: [tape-six-playwright](https://www.npmjs.com/package/tape-six-playwright).
+
+Example of a custom Playwright script for the test shown in [Environment - browsers](./Environment-‐-Browsers)
 (it assumes that the server is running at `http://localhost:3000`):
 
 ```js
@@ -33,7 +35,7 @@ const main = async () => {
     }
   });
 
-  await page.goto('http://localhost:3000/tests/web/test-simple.html?flags=M');
+  await page.goto('http://localhost:3000/tests/browser/test-simple.html?flags=M');
 };
 
 main().then(
@@ -42,10 +44,4 @@ main().then(
 );
 ```
 
-It can be found in the [tests/playwright-chrome.js](https://github.com/uhop/tape-six/blob/master/tests/playwright-chrome.js) file.
-
-Running the above script with Node will produce results in the console:
-
-```bash
-node tests/playwright-chrome.js
-```
+Running the above script with Node will produce results in the console.

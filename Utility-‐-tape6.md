@@ -94,7 +94,7 @@ npm test -- tests/test-general.js tests/test-async.js
 Running specific tests using a glob pattern:
 
 ```bash
-npm test -- tests/web/test-*.js
+npm test -- tests/special/test-*.js
 ```
 
 ## Environment variables
