@@ -21,14 +21,16 @@ It serves static files from the current directory as the root. If you navigate t
 The utility can be invoked like that:
 
 ```bash
-tape6-server [flags...]
+tape6-server [options...]
 ```
 
-The flags can be one or more of the following:
+The options can be one or more of the following:
 
 - `--trace` &mdash; enable a simple trace logging of HTTP requests and responses.
 - `--self` &mdash; prints its path to `stdout` and quits. It is used for scripting to avoid
   some problems with particular runtime environments.
+- `--help`, `-h` &mdash; shows the help message and exits.
+- `--version`, `-v` &mdash; shows the version and exits.
 
 ## Environment variables
 

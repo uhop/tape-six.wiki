@@ -54,16 +54,18 @@ npm test
 The utility can be invoked like that:
 
 ```bash
-tape6 [flags...] [tests...]
+tape6 [options...] [tests...]
 ```
 
-The flags can be one of the following:
+The options can be one of the following:
 
-- `--flags FLAGS` &mdash; sets the flags to use. See [TAPE6_FLAGS](#tape6_flags) below for details.
-- `--par N` &mdash; sets the number of parallel tests to run. See [TAPE6_PAR](#tape6_par) below for details.
+- `--flags FLAGS`, `-f FLAGS` &mdash; sets the flags to use. See [TAPE6_FLAGS](#tape6_flags) below for details.
+- `--par N`, `-p N` &mdash; sets the number of parallel tests to run. See [TAPE6_PAR](#tape6_par) below for details.
 - `--info` &mdash; prints the current configuration (runtime, reporter, flags, parallelism, resolved files) and exits without running tests.
 - `--self` &mdash; prints its path to `stdout` and quits. It is used for scripting to avoid
   some problems with particular runtime environments.
+- `--help`, `-h` &mdash; shows the help message and exits.
+- `--version`, `-v` &mdash; shows the version and exits.
 
 Options that take a value accept both `--flags FO` (space-separated) and `--flags=FO` (`=`-separated) forms.
 
