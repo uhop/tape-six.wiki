@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.7.13 _Replaced `process.exit()` / `Deno.exit()` with `process.exitCode` in all test runners (`tape6-node`, `tape6-bun`, `tape6-deno`, `tape6-seq`) and `index.js` to allow graceful stdout flushing before exit. Added `isCli` helper in `index.js`. Updated dev dependencies (`typescript` 5.9→6.0). Updated GitHub Actions (`actions/checkout` 4→6, `actions/setup-node` 4→6, `github/codeql-action` 3→4). Added CI workflow._
 - 1.7.12 _Added `--help`/`-h` and `--version`/`-v` options to all CLI utilities. Added `printFlagOptions()` to display flag documentation in help output. Updated CLI documentation._
 - 1.7.11 _Documentation consistency: added missing sequential test commands (`test:seq:bun`, `test:seq:deno`) to `AGENTS.md`, `ARCHITECTURE.md`, and agent rule files. Fixed stale `ts-test` glob reference in `prompts/write-test.md`. Added test-writing clarifications._
 - 1.7.10 _Switched shipped consumer artifacts from Windsurf workflows (`workflows/`) to vendor-neutral Agent Skills (`skills/`) following the [agentskills.io](https://agentskills.io) open standard. Improved CommonJS import documentation: named import `const {test} = require('tape-six')` is now explicitly recommended._
