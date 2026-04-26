@@ -8,7 +8,7 @@
   - It is triggered when the test is stopped or timed out.
   - It is useful to control potentially run-away asynchronous operations.
 
-# Available tests
+# Available methods
 
 The following methods are available (all `msg` arguments are optional):
 
