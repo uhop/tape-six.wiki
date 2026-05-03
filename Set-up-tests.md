@@ -23,6 +23,8 @@ When the configuration snippet is found, it is used to configure the test harnes
 `importmap` is the standard import map used in browser tests.
 See [importmap](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) for more details.
 
+If your browser tests import third-party libraries (`chai`, `sinon`, `fast-check`, etc.), each one needs its own entry pointing at the installed copy in `node_modules`. See the per-library examples in [3rd-party assertion libraries](./3rd‐party-assertion-libraries), [mock libraries](./3rd‐party-mock-libraries), and [property-based testing](./3rd‐party-property-based-testing).
+
 Example of `tape6.json` or the `tape6` section of `package.json`:
 
 ```json
@@ -38,6 +40,24 @@ Example of `tape6.json` or the `tape6` section of `package.json`:
 ```
 
 The example above is taken from `package.json` of `tape-six`.
+
+### Per-runtime sections
+
+When a test depends on a runtime-specific built-in module (or one whose cross-runtime compatibility you don't trust), pin it to the runners that support it via the `node` / `bun` / `deno` / `browser` sections. The pattern resolution rules from the start of this page combine the runtime-specific section with `cli` (for non-browser runners) and `tests` (for everyone), so a Node-only test is invisible to Bun and Deno.
+
+Example: `node:test` mock (`mock.fn`, `mock.method`, `mock.timers`) is fully implemented in Node, partially in Deno (no timers), and not at all in Bun. Pinning the test file to the `node` section keeps the rest of the suite green on Bun and Deno:
+
+```jsonc
+{
+  "tape6": {
+    "tests": ["/tests/test-*.js"],
+    "cli": ["/tests/cli/test-*.js"],
+    "node": ["/tests/node/test-*.js"]
+  }
+}
+```
+
+Tape-six itself does this for `tests/node/test-mock.js`.
 
 Example of `tape6` section of `package.json` with tests for different environments:
 

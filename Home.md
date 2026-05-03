@@ -26,7 +26,7 @@ Major features:
 - You can run tests in parallel to speed up test execution.
 - Before/after hooks (`beforeAll`, `afterAll`, `beforeEach`, `afterEach`) for set-up and tear-down.
 - `signal` property on the tester for cancelling pending async operations on timeout or bail-out.
-- You can use [AssertionError](https://nodejs.org/api/assert.html#class-assertassertionerror) and assertion libraries based on it like [node:assert](https://nodejs.org/api/assert.html) and [chai](https://www.chaijs.com/).
+- Bring-your-own assertion / mocking / property-based libraries — `node:assert`, `chai`, `expect`, `node:test` mock, `sinon`, `fast-check`. See [3rd-party libraries](./3rd‐party-assertion-libraries).
 
 It uses a familiar API for unit testing and supports browser-based and command-line testing,
 debugging and visualizing results.
@@ -64,7 +64,7 @@ test('Sample test', t => {
 });
 ```
 
-See [3rd-party assertion libraries](./3rd‐party-assertion-libraries) to learn more.
+See [3rd-party assertion libraries](./3rd‐party-assertion-libraries) for more, plus [mock libraries](./3rd‐party-mock-libraries) and [property-based testing](./3rd‐party-property-based-testing).
 
 To help port tests from other frameworks, [test()](<./test()>) is aliased as `suite()`, `describe()` and `it()`. When called inside a test body, these functions automatically delegate to the current tester (see [test()](<./test()>) for details). Using `t.test()` directly is still preferred because it makes the delegation explicit.
 
