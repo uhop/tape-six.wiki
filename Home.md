@@ -27,6 +27,7 @@ Major features:
 - Before/after hooks (`beforeAll`, `afterAll`, `beforeEach`, `afterEach`) for set-up and tear-down.
 - `signal` property on the tester for cancelling pending async operations on timeout or bail-out.
 - Bring-your-own assertion / mocking / property-based libraries — `node:assert`, `chai`, `expect`, `node:test` mock, `sinon`, `fast-check`. See [3rd-party libraries](./3rd‐party-assertion-libraries).
+- Plugins extend the tester with custom methods via `registerTesterMethod`. See [Writing plugins](./Writing-plugins).
 
 It uses a familiar API for unit testing and supports browser-based and command-line testing,
 debugging and visualizing results.
