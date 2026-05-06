@@ -5,8 +5,8 @@
 
 [npm-img]: https://img.shields.io/npm/v/tape-six.svg
 [npm-url]: https://npmjs.org/package/tape-six
-[node-ci-img]: https://github.com/uhop/tape-six/workflows/Node.js%20CI/badge.svg?branch=master
-[node-ci-url]: https://github.com/uhop/tape-six/actions?query=workflow%3A%22Node.js+CI%22
+[node-ci-img]: https://github.com/uhop/tape-six/actions/workflows/tests.yml/badge.svg
+[node-ci-url]: https://github.com/uhop/tape-six/actions/workflows/tests.yml
 
 `tape-six` is a [TAP](https://en.wikipedia.org/wiki/Test_Anything_Protocol)-based library for unit tests.
 Written in modern JavaScript for modern JavaScript runtimes — works in [Node](https://nodejs.org/),
