@@ -139,11 +139,6 @@ Yet for a superior developer experience, a number of utilities are available:
 - [tape6-server](./Utility-‐-tape6‐server) for serving files and running tests in a web server.
 - [tape6-runner](./Utility-‐-tape6‐runner) for helping writing custom shell scripts.
 
-# Subpath modules for HTTP testing
-
-- [`tape-six/server`](./Module-‐-server) &mdash; ephemeral HTTP server harness (`withServer`, `startServer`, `setupServer`).
-- [`tape-six/response`](./Module-‐-response) &mdash; response reading helpers (`asText`, `asJson`, `asBytes`, `header`, `headers`).
-
 Test output can be controlled by flags. See [Supported flags](./Supported-flags) for details.
 
 Check out the sister projects:
