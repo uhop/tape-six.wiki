@@ -7,7 +7,7 @@ The following flags are available:
 - `T` is "show Time". It controls if the time taken to run the test is shown in the report.
 - `B` is "show Banner". It controls if the highly visible banner with results is shown in the report.
 - `D` is "show Data". It controls if the data of a failed test is shown in the report.
-- `O` is "fail Once". If a test fails, the testing is immediately stopped.
+- `O` is "fail Once". If a test fails, the testing is immediately stopped — in a parallel run the runner also terminates the other in-flight workers (not just stops scheduling new files), draining each one's cleanup before it exits.
 - `N` is "show assert Number". It controls if an assert number is shown in the report.
 - `M` is "Monochrome". It controls if colors can be used in console output.
 - `C` is "don't Capture Console". By default, console output is captured and shown in the report. If you want to disable it, e.g., you capture logging separately, set this flag.

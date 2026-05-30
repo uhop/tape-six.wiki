@@ -163,6 +163,30 @@ Example:
 TAPE6_MIN=y node tests/test-general.js
 ```
 
+### `TAPE6_GRACE_TIMEOUT`
+
+When the runner asks a worker to stop (on a `failOnce`/bail-out, or when a worker deadline expires), the worker first drains cooperatively — it runs its cleanup hooks (`afterEach`/`afterAll`) and flushes output. `TAPE6_GRACE_TIMEOUT` is the number of milliseconds the runner waits for that drain before force-killing the worker. The default is `5000`.
+
+It is used only by the command-line test harness running parallel (or process) workers.
+
+Example:
+
+```js
+TAPE6_GRACE_TIMEOUT=10000 tape6
+```
+
+### `TAPE6_WORKER_TIMEOUT`
+
+A per-file wall-clock budget in milliseconds. On expiry the runner stops that worker (drain, then force-kill after `TAPE6_GRACE_TIMEOUT`). The default is `0` (disabled).
+
+This complements the per-test `timeout` option: the per-test timeout reports and signals from inside the test, while `TAPE6_WORKER_TIMEOUT` can stop a worker whose test ignores `t.signal` and never settles.
+
+Example:
+
+```js
+TAPE6_WORKER_TIMEOUT=30000 tape6
+```
+
 ### TTY and other reporters
 
 If no `TAPE6_TAP`, `TAPE6_JSONL`, or `TAPE6_MIN` is set, the TTY reporter is used by default.
