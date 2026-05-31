@@ -16,6 +16,8 @@ See [Examples](./Examples).
 
 For AI assistants: see [llms.txt](https://raw.githubusercontent.com/uhop/tape-six/master/llms.txt) and [llms-full.txt](https://raw.githubusercontent.com/uhop/tape-six/master/llms-full.txt) for LLM-optimized documentation.
 
+When you use `tape-six` as a dependency, point your AI coding agent at the guides shipped inside `node_modules/tape-six/`: `TESTING.md` and the `skills/` directory (`write-tests`, `run-tests`). They are written so an agent can write and run `tape-six` tests correctly without fetching anything.
+
 Major features:
 
 - **Zero runtime dependencies.**
