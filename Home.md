@@ -1,4 +1,4 @@
-# Dashboard
+# tape-six
 
 [![Node.js CI][node-ci-img]][node-ci-url]
 [![NPM version][npm-img]][npm-url]
@@ -41,6 +41,47 @@ Major features:
 
 It uses a familiar API for unit testing and supports browser-based and command-line testing,
 debugging and visualizing results.
+
+# Search
+
+&#128269; **[Search this wiki](https://uhop.github.io/wiki-search/app/?wiki=uhop/tape-six)** &mdash; ranked, deep-linked search via [wiki-search](https://github.com/uhop/wiki-search); [install the bookmarklet](https://uhop.github.io/wiki-search/) to search in place. Fallback: [GitHub wiki search](https://github.com/search?q=repo%3Auhop%2Ftape-six&type=wikis).
+
+# Documentation
+
+**Start here**
+
+- [Examples](Examples) &mdash; worked examples to copy from.
+- [Set up tests](Set-up-tests) &mdash; configure `package.json` and test discovery.
+- [Supported flags](Supported-flags) &mdash; control what test output shows.
+
+**Core API**
+
+- [test()](<test()>) &mdash; register tests; `suite`/`describe`/`it` aliases.
+- [Tester](Tester) &mdash; the `t` object: assertions, subtests, `t.plan`, `t.signal`.
+- [Before and after hooks](Before-and-after-hooks) &mdash; `beforeAll`/`afterAll`/`beforeEach`/`afterEach`.
+- [Writing plugins](Writing-plugins) &mdash; extend the tester with `registerTesterMethod`.
+
+**Third-party libraries** &mdash; bring your own
+
+- [Assertions](3rd‐party-assertion-libraries) &mdash; `node:assert`, `chai`, `expect`&hellip;
+- [Mocks](3rd‐party-mock-libraries) &mdash; `node:test` mock, `sinon`&hellip;
+- [Property-based testing](3rd‐party-property-based-testing) &mdash; `fast-check`&hellip;
+
+**Command-line utilities**
+
+- [tape6](Utility-‐-tape6) &mdash; the parallel test runner (`tape6-node`/`-bun`/`-deno`, `tape6-seq`).
+- [tape6-server](Utility-‐-tape6‐server) &mdash; web server for browser-based tests.
+- [tape6-runner](Utility-‐-tape6‐runner) &mdash; helper for custom shell scripts.
+
+**Environments** &mdash; platform-specific notes
+
+- [Node](Environment-‐-Node), [Bun](Environment-‐-Bun), [Deno](Environment-‐-Deno)
+- [Browsers](Environment-‐-Browsers), [Playwright](Environment-‐-Playwright), [Puppeteer](Environment-‐-Puppeteer)
+
+**Project**
+
+- [Release notes](Release-notes) &mdash; what changed in each version.
+- [Working on this project](Working-on-this-project) &mdash; build system, submodules, contributing.
 
 # How to use
 
