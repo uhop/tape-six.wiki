@@ -13,6 +13,7 @@
 - [test()](<test()>)
 - [Tester](Tester)
 - [Before and after hooks](Before-and-after-hooks)
+- [tape-six/server](server)
 - [Writing plugins](Writing-plugins)
 
 **Third-party libraries**

@@ -59,6 +59,7 @@ debugging and visualizing results.
 - [test()](<test()>) &mdash; register tests; `suite`/`describe`/`it` aliases.
 - [Tester](Tester) &mdash; the `t` object: assertions, subtests, `t.plan`, `t.signal`.
 - [Before and after hooks](Before-and-after-hooks) &mdash; `beforeAll`/`afterAll`/`beforeEach`/`afterEach`.
+- [tape-six/server](server) &mdash; HTTP test harness: scoped servers, suite-shared servers, request recorder.
 - [Writing plugins](Writing-plugins) &mdash; extend the tester with `registerTesterMethod`.
 
 **Third-party libraries** &mdash; bring your own
