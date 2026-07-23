@@ -40,22 +40,16 @@ test('addition is not subtraction', t => {
 
 ### Failure rendering
 
-A real test failure (the property is supposed to hold but doesn't) is recognized by tape-six (> 1.16.0) and rendered as a named `property` failure with the counterexample, seed, path, and shrink count as separate diagnostic fields — and the reported error (message, stack, `at:` location) is the **root cause** from inside your predicate, not fast-check's wrapper:
+A real test failure (the property is supposed to hold but doesn't) surfaces as `UNEXPECTED EXCEPTION` with fast-check's diagnostic message rendered as-is:
 
 ```
-not ok 1 Property failed after 2 tests # time=5.290ms
-  ---
-  operator: property
-  actual:   {"type":"Error","message":"boom at length 3", ...}
-  counterexample: "[[0,0,0]]"
-  seed: 42
-  path: "1:1:1:1:3:4"
-  shrunk: 5
-  at: file:///.../my-test.mjs:6:30
-  ...
+not ok N UNEXPECTED EXCEPTION: Error: Property failed after 4 tests
+  { seed: 2045860912, path: "3:0", endOnFailure: true }
+  Counterexample: [...]
+  Shrunk: ...
 ```
 
-The seed and path let you replay the exact failure with `fc.assert(prop, {seed: ..., path: ...})`. (Earlier tape-six versions render the raw message as `UNEXPECTED EXCEPTION`; the information is the same, just unparsed.)
+The seed and path let you reproduce the exact failure with `fc.assert(prop, {seed: ..., path: ...})`. fast-check's report is deliberately passed through unparsed — it is well-designed as-is, and a future `tape-six-fast-check` plugin will report structured fields from fast-check's API (`fc.check` run details) rather than from its message text.
 
 ### Tuning runs and seeds
 
