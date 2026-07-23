@@ -49,7 +49,16 @@ not ok N UNEXPECTED EXCEPTION: Error: Property failed after 4 tests
   Shrunk: ...
 ```
 
-The seed and path let you reproduce the exact failure with `fc.assert(prop, {seed: ..., path: ...})`. fast-check's report is deliberately passed through unparsed — it is well-designed as-is, and a future `tape-six-fast-check` plugin will report structured fields from fast-check's API (`fc.check` run details) rather than from its message text.
+The seed and path let you reproduce the exact failure with `fc.assert(prop, {seed: ..., path: ...})`. fast-check's report is deliberately passed through unparsed — it is well-designed as-is.
+
+fast-check also sets `error.cause` to the root failure from inside your predicate, and tape-six unchains `cause` (and `AggregateError` members) generically for every reported error — so the failing line of _your_ code surfaces without any fast-check-specific handling:
+
+```
+  causes:
+    - "Error: boom at length 3"
+  causeStack:
+    - "at file:///.../my-test.mjs:6:30"
+```
 
 ### Tuning runs and seeds
 
