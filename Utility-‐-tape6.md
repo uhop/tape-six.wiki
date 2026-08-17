@@ -167,6 +167,8 @@ TAPE6_MIN=y node tests/test-general.js
 
 When the runner asks a worker to stop (on a `failOnce`/bail-out, or when a worker deadline expires), the worker first drains cooperatively — it runs its cleanup hooks (`afterEach`/`afterAll`) and flushes output. `TAPE6_GRACE_TIMEOUT` is the number of milliseconds the runner waits for that drain before force-killing the worker. The default is `5000`.
 
+A force-killed worker never gets to report its own ending, so the runner closes out the tests it left open. The report stays balanced and the run still finishes with its usual summary and exit code.
+
 It is used only by the command-line test harness running parallel (or process) workers.
 
 Example:
@@ -180,6 +182,8 @@ TAPE6_GRACE_TIMEOUT=10000 tape6
 A per-file wall-clock budget in milliseconds. On expiry the runner stops that worker (drain, then force-kill after `TAPE6_GRACE_TIMEOUT`). The default is `0` (disabled).
 
 This complements the per-test `timeout` option: the per-test timeout reports and signals from inside the test, while `TAPE6_WORKER_TIMEOUT` can stop a worker whose test ignores `t.signal` and never settles.
+
+The kill is reported as a failure (`Terminated after <n>ms`), so a file that hung until its deadline fails the run instead of passing silently.
 
 Example:
 
