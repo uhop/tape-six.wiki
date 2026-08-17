@@ -89,7 +89,7 @@ The following methods are available (all `msg` arguments are optional):
   - `plan(n)` &mdash; records the expected number of direct assertions. Emits a `# plan != count: expected N, ran M` TAP comment at test end if the count diverges (diagnostic only, doesn't fail the test). Subtest assertions don't count toward the parent's plan.
   - `comment(msg)` &mdash; sends a comment to the test harness. Rarely used.
   - `skipTest(...args, msg)` &mdash; skips the current test yet sends a message to the test harness.
-  - `bailOut(msg)` &mdash; stops the test suite and sends a message to the test harness.
+  - `bailOut(msg)` &mdash; stops the test suite and sends a message to the test harness. The run is reported as failed and exits non-zero, even though no assertion failed.
 - Evaluators:
   - `OK(condition, msg, options)` &mdash; a high-level helper for evaluating simple expressions. It takes a code snippet as a string and returns a code snippet as a string that checks the condition when evaluated with `eval()`.
     - _Available since 1.4.0._
