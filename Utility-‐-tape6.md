@@ -7,7 +7,7 @@ There are companion utilities that can be very useful as well:
 - `tape6-seq` &mdash; an in-process sequential test runner described below.
   - Can be faster than `tape6` because no need to spin up a thread.
   - Doesn't run tests in parallel so global updates do not affect other tests.
-- `tape6-proc` &mdash; a process-based test runner available as a separate package [tape-six-proc](https://www.npmjs.com/package/tape-six-proc).
+- [`tape6-proc`](Utility-‐-tape6‐proc) &mdash; a process-based test runner that runs each test file in its own subprocess.
   - Useful when your tests modify globals that can affect other tests when they are running in parallel.
 
 # Usage
@@ -154,7 +154,7 @@ This setting forces the use of [JSONL](https://jsonlines.org/) reporter. Any non
 
 It is ignored by tests running in the browser.
 
-It is used mostly for postprocessing of test results. See `tape-six-proc`.
+It is used mostly for postprocessing of test results. See [tape6-proc](Utility-‐-tape6‐proc), which reads it from each test process.
 
 Each event is one JSON object on its own line. A test's `end` event carries `fail`, `skip`, `todo`, and `diffTime`, the test's duration in milliseconds, so the output is the machine-readable source for per-test outcome and timing. On the command line this variable is the only way to select the JSONL reporter: the `J` flag applies to the web application only.
 
@@ -265,8 +265,7 @@ Now you know why we need the `--self` flag.
 All environments use [Worker](https://developer.mozilla.org/en-US/docs/Web/API/Worker) to run tests.
 Deno and Bun use standard web workers. Node uses [worker threads](https://nodejs.org/api/worker_threads.html).
 
-If you like to run tests in separate processes, consider using
-[tape-six-proc](https://www.npmjs.com/package/tape-six-proc), which is a companion package.
+If you like to run tests in separate processes, use [tape6-proc](Utility-‐-tape6‐proc).
 
 # `tape6-seq`
 

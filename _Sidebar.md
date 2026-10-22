@@ -25,6 +25,7 @@
 **Command-line utilities**
 
 - [tape6](Utility-‐-tape6)
+- [tape6-proc](Utility-‐-tape6‐proc)
 - [tape6-server](Utility-‐-tape6‐server)
 - [tape6-runner](Utility-‐-tape6‐runner)
 
@@ -44,4 +45,4 @@
 
 ---
 
-Sisters: [proc](https://github.com/uhop/tape-six-proc/wiki) &middot; [puppeteer](https://github.com/uhop/tape-six-puppeteer/wiki) &middot; [playwright](https://github.com/uhop/tape-six-playwright/wiki)
+Sisters: [puppeteer](https://github.com/uhop/tape-six-puppeteer/wiki) &middot; [playwright](https://github.com/uhop/tape-six-playwright/wiki)

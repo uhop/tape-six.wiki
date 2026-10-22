@@ -71,6 +71,7 @@ debugging and visualizing results.
 **Command-line utilities**
 
 - [tape6](Utility-‐-tape6) &mdash; the parallel test runner (`tape6-node`/`-bun`/`-deno`, `tape6-seq`).
+- [tape6-proc](Utility-‐-tape6‐proc) &mdash; runs each test file in its own subprocess.
 - [tape6-server](Utility-‐-tape6‐server) &mdash; web server for browser-based tests.
 - [tape6-runner](Utility-‐-tape6‐runner) &mdash; helper for custom shell scripts.
 
@@ -180,6 +181,7 @@ Yet for a superior developer experience, a number of utilities are available:
   - `tape6-deno` for running tests in Deno.
   - Otherwise `tape6` will detect the environment and use the appropriate runner.
   - [`tape6-seq`](./Utility-‐-tape6#tape6-seq) for running tests in sequence without spinning off threads.
+- [tape6-proc](./Utility-‐-tape6‐proc) for running each test file in its own subprocess.
 - [tape6-server](./Utility-‐-tape6‐server) for serving files and running tests in a web server.
 - [tape6-runner](./Utility-‐-tape6‐runner) for helping writing custom shell scripts.
 
@@ -187,7 +189,6 @@ Test output can be controlled by flags. See [Supported flags](./Supported-flags)
 
 Check out the sister projects:
 
-- [tape-six-proc](https://www.npmjs.com/package/tape-six-proc) &mdash; runs test files in separate processes instead of worker threads.
 - [tape-six-puppeteer](https://www.npmjs.com/package/tape-six-puppeteer) &mdash; automates browser testing with Puppeteer.
 - [tape-six-playwright](https://www.npmjs.com/package/tape-six-playwright) &mdash; automates browser testing with Playwright.
 

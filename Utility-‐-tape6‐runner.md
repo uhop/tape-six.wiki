@@ -20,6 +20,7 @@ The following utilities are available:
 | `bun`    | `tape6-bun`    |
 | `deno`   | `tape6-deno`   |
 | `seq`    | `tape6-seq`    |
+| `proc`   | `tape6-proc`   |
 | `server` | `tape6-server` |
 | `runner` | `tape6-runner` |
 

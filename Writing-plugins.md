@@ -36,12 +36,12 @@ The `name` must be a non-empty string; the `fn` must be a function. Type errors 
 
 Plugin installation lives in the JS module graph, which is per-context. Each runner uses a different isolation model:
 
-| Runner                                                                 | Isolation                                                |
-| ---------------------------------------------------------------------- | -------------------------------------------------------- |
-| `tape6-seq`                                                            | All test files share one process context.                |
-| `tape6` (default)                                                      | Each test file (or batch) runs in its own worker thread. |
-| `tape6-proc` (from [`tape-six-proc`](https://npmjs.com/tape-six-proc)) | Each test file runs in its own subprocess.               |
-| browser (`tape6-server`)                                               | Each test file runs in its own `iframe`.                 |
+| Runner                   | Isolation                                                |
+| ------------------------ | -------------------------------------------------------- |
+| `tape6-seq`              | All test files share one process context.                |
+| `tape6` (default)        | Each test file (or batch) runs in its own worker thread. |
+| `tape6-proc`             | Each test file runs in its own subprocess.               |
+| browser (`tape6-server`) | Each test file runs in its own `iframe`.                 |
 
 A plugin imported in test file A is **only** visible in test file B if A and B share the same context. That happens to be true under `tape6-seq` but is _not_ true under `tape6`, `tape6-proc`, or in the browser. Tests that pass locally under one runner can fail under another.
 
