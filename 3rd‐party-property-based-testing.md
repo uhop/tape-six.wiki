@@ -2,6 +2,8 @@
 
 Property-based testing generates many random inputs and checks an invariant holds for all of them. `tape-six` doesn't ship a generator — bring [`fast-check`](https://fast-check.dev/) (or another lib that throws on counterexample) and assert via `t.*`.
 
+For fast-check, the [`tape-six-fast-check`](https://www.npmjs.com/package/tape-six-fast-check) plugin is the shorter route: `t.prop()` runs a property and `t.scheduler()` tests race conditions, each reported as one assertion that carries the shrunk counterexample, the seed, and the replay path as structured data. The patterns below use fast-check directly, inside plain tests.
+
 ## fast-check
 
 Install: `npm install --save-dev fast-check`. Throws plain `Error` (not `AssertionError`) on counterexample, with a message containing the failing seed and shrunk inputs.
