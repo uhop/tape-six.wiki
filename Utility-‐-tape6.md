@@ -145,6 +145,8 @@ It is ignored by tests running in the browser.
 
 It is used mostly for postprocessing of test results. See `tape-six-proc`.
 
+Each event is one JSON object on its own line. A test's `end` event carries `fail`, `skip`, `todo`, and `diffTime`, the test's duration in milliseconds, so the output is the machine-readable source for per-test outcome and timing. On the command line this variable is the only way to select the JSONL reporter: the `J` flag applies to the web application only.
+
 Example:
 
 ```js
