@@ -49,6 +49,17 @@ With this configuration `tape6` can be invoked as:
 npm test
 ```
 
+## Exit status
+
+`tape6` exits with `0` when every test passed and with `1` when the run failed: a failed assertion outside a `todo` test, a bail-out, a test file that throws while loading, a worker stopped by [`TAPE6_WORKER_TIMEOUT`](#tape6_worker_timeout), or no test files found. A test file run directly (`node tests/test-foo.js`) exits the same way. To tell whether a run passed, check this status. A pipe such as `npm test | tail` reports the status of `tail`, so read the status apart from the output (`npm test; echo "exit=$?"`) or set `pipefail` in the same command: `set -o pipefail; npm test | tail; echo "exit=$?"`.
+
+Each reporter also marks the end of the run:
+
+- TTY &mdash; the summary line starts with ♥️ when the run passed and with ⛔ when it failed. A bail-out stops the run without a failed assertion, so its summary reads `failed: 0` next to ⛔.
+- TAP &mdash; `# ok` or `# not ok` near the end.
+- MIN &mdash; the last line ends with `Fail: false` or `Fail: true`.
+- JSONL &mdash; the last event, `{"type":"end","test":0,…}`, carries `"fail":false` or `"fail":true`.
+
 # Configuring `tape6`
 
 The utility can be invoked like that:
