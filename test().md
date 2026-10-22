@@ -28,7 +28,7 @@ This function registers a test suite. Available options:
 - `test.todo(name, options, testFn)` &mdash; registers a test suite that is marked as work in progress.
   - Tests in this suite will be executed, errors will be reported but not counted as failures.
   - It is used to mark tests for incomplete features under development.
-- `test.asPromise(name, options, testPromiseFn)` &mdash; registers a test suite to be executed asynchronously using the callback-style API to notify that the test suite is finished.
+- `test.asPromise(name, options, testPromiseFn)` &mdash; registers a test suite to be executed asynchronously using the callback-style API to notify that the test suite is finished. The test function is expected to be synchronous: it wires `resolve()` and `reject()` into callback-based code, and asynchronous logic belongs in a plain `test()`.
   - The test function has a different signature: `testPromiseFn(tester, resolve, reject)`.
     - The whole `resolve`/`reject` pair is modeled after the `Promise` API.
     - The `resolve` function is used to notify that the test suite is finished successfully.
