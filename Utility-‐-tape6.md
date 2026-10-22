@@ -198,6 +198,8 @@ This complements the per-test `timeout` option: the per-test timeout reports and
 
 A file that reaches its deadline fails with `Terminated after <n>ms`, whether its worker stops on its own or has to be killed. The files after it still run. With fail-once (`O`) on, the deadline stops the run like any other failure.
 
+[`tape6-seq`](#tape6-seq) runs all files inside the runner's process, so it has no worker to kill: its deadline stops a file only when the test honors `t.signal`, and a test that ignores the signal runs on, holding up the run. To stop a hung test, use `tape6` or [`tape6-proc`](Utility-‐-tape6‐proc).
+
 Example:
 
 ```js
@@ -272,7 +274,7 @@ If you like to run tests in separate processes, use [tape6-proc](Utility-‐-tap
 `tape6-seq` is an in-process sequential test runner. It runs tests one by one in the same process.
 This can be faster than `tape6` because no need to spin up a thread. It doesn't run tests in parallel so global updates do not affect other tests.
 
-It supports the same options and configuration as `tape6`.
+It supports the same options and configuration as `tape6`. Its [`TAPE6_WORKER_TIMEOUT`](#tape6_worker_timeout) cannot stop a test that ignores `t.signal`, since there is no separate worker to kill.
 
 By default, `tape6-seq` runs using Node. If you want to run it with Bun or Deno, use the following commands:
 
