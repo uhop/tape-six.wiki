@@ -240,8 +240,8 @@ its own or has to be killed. The files after it still run. With fail-once (`O`) 
 stops the run like any other failure.
 
 [`tape6-seq`](#tape6-seq) runs all files inside the runner's process, so it has no worker to kill:
-its deadline stops a file only when the test honors `t.signal`, and a test that ignores the signal
-runs on, holding up the run. To stop a hung test, use `tape6` or
+its deadline stops a test at its next assert or when it honors `t.signal`, and a test that does
+neither runs on, holding up the run. To stop a hung test, use `tape6` or
 [`tape6-proc`](Utility-‐-tape6‐proc).
 
 Example:
