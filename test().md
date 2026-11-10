@@ -61,10 +61,13 @@ The arguments mentioned above are:
   - `skip` &mdash; if `true`, the test suite will be skipped.
   - `todo` &mdash; if `true`, the test suite will be marked as work in progress.
   - `timeout` &mdash; the optional timeout in milliseconds. It is used for asynchronous tests.
-    - If the timeout is exceeded, the test suite will be marked as failed.
+    - If the timeout is exceeded, the test suite will be marked as failed, and `tape6` stops waiting
+      for it and goes on to the next test.
     - **Important:** JavaScript does not provide a generic way to cancel asynchronous operations.
       When the timeout is exceeded, `tape6` will use `signal` property of the tester object to
       indicate that the test should be cancelled. See [Tester](./Tester) for more details.
+    - An assert the test makes after it has ended is reported under the test running then, its
+      message prefixed with `LATE (from "<test name>"): `.
     - The default: no timeout.
   - Hooks (see below for details):
     - `beforeAll` &mdash; a function to be executed before all tests in the suite.

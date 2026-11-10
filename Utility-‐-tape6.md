@@ -211,6 +211,9 @@ the worker first drains cooperatively — it runs its cleanup hooks (`afterEach`
 flushes output. `TAPE6_GRACE_TIMEOUT` is the number of milliseconds the runner waits for that drain
 before force-killing the worker. The default is `5000`.
 
+A stopped test unwinds at its next assert. When that assert runs in a callback outside the test's
+promise chain, the worker stops waiting for the test, runs the cleanup hooks, and ends.
+
 A force-killed worker never gets to report its own ending, so the runner closes out the tests it
 left open. The report stays balanced and the run still finishes with its usual summary and exit
 code.
@@ -228,9 +231,9 @@ TAPE6_GRACE_TIMEOUT=10000 tape6
 A per-file wall-clock budget in milliseconds. On expiry the runner stops that worker (drain, then
 force-kill after `TAPE6_GRACE_TIMEOUT`). The default is `0` (disabled).
 
-This complements the per-test `timeout` option: the per-test timeout fails the test and aborts
-`t.signal` from inside the test, while `TAPE6_WORKER_TIMEOUT` can stop a worker whose test ignores
-`t.signal` and never settles.
+This complements the per-test `timeout` option: the per-test timeout fails the test, aborts
+`t.signal`, and stops waiting for it, but its code keeps running, while `TAPE6_WORKER_TIMEOUT` can
+stop a worker whose test ignores `t.signal` and never settles.
 
 A file that reaches its deadline fails with `Terminated after <n>ms`, whether its worker stops on
 its own or has to be killed. The files after it still run. With fail-once (`O`) on, the deadline
