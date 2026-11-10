@@ -23,6 +23,21 @@ When the configuration snippet is found, it is used to configure the test harnes
 4. A `tests` subsection is read. If it is present, it is added to the list of patterns.
 5. A browser reads the `importmap` section. It is used to configure the browser test harness.
 
+Patterns given on the command line replace the configured ones. This holds for every runner and for
+the browser drivers `tape6-puppeteer` and `tape6-playwright`. When the patterns match no file, the
+run exits with `1` and lists the patterns and where they came from: the command line, `tape6.json`,
+the `tape6` section of `package.json`, or the default patterns. A pattern that arrived with its
+quotes is marked, since a Windows shell can pass single quotes on. In npm scripts, quote patterns
+with escaped double quotes:
+
+```json
+{
+  "scripts": {
+    "test": "tape6 --flags FO \"/tests/test-*.js\""
+  }
+}
+```
+
 `importmap` is the standard import map used in browser tests. See
 [importmap](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) for
 more details.

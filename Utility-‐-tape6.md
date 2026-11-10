@@ -54,8 +54,9 @@ npm test
 ## Exit status
 
 `tape6` exits with `0` when every test passed and with `1` when the run failed: a failed assertion
-outside a `todo` test, a bail-out, a test file that throws while loading, a worker stopped by
-[`TAPE6_WORKER_TIMEOUT`](#tape6_worker_timeout), or no test files found. A test file run directly
+outside a `todo` test, a bail-out, a test file that throws while loading or declares no tests, a
+worker stopped by [`TAPE6_WORKER_TIMEOUT`](#tape6_worker_timeout), or no test files found (see
+[Configuring tests](./Set-up-tests) for what that message lists). A test file run directly
 (`node tests/test-foo.js`) exits the same way. To tell whether a run passed, check this status. A
 pipe such as `npm test | tail` reports the status of `tail`, so read the status apart from the
 output (`npm test; echo "exit=$?"`) or set `pipefail` in the same command:
