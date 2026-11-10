@@ -82,8 +82,8 @@ worker mid-run &mdash; not just stop launching new files.
 
 A test process that exits without finishing its report fails with the reason it exited: a non-zero
 exit code, a signal, a timeout, or `exited mid-test` when it quit with a test still open. A file
-that registers no tests passes, and a process that exits after a fail-once stop or a bail-out adds
-no failure of its own.
+that registers no tests fails with `No tests found`, as under the other runners, and a process that
+exits after a fail-once stop or a bail-out adds no failure of its own.
 
 # Implementation details
 
