@@ -1,18 +1,21 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
 
-`test` is the entry point to the test suite:
+`test` is the entry point to the test suite, exported both as the default and by name:
 
 ```js
 import test from 'tape-six';
-// import {test} from 'tape-six';
 
 // CommonJS (named import is recommended):
 // const {test} = require('tape-six');
 ```
 
-To help port tests from other frameworks, `test()` is aliased as `suite()`, `describe()` and `it()`. The aliases are exported from the package.
+To help port tests from other frameworks, `test()` is aliased as `suite()`, `describe()` and `it()`.
+The aliases are exported from the package.
 
-When called inside a test body, `test()` and its aliases automatically delegate to the current tester's `t.test()` method. The same applies to `test.skip()`, `test.todo()`, and `test.asPromise()`. Using `t.test()` directly is still preferred because it makes the delegation explicit.
+When called inside a test body, `test()` and its aliases automatically delegate to the current
+tester's `t.test()` method. The same applies to `test.skip()`, `test.todo()`, and
+`test.asPromise()`. Using `t.test()` directly is still preferred because it makes the delegation
+explicit.
 
 # Signatures
 
@@ -25,10 +28,14 @@ This function registers a test suite. Available options:
     - The test function can be async or sync. No need to return a promise.
 - `test.skip(name, options, testFn)` &mdash; registers a test suite to be skipped.
   - It is used to mark a test suite to be skipped. It will not be executed.
-- `test.todo(name, options, testFn)` &mdash; registers a test suite that is marked as work in progress.
+- `test.todo(name, options, testFn)` &mdash; registers a test suite that is marked as work in
+  progress.
   - Tests in this suite will be executed, errors will be reported but not counted as failures.
   - It is used to mark tests for incomplete features under development.
-- `test.asPromise(name, options, testPromiseFn)` &mdash; registers a test suite to be executed asynchronously using the callback-style API to notify that the test suite is finished. The test function is expected to be synchronous: it wires `resolve()` and `reject()` into callback-based code, and asynchronous logic belongs in a plain `test()`.
+- `test.asPromise(name, options, testPromiseFn)` &mdash; registers a test suite to be executed
+  asynchronously using the callback-style API to notify that the test suite is finished. The test
+  function is expected to be synchronous: it wires `resolve()` and `reject()` into callback-based
+  code, and asynchronous logic belongs in a plain `test()`.
   - The test function has a different signature: `testPromiseFn(tester, resolve, reject)`.
     - The whole `resolve`/`reject` pair is modeled after the `Promise` API.
     - The `resolve` function is used to notify that the test suite is finished successfully.
@@ -36,15 +43,18 @@ This function registers a test suite. Available options:
     - The `reject` function is used to notify that the test suite is finished with an error.
       - The error passed to `reject()` will be reported as a failure.
 
-All three arguments (`name`, `options`, `testFn` or `testPromiseFn`) are optional and can be used in any order (they are recognized by their types).
+All three arguments (`name`, `options`, `testFn` or `testPromiseFn`) are optional and can be used in
+any order (they are recognized by their types).
 
 # Arguments
 
 The arguments mentioned above are:
 
-- `name` &mdash; the optional name of the test suite. If not provided, it will be set to the name of the test function or `'(anonymous)'`.
+- `name` &mdash; the optional name of the test suite. If not provided, it will be set to the name of
+  the test function or `'(anonymous)'`.
 - `options` &mdash; the optional options object. Available options:
-  - `name` &mdash; the optional name of the test suite. If not provided, it will be set to the name of the test function or `'(anonymous)'`.
+  - `name` &mdash; the optional name of the test suite. If not provided, it will be set to the name
+    of the test function or `'(anonymous)'`.
     - Can be overridden by the `name` argument.
   - `testFn` &mdash; the optional test function to be executed (see below).
     - Can be overridden by the `testFn` argument.
@@ -53,8 +63,8 @@ The arguments mentioned above are:
   - `timeout` &mdash; the optional timeout in milliseconds. It is used for asynchronous tests.
     - If the timeout is exceeded, the test suite will be marked as failed.
     - **Important:** JavaScript does not provide a generic way to cancel asynchronous operations.
-      When the timeout is exceeded, `tape6` will use `signal` property of the tester object
-      to indicate that the test should be cancelled. See [Tester](./Tester) for more details.
+      When the timeout is exceeded, `tape6` will use `signal` property of the tester object to
+      indicate that the test should be cancelled. See [Tester](./Tester) for more details.
     - The default: no timeout.
   - Hooks (see below for details):
     - `beforeAll` &mdash; a function to be executed before all tests in the suite.
@@ -65,10 +75,12 @@ The arguments mentioned above are:
       - If both are set, `beforeAll` will be executed before `before`.
     - `after` &mdash; an alias for `afterAll`.
       - If both are set, `afterAll` will be executed after `after`.
-- `testFn` &mdash; a test function to be executed. It will be called with the `tester` object.
-  The result will be ignored.
+- `testFn` &mdash; a test function to be executed. It will be called with the `tester` object. The
+  result will be ignored.
   - This function can be synchronous or asynchronous.
-- `testPromiseFn` &mdash; a callback-based test function to be executed (see below). It will be called with the `tester` object and two callbacks: `resolve` and `reject` modeled on the [Promise API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise).
+- `testPromiseFn` &mdash; a callback-based test function to be executed (see below). It will be
+  called with the `tester` object and two callbacks: `resolve` and `reject` modeled on the
+  [Promise API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise).
   - Value supplied to `resolve()` will be ignored.
   - Value supplied to `reject()` will be used as the error message.
 
@@ -154,7 +166,8 @@ test('top', async t => {
 });
 ```
 
-Since top-level `test()` (and its aliases `describe()`, `it()`, `suite()`) automatically delegate to the current tester when called inside a test body, the following is equivalent:
+Since top-level `test()` (and its aliases `describe()`, `it()`, `suite()`) automatically delegate to
+the current tester when called inside a test body, the following is equivalent:
 
 ```js
 test('top', async t => {
@@ -171,17 +184,18 @@ test('top', async t => {
 });
 ```
 
-Using `t.test()` is preferred because it makes the delegation explicit. The top-level form is convenient when porting tests from frameworks like Mocha or Jest that use `describe()`/`it()` without a tester object.
+Using `t.test()` is preferred because it makes the delegation explicit. The top-level form is
+convenient when porting tests from frameworks like Mocha or Jest that use `describe()`/`it()`
+without a tester object.
 
 The same delegation applies to `test.skip()`, `test.todo()`, and `test.asPromise()`.
 
 # Asynchronous tests
 
-`test()` registers a test that will be executed asynchronously later.
-It returns a promise that resolves when the test is completed.
-Generally tests will be executed in the order of their registration in the file.
-In most cases there is no need to wait for the test to complete unless
-you want to analyze the results of the test.
+`test()` registers a test that will be executed asynchronously later. It returns a promise that
+resolves when the test is completed. Generally tests will be executed in the order of their
+registration in the file. In most cases there is no need to wait for the test to complete unless you
+want to analyze the results of the test.
 
 The situation is totally different for embedded tests because it may affect the order of execution.
 
@@ -219,9 +233,8 @@ Now if we run the test the result will be not exactly what we expected:
 ✓ bar  3  0  - 1.877ms
 ```
 
-You can see that the order of execution is not what we expected:
-`nested` should be executed before `pass #2` yet we can clearly see
-that it is executed after `pass #2`.
+You can see that the order of execution is not what we expected: `nested` should be executed before
+`pass #2` yet we can clearly see that it is executed after `pass #2`.
 
 If we make this test more elaborate:
 
@@ -255,10 +268,10 @@ The result will be:
 ✓ bar  5  0  - 2.217ms
 ```
 
-As you can see all "synchronous" checks are executed before any asynchronous tests.
-All asynchronous tests are executed at the end of an outer test in the order of their declaration.
-The outer test (`bar`) didn't finish until all embedded tests were executed.
-Every embedded test has waited for the previous test, if any, to finish.
+As you can see all "synchronous" checks are executed before any asynchronous tests. All asynchronous
+tests are executed at the end of an outer test in the order of their declaration. The outer test
+(`bar`) didn't finish until all embedded tests were executed. Every embedded test has waited for the
+previous test, if any, to finish.
 
 Most probably it is not what you expected. How to fix it? Use `async` and `await` properly:
 

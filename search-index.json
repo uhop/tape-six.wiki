@@ -1036,7 +1036,7 @@
       "title": "Signatures",
       "heading": "Signatures",
       "anchor": "",
-      "text": "test is the entry point to the test suite: import test from 'tape-six'; // import {test} from 'tape-six'; // CommonJS (named import is recommended): // const {test} = require('tape-six'); To help port tests from other frameworks, test() is aliased as suite(), describe() and it(). The aliases are exported from the package. When called inside a test body, test() and its aliases automatically delegate to the current tester's t.test() method. The same applies to test.skip(), test.todo(), and test.asPromise(). Using t.test() directly is still preferred because it makes the delegation explicit."
+      "text": "test is the entry point to the test suite, exported both as the default and by name: import test from 'tape-six'; // CommonJS (named import is recommended): // const {test} = require('tape-six'); To help port tests from other frameworks, test() is aliased as suite(), describe() and it(). The aliases are exported from the package. When called inside a test body, test() and its aliases automatically delegate to the current tester's t.test() method. The same applies to test.skip(), test.todo(), and test.asPromise(). Using t.test() directly is still preferred because it makes the delegation explicit."
     },
     {
       "id": 129,

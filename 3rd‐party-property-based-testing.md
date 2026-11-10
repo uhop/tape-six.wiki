@@ -1,12 +1,18 @@
 # 3rd-party property-based testing
 
-Property-based testing generates many random inputs and checks an invariant holds for all of them. `tape-six` doesn't ship a generator — bring [`fast-check`](https://fast-check.dev/) (or another lib that throws on counterexample) and assert via `t.*`.
+Property-based testing generates many random inputs and checks an invariant holds for all of them.
+`tape-six` doesn't ship a generator — bring [`fast-check`](https://fast-check.dev/) (or another lib
+that throws on counterexample) and assert via `t.*`.
 
-For fast-check, the [`tape-six-fast-check`](https://www.npmjs.com/package/tape-six-fast-check) plugin is the shorter route: `t.prop()` runs a property and `t.scheduler()` tests race conditions, each reported as one assertion that carries the shrunk counterexample, the seed, and the replay path as structured data. The patterns below use fast-check directly, inside plain tests.
+For fast-check, the [`tape-six-fast-check`](https://www.npmjs.com/package/tape-six-fast-check)
+plugin is the shorter route: `t.prop()` runs a property and `t.scheduler()` tests race conditions,
+each reported as one assertion that carries the shrunk counterexample, the seed, and the replay path
+as structured data. The patterns below use fast-check directly, inside plain tests.
 
 ## fast-check
 
-Install: `npm install --save-dev fast-check`. Throws plain `Error` (not `AssertionError`) on counterexample, with a message containing the failing seed and shrunk inputs.
+Install: `npm install --save-dev fast-check`. Throws plain `Error` (not `AssertionError`) on
+counterexample, with a message containing the failing seed and shrunk inputs.
 
 ### Passing property
 
@@ -24,11 +30,13 @@ test('string concat is associative', t => {
 });
 ```
 
-`fc.assert` runs the property a configurable number of times (default 100) and returns silently on success. Add a `t.pass()` so the test contributes a counted assertion.
+`fc.assert` runs the property a configurable number of times (default 100) and returns silently on
+success. Add a `t.pass()` so the test contributes a counted assertion.
 
 ### Failing property — caught with t.throws
 
-For negative-case tests where you _expect_ the property to fail (e.g. demonstrating a counterexample exists), wrap with `t.throws`:
+For negative-case tests where you _expect_ the property to fail (e.g. demonstrating a counterexample
+exists), wrap with `t.throws`:
 
 ```js
 test('addition is not subtraction', t => {
@@ -42,7 +50,8 @@ test('addition is not subtraction', t => {
 
 ### Failure rendering
 
-A real test failure (the property is supposed to hold but doesn't) surfaces as `UNEXPECTED EXCEPTION` with fast-check's diagnostic message rendered as-is:
+A real test failure (the property is supposed to hold but doesn't) surfaces as
+`UNEXPECTED EXCEPTION` with fast-check's diagnostic message rendered as-is:
 
 ```
 not ok N UNEXPECTED EXCEPTION: Error: Property failed after 4 tests
@@ -51,9 +60,13 @@ not ok N UNEXPECTED EXCEPTION: Error: Property failed after 4 tests
   Shrunk: ...
 ```
 
-The seed and path let you reproduce the exact failure with `fc.assert(prop, {seed: ..., path: ...})`. fast-check's report is deliberately passed through unparsed — it is well-designed as-is.
+The seed and path let you reproduce the exact failure with
+`fc.assert(prop, {seed: ..., path: ...})`. fast-check's report is deliberately passed through
+unparsed — it is well-designed as-is.
 
-fast-check also sets `error.cause` to the root failure from inside your predicate, and tape-six unchains `cause` (and `AggregateError` members) generically for every reported error — so the failing line of _your_ code surfaces without any fast-check-specific handling:
+fast-check also sets `error.cause` to the root failure from inside your predicate, and tape-six
+unchains `cause` (and `AggregateError` members) generically for every reported error — so the
+failing line of _your_ code surfaces without any fast-check-specific handling:
 
 ```
   causes:
@@ -68,11 +81,15 @@ fast-check also sets `error.cause` to the root failure from inside your predicat
 fc.assert(prop, {numRuns: 1000, seed: 42}); // deterministic, more iterations
 ```
 
-Useful when a flaky property needs investigation, or when you want to lock down a known-good seed in CI.
+Useful when a flaky property needs investigation, or when you want to lock down a known-good seed in
+CI.
 
 ## Race conditions with fc.scheduler
 
-`fc.scheduler()` is an arbitrary that takes control of promise resolution order and explores interleavings — first-class race-condition testing with the same shrink-and-replay mechanics as plain properties. Wrap the async operations under test with `s.scheduleFunction(...)` (or `s.schedule(promise)`), then `await s.waitAll()`:
+`fc.scheduler()` is an arbitrary that takes control of promise resolution order and explores
+interleavings — first-class race-condition testing with the same shrink-and-replay mechanics as
+plain properties. Wrap the async operations under test with `s.scheduleFunction(...)` (or
+`s.schedule(promise)`), then `await s.waitAll()`:
 
 ```js
 import * as fc from 'fast-check';
@@ -100,11 +117,17 @@ test('fc.scheduler finds the lost-update interleaving', async t => {
 });
 ```
 
-Here the property _should_ fail — the read-modify-write is not atomic, and the scheduler finds the ordering where both calls read `0` — so the demo asserts the rejection with `t.rejects`. In a real suite the property guards code that is supposed to be interleaving-safe, and a failure report carries the schedule that broke it plus the seed/path to replay it deterministically (`fc.schedulerFor` replays a specific ordering).
+Here the property _should_ fail — the read-modify-write is not atomic, and the scheduler finds the
+ordering where both calls read `0` — so the demo asserts the rejection with `t.rejects`. In a real
+suite the property guards code that is supposed to be interleaving-safe, and a failure report
+carries the schedule that broke it plus the seed/path to replay it deterministically
+(`fc.schedulerFor` replays a specific ordering).
 
 ## Model-based testing
 
-fast-check also tests stateful APIs against a simplified model: commands mutate the real system and the model together and check they agree; on failure the _command sequence_ shrinks to a minimal reproduction:
+fast-check also tests stateful APIs against a simplified model: commands mutate the real system and
+the model together and check they agree; on failure the _command sequence_ shrinks to a minimal
+reproduction:
 
 ```js
 class Counter {
@@ -149,7 +172,10 @@ test('Counter matches its model under command sequences', t => {
 });
 ```
 
-`check(model)` gates when a command is applicable (always `true` here); `run(model, real)` applies it to both and asserts agreement. Use `fc.asyncModelRun` for async systems. Real command arbitraries usually carry generated arguments — e.g. `fc.nat().map(n => new AddCommand(n))` — rather than `fc.constant`.
+`check(model)` gates when a command is applicable (always `true` here); `run(model, real)` applies
+it to both and asserts agreement. Use `fc.asyncModelRun` for async systems. Real command arbitraries
+usually carry generated arguments — e.g. `fc.nat().map(n => new AddCommand(n))` — rather than
+`fc.constant`.
 
 ## Browser tests
 
@@ -167,7 +193,8 @@ test('Counter matches its model under command sequences', t => {
 }
 ```
 
-Verify the path against `node_modules/fast-check/package.json#exports` for the version you installed.
+Verify the path against `node_modules/fast-check/package.json#exports` for the version you
+installed.
 
 ## See also
 

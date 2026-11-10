@@ -1,4 +1,6 @@
-`tape-six` supports hooks that run before and after tests. Hooks set up and tear down resources (databases, file systems, etc.) required by the tests. They are scoped to a test suite and run regardless of whether a test passes or fails.
+`tape-six` supports hooks that run before and after tests. Hooks set up and tear down resources
+(databases, file systems, etc.) required by the tests. They are scoped to a test suite and run
+regardless of whether a test passes or fails.
 
 There are two types of hooks:
 
@@ -22,7 +24,10 @@ These functions are available as:
 
 Additionally these names are used as properties for test options (see [test()](<./test()>)).
 
-When called inside a test body, top-level hook functions automatically delegate to the current tester — `beforeEach(fn)` inside a test body is equivalent to `t.beforeEach(fn)`. Using `t.beforeEach()` directly is still preferred because it makes the delegation explicit. The top-level form is convenient when porting tests from Mocha or Jest.
+When called inside a test body, top-level hook functions automatically delegate to the current
+tester — `beforeEach(fn)` inside a test body is equivalent to `t.beforeEach(fn)`. Using
+`t.beforeEach()` directly is still preferred because it makes the delegation explicit. The top-level
+form is convenient when porting tests from Mocha or Jest.
 
 # Examples for nested tests
 
@@ -68,8 +73,7 @@ log: global afterAll
 
 As you can see, global hooks run only for top-level tests, not for nested ones.
 
-Let's define hooks for nested tests at the top-level test.
-The preferred way is to use `t.` methods:
+Let's define hooks for nested tests at the top-level test. The preferred way is to use `t.` methods:
 
 ```ts
 import {test, beforeAll, afterAll, beforeEach, afterEach} from 'tape-six';
@@ -129,9 +133,11 @@ Highlights:
 - Top-level `afterEach` runs after each nested test.
 - Like before, no global hooks run for nested tests.
 
-We can nest tests as deep as we like but at every scope we should define hooks if we want to run them.
+We can nest tests as deep as we like but at every scope we should define hooks if we want to run
+them.
 
-Since top-level hook functions auto-delegate to the current tester when called inside a test body, the following produces the same result:
+Since top-level hook functions auto-delegate to the current tester when called inside a test body,
+the following produces the same result:
 
 ```ts
 import {test, beforeAll, afterAll, beforeEach, afterEach} from 'tape-six';
@@ -159,7 +165,9 @@ test('top level', async t => {
 });
 ```
 
-Using `t.beforeAll()`, `t.afterAll()`, etc. is still preferred because it makes the scope explicit. The top-level form is convenient for porting tests from Mocha or Jest where `before()`/`after()` are globals.
+Using `t.beforeAll()`, `t.afterAll()`, etc. is still preferred because it makes the scope explicit.
+The top-level form is convenient for porting tests from Mocha or Jest where `before()`/`after()` are
+globals.
 
 # Examples of reusing hooks
 
@@ -214,7 +222,10 @@ Now all nested tests run with shared hooks.
 
 # Examples of hooks order
 
-Multiple hooks can be registered with the same function, e.g., it is possible to register multiple `beforeEach` hooks. All "before" hooks run in the order of their registration, `beforeAll` hooks run before `beforeEach` hooks. All "after" hooks run in the reversed order of their registration, `afterAll` hooks run after `afterEach` hooks.
+Multiple hooks can be registered with the same function, e.g., it is possible to register multiple
+`beforeEach` hooks. All "before" hooks run in the order of their registration, `beforeAll` hooks run
+before `beforeEach` hooks. All "after" hooks run in the reversed order of their registration,
+`afterAll` hooks run after `afterEach` hooks.
 
 ```ts
 import test from 'tape-six';

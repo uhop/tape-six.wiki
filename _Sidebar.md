@@ -45,4 +45,5 @@
 
 ---
 
-Sisters: [puppeteer](https://github.com/uhop/tape-six-puppeteer/wiki) &middot; [playwright](https://github.com/uhop/tape-six-playwright/wiki)
+Sisters: [puppeteer](https://github.com/uhop/tape-six-puppeteer/wiki) &middot;
+[playwright](https://github.com/uhop/tape-six-playwright/wiki)

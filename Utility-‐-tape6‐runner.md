@@ -1,7 +1,7 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
 
-`tape6-runner` is a helper to run tests in different environments. It returns paths
-of various utilities.
+`tape6-runner` is a helper to run tests in different environments. It returns paths of various
+utilities.
 
 # Usage
 

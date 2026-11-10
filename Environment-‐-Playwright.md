@@ -1,14 +1,17 @@
-This environment is based on [Environment - browsers](./Environment-‐-Browsers). Read it first to learn how to run a server and write tests.
+This environment is based on [Environment - browsers](./Environment-‐-Browsers). Read it first to
+learn how to run a server and write tests.
 
 # Playwright
 
-[Playwright](https://npmjs.com/package/playwright) is a browser automation library. It can run individual tests in a browser using
-a command-line interface.
+[Playwright](https://npmjs.com/package/playwright) is a browser automation library. It can run
+individual tests in a browser using a command-line interface.
 
-For automated testing, consider the dedicated package: [tape-six-playwright](https://www.npmjs.com/package/tape-six-playwright).
+For automated testing, consider the dedicated package:
+[tape-six-playwright](https://www.npmjs.com/package/tape-six-playwright).
 
-Example of a custom Playwright script for the test shown in [Environment - browsers](./Environment-‐-Browsers)
-(it assumes that the server is running at `http://localhost:3000`):
+Example of a custom Playwright script for the test shown in
+[Environment - browsers](./Environment-‐-Browsers) (it assumes that the server is running at
+`http://localhost:3000`):
 
 ```js
 import process from 'node:process';

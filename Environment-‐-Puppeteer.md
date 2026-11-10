@@ -1,14 +1,17 @@
-This environment is based on [Environment - browsers](./Environment-‐-Browsers). Read it first to learn how to run a server and write tests.
+This environment is based on [Environment - browsers](./Environment-‐-Browsers). Read it first to
+learn how to run a server and write tests.
 
 # Puppeteer
 
-[Puppeteer](https://npmjs.com/package/puppeteer) is a browser automation library. It can run individual tests in a browser using
-a command-line interface.
+[Puppeteer](https://npmjs.com/package/puppeteer) is a browser automation library. It can run
+individual tests in a browser using a command-line interface.
 
-For automated testing, consider the dedicated package: [tape-six-puppeteer](https://www.npmjs.com/package/tape-six-puppeteer).
+For automated testing, consider the dedicated package:
+[tape-six-puppeteer](https://www.npmjs.com/package/tape-six-puppeteer).
 
-Example of a custom Puppeteer script for the test shown in [Environment - browsers](./Environment-‐-Browsers)
-(it assumes that the server is running at `http://localhost:3000`):
+Example of a custom Puppeteer script for the test shown in
+[Environment - browsers](./Environment-‐-Browsers) (it assumes that the server is running at
+`http://localhost:3000`):
 
 ```js
 import process from 'node:process';

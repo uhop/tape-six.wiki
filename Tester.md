@@ -4,7 +4,9 @@
 
 # Available properties
 
-- `signal` &mdash; a signal ([AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal)) to cancel asynchronous operations.
+- `signal` &mdash; a signal
+  ([AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal)) to cancel
+  asynchronous operations.
   - It is triggered when the test is stopped or timed out.
   - It is useful to control potentially run-away asynchronous operations.
 
@@ -62,7 +64,8 @@ The following methods are available (all `msg` arguments are optional):
   - `deepLooseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are deeply loosely equal.
     - Individual components of `a` and `b` are compared recursively using the loose equality.
   - `notDeepLooseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are not deeply loosely equal.
-  - `throws(fn, msg)` &mdash; asserts that `fn` throws. Returns the thrown value for further checks, or `undefined` when nothing was thrown.
+  - `throws(fn, msg)` &mdash; asserts that `fn` throws. Returns the thrown value for further checks,
+    or `undefined` when nothing was thrown.
     - `fn` is called with no arguments in the global context.
   - `doesNotThrow(fn, msg)` &mdash; asserts that `fn` does not throw.
   - `matchString(string, regexp, msg)` &mdash; asserts that `string` matches `regexp`.
@@ -70,40 +73,57 @@ The following methods are available (all `msg` arguments are optional):
   - `match(a, b, msg)` &mdash; asserts that `a` matches `b`.
     - See [deep6's match()](<https://github.com/uhop/deep6/wiki/match()>) for details.
   - `doesNotMatch(a, b, msg)` &mdash; asserts that `a` does not match `b`.
-  - `rejects(promise, msg)` &mdash; asserts that `promise` rejects. Resolves to the rejection reason for further checks, or `undefined` when the promise resolved.
+  - `rejects(promise, msg)` &mdash; asserts that `promise` rejects. Resolves to the rejection reason
+    for further checks, or `undefined` when the promise resolved.
     - This is an asynchronous method. It is likely to be waited for.
     - `doesNotResolve()` &mdash; an alias of `rejects()`.
-  - `resolves(promise, msg)` &mdash; asserts that `promise` resolves. Resolves to the resolved value for further checks, or `undefined` when the promise rejected.
+  - `resolves(promise, msg)` &mdash; asserts that `promise` resolves. Resolves to the resolved value
+    for further checks, or `undefined` when the promise rejected.
     - This is an asynchronous method. It is likely to be waited for.
     - `doesNotReject()` &mdash; an alias of `resolves()`.
 - Embedded test suites (all of them are asynchronous and should be waited for):
   - `test(name, options, testFn)` &mdash; runs a test suite asynchronously. See `test()` above.
-  - `skip(name, options, testFn)` &mdash; skips a test suite asynchronously. See `test.skip()` above.
-  - `todo(name, options, testFn)` &mdash; runs a provisional test suite asynchronously. See `test.todo()` above.
-  - `asPromise(name, options, testPromiseFn)` &mdash; runs a test suite asynchronously. See `test.asPromise()` above.
-  - Note: the top-level `test()` and its aliases (`describe()`, `it()`, `suite()`) auto-delegate to `t.test()` when called inside a test body. Using `t.test()` directly is preferred.
+  - `skip(name, options, testFn)` &mdash; skips a test suite asynchronously. See `test.skip()`
+    above.
+  - `todo(name, options, testFn)` &mdash; runs a provisional test suite asynchronously. See
+    `test.todo()` above.
+  - `asPromise(name, options, testPromiseFn)` &mdash; runs a test suite asynchronously. See
+    `test.asPromise()` above.
+  - Note: the top-level `test()` and its aliases (`describe()`, `it()`, `suite()`) auto-delegate to
+    `t.test()` when called inside a test body. Using `t.test()` directly is preferred.
 - Miscellaneous:
-  - `any` &mdash; a symbol that can be used in deep equivalency asserts to match any value.
-    See [deep6's any](https://github.com/uhop/deep6/wiki/any) for details.
+  - `any` &mdash; a symbol that can be used in deep equivalency asserts to match any value. See
+    [deep6's any](https://github.com/uhop/deep6/wiki/any) for details.
     - `_` &mdash; an alias of `any`.
-  - `plan(n)` &mdash; records the expected number of direct assertions. Emits a `# plan != count: expected N, ran M` TAP comment at test end if the count diverges (diagnostic only, doesn't fail the test). Subtest assertions don't count toward the parent's plan.
+  - `plan(n)` &mdash; records the expected number of direct assertions. Emits a
+    `# plan != count: expected N, ran M` TAP comment at test end if the count diverges (diagnostic
+    only, doesn't fail the test). Subtest assertions don't count toward the parent's plan.
   - `comment(msg)` &mdash; sends a comment to the test harness. Rarely used.
-  - `skipTest(...args, msg)` &mdash; stands in for one assertion: reports it as skipped and does nothing else. Rename an assertion to `skipTest` to skip it for now (`t.skipTest(a, b, 'msg')` in place of `t.equal(a, b, 'msg')`); the rest of the test still runs, and functions passed to it are not called.
-  - `bailOut(msg)` &mdash; stops the test suite and sends a message to the test harness. The run is reported as failed and exits non-zero, even though no assertion failed.
+  - `skipTest(...args, msg)` &mdash; stands in for one assertion: reports it as skipped and does
+    nothing else. Rename an assertion to `skipTest` to skip it for now (`t.skipTest(a, b, 'msg')` in
+    place of `t.equal(a, b, 'msg')`); the rest of the test still runs, and functions passed to it
+    are not called.
+  - `bailOut(msg)` &mdash; stops the test suite and sends a message to the test harness. The run is
+    reported as failed and exits non-zero, even though no assertion failed.
 - Evaluators:
-  - `OK(condition, msg, options)` &mdash; a high-level helper for evaluating simple expressions. It takes a code snippet as a string and returns a code snippet as a string that checks the condition when evaluated with `eval()`.
+  - `OK(condition, msg, options)` &mdash; a high-level helper for evaluating simple expressions. It
+    takes a code snippet as a string and returns a code snippet as a string that checks the
+    condition when evaluated with `eval()`.
     - _Available since 1.4.0._
     - Aliases: `TRUE()`, `ASSERT()`.
     - Arguments:
       - `condition` is a simple JavaScript expression (a code snippet) as a string.
       - `msg` is a string that describes the condition.
-      - `options` is an object that can contain additional options. Right now the only supported option is `self` &mdash; a string that represents the name of the tester object. Default: `"t"`.
+      - `options` is an object that can contain additional options. Right now the only supported
+        option is `self` &mdash; a string that represents the name of the tester object. Default:
+        `"t"`.
     - Return value: a code as a string that checks the condition when evaluated with `eval()`.
     - Supported signatures:
       - `OK(condition[, msg[, options]])`
       - `OK(condition, options)`
     - If `msg` is not provided, `condition` will be used.
-    - If fails, it provides a dictionary of all top-level variables in the `condition` and their values helping to see what went wrong.
+    - If fails, it provides a dictionary of all top-level variables in the `condition` and their
+      values helping to see what went wrong.
 - Hooks (see [before and after hooks](./Before-and-after-hooks) for more information):
   - `beforeEach(fn)` &mdash; a function that is called before each test in the current scope.
   - `afterEach(fn)` &mdash; a function that is called after each test in the current scope.
@@ -111,9 +131,11 @@ The following methods are available (all `msg` arguments are optional):
   - `afterAll(fn)` &mdash; a function that is called after all tests in the current scope.
   - `before(fn)` &mdash; an alias for `beforeAll(fn)`.
   - `after(fn)` &mdash; an alias for `afterAll(fn)`.
-  - Note: the top-level hook functions auto-delegate to the current tester when called inside a test body. Using `t.beforeAll()`, etc. is preferred.
+  - Note: the top-level hook functions auto-delegate to the current tester when called inside a test
+    body. Using `t.beforeAll()`, etc. is preferred.
 
-In all cases, the `msg` message is optional. If it is not provided, some suitable generic message will be used.
+In all cases, the `msg` message is optional. If it is not provided, some suitable generic message
+will be used.
 
 # Examples
 

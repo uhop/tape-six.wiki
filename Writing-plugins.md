@@ -1,16 +1,22 @@
 # Writing tape-six plugins
 
-A plugin is any module that, when imported, attaches one or more methods to `Tester.prototype`. After the import, every tester instance — every `t` passed to a `test()` callback — gains those methods.
+A plugin is any module that, when imported, attaches one or more methods to `Tester.prototype`.
+After the import, every tester instance — every `t` passed to a `test()` callback — gains those
+methods.
 
-`tape-six` ships [`registerTesterMethod`](#registertestermethod) for the registration step. The built-in `t.OK()` evaluator in `src/OK.js` uses this exact pattern and is the canonical worked example.
+`tape-six` ships [`registerTesterMethod`](#registertestermethod) for the registration step. The
+built-in `t.OK()` evaluator in `src/OK.js` uses this exact pattern and is the canonical worked
+example.
 
 ## When to write a plugin
 
-- Helpers that depend on a specific runtime (`node:child_process`, `node:fs`) or a third-party library you don't want to pull into `tape-six` core.
+- Helpers that depend on a specific runtime (`node:child_process`, `node:fs`) or a third-party
+  library you don't want to pull into `tape-six` core.
 - Domain-specific assertion helpers (HTTP, database, filesystem) that compose existing `t.*` calls.
 - Reporting helpers that emit `comment`/`stdout`/`assert` events through `t.reporter.report(...)`.
 
-If the helper is pure JS, cross-platform, and has at least two consumers in different projects, propose it as a tape-six core feature instead.
+If the helper is pure JS, cross-platform, and has at least two consumers in different projects,
+propose it as a tape-six core feature instead.
 
 ## registerTesterMethod
 
@@ -27,14 +33,17 @@ registerTesterMethod(name: string, fn: (...args: any[]) => any): void;
 Idempotency rules:
 
 - **Same name + same function** — no-op. Re-imports of the same plugin module don't fail.
-- **Same name + different function** — throws. Collisions between plugins surface loudly at registration time, not when a test calls the method.
+- **Same name + different function** — throws. Collisions between plugins surface loudly at
+  registration time, not when a test calls the method.
 - **New name** — installed on `Tester.prototype`.
 
-The `name` must be a non-empty string; the `fn` must be a function. Type errors are thrown synchronously.
+The `name` must be a non-empty string; the `fn` must be a function. Type errors are thrown
+synchronously.
 
 ## Per-file installation — important
 
-Plugin installation lives in the JS module graph, which is per-context. Each runner uses a different isolation model:
+Plugin installation lives in the JS module graph, which is per-context. Each runner uses a different
+isolation model:
 
 | Runner                   | Isolation                                                |
 | ------------------------ | -------------------------------------------------------- |
@@ -43,7 +52,9 @@ Plugin installation lives in the JS module graph, which is per-context. Each run
 | `tape6-proc`             | Each test file runs in its own subprocess.               |
 | browser (`tape6-server`) | Each test file runs in its own `iframe`.                 |
 
-A plugin imported in test file A is **only** visible in test file B if A and B share the same context. That happens to be true under `tape6-seq` but is _not_ true under `tape6`, `tape6-proc`, or in the browser. Tests that pass locally under one runner can fail under another.
+A plugin imported in test file A is **only** visible in test file B if A and B share the same
+context. That happens to be true under `tape6-seq` but is _not_ true under `tape6`, `tape6-proc`, or
+in the browser. Tests that pass locally under one runner can fail under another.
 
 **The rule**: every test file that uses a plugin must import it directly.
 
@@ -57,9 +68,12 @@ test('cli exits 0', async t => {
 });
 ```
 
-Module imports dedupe within a single context, so the plugin's side-effect runs once per context. `registerTesterMethod`'s idempotency (same fn → no-op) keeps repeated imports safe — never a "plugin already installed" error from a normal import graph.
+Module imports dedupe within a single context, so the plugin's side-effect runs once per context.
+`registerTesterMethod`'s idempotency (same fn → no-op) keeps repeated imports safe — never a "plugin
+already installed" error from a normal import graph.
 
-Don't put plugin imports in a "test setup" file you load once and forget. There is no "once" across all the contexts a single `npm test` invocation can spin up.
+Don't put plugin imports in a "test setup" file you load once and forget. There is no "once" across
+all the contexts a single `npm test` invocation can spin up.
 
 ## Worked example: a `t.spawnBin()` plugin
 
@@ -107,7 +121,8 @@ test('CLI prints --version', async t => {
 
 ## TypeScript: declare your method on `Tester`
 
-A plugin's prototype mutation is invisible to TS unless you declare it. Use module augmentation alongside the registration:
+A plugin's prototype mutation is invisible to TS unless you declare it. Use module augmentation
+alongside the registration:
 
 ```ts
 // tape-six-spawn.d.ts
@@ -129,11 +144,14 @@ declare module 'tape-six' {
 }
 ```
 
-`tape-six`'s `Tester` is declared as an `interface` (not a `class`) in `index.d.ts` precisely to make this kind of augmentation natural — adding methods doesn't require declaring the full class shape.
+`tape-six`'s `Tester` is declared as an `interface` (not a `class`) in `index.d.ts` precisely to
+make this kind of augmentation natural — adding methods doesn't require declaring the full class
+shape.
 
 ## Emitting events from a plugin
 
-Tester methods that produce assertions should call `this.reporter.report({...})` with the standard event shape:
+Tester methods that produce assertions should call `this.reporter.report({...})` with the standard
+event shape:
 
 ```js
 {
@@ -148,7 +166,9 @@ Tester methods that produce assertions should call `this.reporter.report({...})`
 }
 ```
 
-For comment-style events that don't count as assertions, use `t.comment(msg)` directly. For pass/fail/equality, you can also delegate to the existing `t.*` methods rather than emitting events directly:
+For comment-style events that don't count as assertions, use `t.comment(msg)` directly. For
+pass/fail/equality, you can also delegate to the existing `t.*` methods rather than emitting events
+directly:
 
 ```js
 registerTesterMethod('expectExitCode', async function (bin, args, expected) {
@@ -159,7 +179,9 @@ registerTesterMethod('expectExitCode', async function (bin, args, expected) {
 
 ## Aliases
 
-Tape-six's [`setAliases(source, aliases)`](https://github.com/uhop/tape-six/blob/master/src/Tester.js) is built on `registerTesterMethod`, so it's idempotent for free:
+Tape-six's
+[`setAliases(source, aliases)`](https://github.com/uhop/tape-six/blob/master/src/Tester.js) is built
+on `registerTesterMethod`, so it's idempotent for free:
 
 ```js
 import {setAliases} from 'tape-six/Tester.js';
@@ -172,7 +194,8 @@ setAliases('expectExitCode', 'exitCodeShouldBe, expectExit');
 
 Plugins augmenting `Tester.prototype` share a flat namespace. Two strategies prevent collisions:
 
-1. **Use specific names.** Prefer `t.spawnBin()` over `t.spawn()`, `t.withTempDir()` over `t.tempDir()`.
+1. **Use specific names.** Prefer `t.spawnBin()` over `t.spawn()`, `t.withTempDir()` over
+   `t.tempDir()`.
 2. **Group under a sub-object.** Register a single method that returns a namespace:
 
    ```js
@@ -190,5 +213,7 @@ The second pattern keeps top-level `t.*` clean when a plugin contributes many he
 ## See also
 
 - [Tester](./Tester) — full list of built-in methods on `Tester.prototype`.
-- [3rd-party assertion libraries](./3rd‐party-assertion-libraries) — for assertion libs that don't need a plugin (they throw, tape-six catches).
-- [`src/OK.js`](https://github.com/uhop/tape-six/blob/master/src/OK.js) — the in-tree worked example.
+- [3rd-party assertion libraries](./3rd‐party-assertion-libraries) — for assertion libs that don't
+  need a plugin (they throw, tape-six catches).
+- [`src/OK.js`](https://github.com/uhop/tape-six/blob/master/src/OK.js) — the in-tree worked
+  example.

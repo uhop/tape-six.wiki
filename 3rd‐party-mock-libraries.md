@@ -1,14 +1,18 @@
 # 3rd-party mock libraries
 
-`tape-six` doesn't ship a mocking library. The pattern is bring-your-own: install the lib you want, use it to construct spies/stubs/fakes, and use tape-six's `t.*` assertions to inspect what the mock recorded.
+`tape-six` doesn't ship a mocking library. The pattern is bring-your-own: install the lib you want,
+use it to construct spies/stubs/fakes, and use tape-six's `t.*` assertions to inspect what the mock
+recorded.
 
 This works because mocks don't usually throw — they record state. Your test asserts on that state.
 
 ## node:test mock (recommended)
 
-Built into Node 20.4+, Bun 1.0+, and Deno 2.0+. Zero install, exposes `mock.fn`, `mock.method`, `mock.timers`, and `mock.module`.
+Built into Node 20.4+, Bun 1.0+, and Deno 2.0+. Zero install, exposes `mock.fn`, `mock.method`,
+`mock.timers`, and `mock.module`.
 
-The `mock` namespace is independent of `node:test`'s test runner — you can pull just the mock helper into a tape-six test:
+The `mock` namespace is independent of `node:test`'s test runner — you can pull just the mock helper
+into a tape-six test:
 
 ```js
 import {mock} from 'node:test';
@@ -55,13 +59,19 @@ test('mock.timers — control setTimeout', t => {
 
 API reference: [Node mock docs](https://nodejs.org/api/test.html#class-mocktracker).
 
-Browser caveat: `node:test` is not available in browsers. If you need spies in browser tests, use sinon (below) with an importmap entry.
+Browser caveat: `node:test` is not available in browsers. If you need spies in browser tests, use
+sinon (below) with an importmap entry.
 
-Cross-runtime caveat: as of 2026-05, `mock` is fully implemented in Node, partially in Deno (no `mock.timers`), and not implemented in Bun. Pin the test file to the `node` (or `node` + `deno`) section in `tape6.importmap` if you target multiple runtimes — see [Set up tests § Per-runtime sections](./Set-up-tests#per-runtime-sections). Tape-six itself uses this pattern for `tests/node/test-mock.js`.
+Cross-runtime caveat: as of 2026-05, `mock` is fully implemented in Node, partially in Deno (no
+`mock.timers`), and not implemented in Bun. Pin the test file to the `node` (or `node` + `deno`)
+section in `tape6.importmap` if you target multiple runtimes — see
+[Set up tests § Per-runtime sections](./Set-up-tests#per-runtime-sections). Tape-six itself uses
+this pattern for `tests/node/test-mock.js`.
 
 ## sinon
 
-[`sinon`](https://sinonjs.org/) works the same way: build a spy/stub/fake, run code, assert with `t.*` on `spy.callCount`, `spy.firstCall.args`, etc.
+[`sinon`](https://sinonjs.org/) works the same way: build a spy/stub/fake, run code, assert with
+`t.*` on `spy.callCount`, `spy.firstCall.args`, etc.
 
 ```js
 import sinon from 'sinon';
@@ -89,17 +99,23 @@ For browser tests, add to `tape6.importmap`:
 }
 ```
 
-The exact path depends on which sinon build you've installed; check `node_modules/sinon/package.json#exports`.
+The exact path depends on which sinon build you've installed; check
+`node_modules/sinon/package.json#exports`.
 
 ## Notes on assertions
 
-Both libraries record state on the spy/stub object — they don't throw on unexpected calls. Use `t.*` to assert:
+Both libraries record state on the spy/stub object — they don't throw on unexpected calls. Use `t.*`
+to assert:
 
 - Call counts → `t.equal(spy.mock.calls.length, n)` or `t.equal(spy.callCount, n)`.
-- Arguments → `t.deepEqual(spy.mock.calls[i].arguments, [...])` or `t.deepEqual(spy.getCall(i).args, [...])`.
-- Return values → `t.equal(spy.mock.calls[i].result, ...)` (node:test) or `t.equal(spy.returnValues[i], ...)` (sinon).
+- Arguments → `t.deepEqual(spy.mock.calls[i].arguments, [...])` or
+  `t.deepEqual(spy.getCall(i).args, [...])`.
+- Return values → `t.equal(spy.mock.calls[i].result, ...)` (node:test) or
+  `t.equal(spy.returnValues[i], ...)` (sinon).
 
-Anything that surfaces an error path (a stub that throws, a spy that wraps a real method that throws) goes through tape-six's normal exception handling — see [3rd-party assertion libraries](./3rd‐party-assertion-libraries).
+Anything that surfaces an error path (a stub that throws, a spy that wraps a real method that
+throws) goes through tape-six's normal exception handling — see
+[3rd-party assertion libraries](./3rd‐party-assertion-libraries).
 
 ## See also
 
