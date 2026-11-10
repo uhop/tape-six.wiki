@@ -227,9 +227,9 @@ TAPE6_GRACE_TIMEOUT=10000 tape6
 A per-file wall-clock budget in milliseconds. On expiry the runner stops that worker (drain, then
 force-kill after `TAPE6_GRACE_TIMEOUT`). The default is `0` (disabled).
 
-This complements the per-test `timeout` option: the per-test timeout reports and signals from inside
-the test, while `TAPE6_WORKER_TIMEOUT` can stop a worker whose test ignores `t.signal` and never
-settles.
+This complements the per-test `timeout` option: the per-test timeout fails the test and aborts
+`t.signal` from inside the test, while `TAPE6_WORKER_TIMEOUT` can stop a worker whose test ignores
+`t.signal` and never settles.
 
 A file that reaches its deadline fails with `Terminated after <n>ms`, whether its worker stops on
 its own or has to be killed. The files after it still run. With fail-once (`O`) on, the deadline
