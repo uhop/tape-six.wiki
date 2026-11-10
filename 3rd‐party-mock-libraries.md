@@ -8,7 +8,7 @@ This works because mocks don't usually throw — they record state. Your test as
 
 ## node:test mock (recommended)
 
-Built into Node 20.4+, Bun 1.0+, and Deno 2.0+. Zero install, exposes `mock.fn`, `mock.method`,
+Built into Node 20.4+ and available in Bun and Deno. Zero install, exposes `mock.fn`, `mock.method`,
 `mock.timers`, and `mock.module`.
 
 The `mock` namespace is independent of `node:test`'s test runner — you can pull just the mock helper
@@ -62,11 +62,22 @@ API reference: [Node mock docs](https://nodejs.org/api/test.html#class-mocktrack
 Browser caveat: `node:test` is not available in browsers. If you need spies in browser tests, use
 sinon (below) with an importmap entry.
 
-Cross-runtime caveat: as of 2026-05, `mock` is fully implemented in Node, partially in Deno (no
-`mock.timers`), and not implemented in Bun. Pin the test file to the `node` (or `node` + `deno`)
-section in `tape6.importmap` if you target multiple runtimes — see
-[Set up tests § Per-runtime sections](./Set-up-tests#per-runtime-sections). Tape-six itself uses
-this pattern for `tests/node/test-mock.js`.
+Cross-runtime: `mock.fn`, `mock.method`, and `mock.timers` work on Node, Bun, and Deno (checked
+2026-11-09 on Node 26.13, Bun 1.4.4, and Deno 2.9.8). Earlier Bun and Deno releases lacked parts of
+it. To run a mock-based test file on one runtime only, list it in that runtime's section — see
+[Set up tests § Per-runtime sections](./Set-up-tests#per-runtime-sections).
+
+### Fake timers and tape-six's own timers
+
+`tape-six` holds the host's timer functions as they are when it loads. On Node and Bun, a test that
+fakes `setTimeout` with `mock.timers` keeps its `timeout` working, and so does the runner's start
+timer for the file. On Deno, `mock.timers` also stops timers held from before it was enabled,
+`tape-six`'s included, so a test there can't time out while its timers are faked. Restore the timers
+before the test ends, on every runtime:
+
+```js
+test.afterEach(() => mock.timers.reset());
+```
 
 ## sinon
 
