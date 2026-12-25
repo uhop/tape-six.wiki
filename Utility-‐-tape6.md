@@ -149,6 +149,9 @@ value is used.
 This settings is used only by command-line test harness. It is ignored when running individual test
 files, or in a browser.
 
+On Node, you can also speed up a large suite with a
+[compile cache](Environment-‐-Node#compile-cache-for-large-suites).
+
 Example:
 
 ```js
