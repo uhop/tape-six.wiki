@@ -55,6 +55,7 @@ npm test
 
 `tape6` exits with `0` when every test passed and with `1` when the run failed: a failed assertion
 outside a `todo` test, a bail-out, a test file that throws while loading or declares no tests, a
+file that starts no test within [`TAPE6_WORKER_START_TIMEOUT`](#tape6_worker_start_timeout), a
 worker stopped by [`TAPE6_WORKER_TIMEOUT`](#tape6_worker_timeout), or no test files found (see
 [Configuring tests](./Set-up-tests) for what that message lists). A test file run directly
 (`node tests/test-foo.js`) exits the same way. To tell whether a run passed, check this status. A
@@ -229,10 +230,36 @@ Example:
 TAPE6_GRACE_TIMEOUT=10000 tape6
 ```
 
+### `TAPE6_WORKER_START_TIMEOUT`
+
+The number of milliseconds a file has to start its first test. The default is `30000`.
+
+A file can get stuck before its first test, for example when its top level waits for a server that
+never answers. When the limit runs out, the runner stops that file and fails it with
+`No tests started in <n>ms`. The files after it still run. With fail-once (`O`) on, the limit stops
+the run like any other failure.
+
+The limit counts from the start of the file's worker or process, or from the moment its page is
+ready in a browser. If a file needs longer to load, raise the limit. A slow `beforeAll` doesn't
+count against it, because the file has started by then.
+
+A file that loads and registers no test fails sooner, with `No tests found`. By default, `tape6` and
+`tape6-seq` wait five seconds for a late test after the file loads. When you set this variable, the
+limit that you set applies instead.
+
+[`tape6-seq`](#tape6-seq) can't stop a file whose code blocks the process, such as an endless loop.
+
+Example:
+
+```js
+TAPE6_WORKER_START_TIMEOUT=60000 tape6
+```
+
 ### `TAPE6_WORKER_TIMEOUT`
 
-A per-file wall-clock budget in milliseconds. On expiry the runner stops that worker (drain, then
-force-kill after `TAPE6_GRACE_TIMEOUT`). The default is `0` (disabled).
+A per-file wall-clock budget in milliseconds, counted from the file's first report, so the time to
+load the file doesn't use it up. On expiry the runner stops that worker (drain, then force-kill
+after `TAPE6_GRACE_TIMEOUT`). The default is `0` (disabled).
 
 This complements the per-test `timeout` option: the per-test timeout fails the test, aborts
 `t.signal`, and stops waiting for it, but its code keeps running, while `TAPE6_WORKER_TIMEOUT` can

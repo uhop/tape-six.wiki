@@ -62,10 +62,20 @@ worker mid-run &mdash; not just stop launching new files.
   tape6-proc --flags FO
   ```
 
+- **Start limit.** A file has 30 seconds to start its first test. A file that doesn't, such as one
+  whose top level waits forever, is stopped and fails with `No tests started in <n>ms`. To change
+  the limit, set [`TAPE6_WORKER_START_TIMEOUT`](Utility-‐-tape6#tape6_worker_start_timeout)
+  (milliseconds):
+
+  ```bash
+  TAPE6_WORKER_START_TIMEOUT=60000 tape6-proc --flags FO
+  ```
+
 - **Per-worker time limit.** Set `TAPE6_WORKER_TIMEOUT` (milliseconds) to give each worker a
-  wall-clock budget. On expiry the worker is terminated the same way a failure drains it, and the
-  file fails with `Terminated after <n>ms`, whether the child stops on its own or is killed. The
-  files after it still run, unless fail-once (`O`) is on. Disabled by default (`0`).
+  wall-clock budget, counted from the file's first report. On expiry the worker is terminated the
+  same way a failure drains it, and the file fails with `Terminated after <n>ms`, whether the child
+  stops on its own or is killed. The files after it still run, unless fail-once (`O`) is on.
+  Disabled by default (`0`).
 
   ```bash
   TAPE6_WORKER_TIMEOUT=30000 tape6-proc --flags FO
