@@ -6,6 +6,13 @@ recorded.
 
 This works because mocks don't usually throw — they record state. Your test asserts on that state.
 
+## When to use a fake
+
+Prefer the real thing: a browser for browser code, a local server, a temporary directory, a short
+real timeout, or a value passed in as an argument. A fake is often incomplete, and it can break code
+that you didn't mean to test. When you must fake something, replace only that one function, and
+restore it before the test ends.
+
 ## node:test mock (recommended)
 
 Built into Node 20.4+ and available in Bun and Deno. Zero install, exposes `mock.fn`, `mock.method`,
