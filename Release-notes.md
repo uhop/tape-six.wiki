@@ -126,9 +126,11 @@
   a belt-and-braces exit guard in all six run sites — a run whose stop was requested can no longer
   report green, since a stop is only ever raised by a failure or a bail-out; `EventServer.close()`
   is idempotent, and a task the transport closes during creation is no longer re-tracked as live;
-  the invariant is written up in `dev-docs/worker-control-channel.md` § "What the kill owes the
-  run", since the design note had specified drain → grace → kill but never what the parent owes the
-  run afterwards, which is exactly where the bug lived; `@types/node` bumped to `^26.2.0`._
+  the invariant is written up in
+  [`dev-docs/worker-control-channel.md`](https://github.com/uhop/tape-six/blob/27f25073c4c7e671ca3b4851624d4ea1c3f2a289/dev-docs/worker-control-channel.md)
+  § "What the kill owes the run", since the design note had specified drain → grace → kill but never
+  what the parent owes the run afterwards, which is exactly where the bug lived; `@types/node`
+  bumped to `^26.2.0`._
 - 1.16.2 _**Bug fix: fail-once no longer leaks its stop sentinel into `asPromise` tests.** Under the
   parallel runner with fail-once (`--flags FO`), a failing assert inside an `asPromise` async
   callback threw the internal `StopTest` sentinel out of the callback as an unhandled rejection: the
@@ -184,20 +186,22 @@
   semantics are unchanged, and aborted parallel runs no longer inflate `skipped` — their totals now
   match the sequential runner's. Covered by a deterministic regression test
   (`tests/test-event-aggregation.js`) that replays the exact delivery order; the counting rule is
-  documented in `ARCHITECTURE.md` and `dev-docs/worker-control-channel.md`. **Vendored `deep6` 1.4.0
-  — assertions compare by value.** The vendored `deep6` moved from 1.2.0 to 1.4.0 (headline changes:
-  shared-reference equality fixed, `circular` is now a semantics enum, `EnvMap` default). tape-six
-  pins its comparison semantics explicitly: `t.deepEqual` and friends pass `circular: true` — the
-  cheapest value-preserving mode (bisimulation) — making value equality the stated contract
-  (`'graph'`, strict pointer-structure comparison, is deliberately not used). Object-pattern
-  matchers (`t.throws`/`t.rejects`/`t.resolves` patterns, `t.match`/`t.doesNotMatch`) now use
-  open-mode `unify()` directly instead of `match()`: plain patterns match class instances by their
-  own properties — an `Error`'s `code`, its own non-enumerable `message`, and nested `cause` chains
-  all work — while a pattern key the target does not own constrains nothing, prototype getters are
-  not read, and registered types (`Date`, `RegExp`, typed arrays, `URL`) never match plain patterns.
-  Semantics documented in `TESTING.md` and the AI docs; matcher tests extended to pin them.
-  **Internal:** the code-transformation moonshot design note moved out of the repo to continue as
-  its own project; retired `.windsurf` skill copies removed; `prettier` refreshed to `^3.9.6`._
+  documented in `ARCHITECTURE.md` and
+  [`dev-docs/worker-control-channel.md`](https://github.com/uhop/tape-six/blob/27f25073c4c7e671ca3b4851624d4ea1c3f2a289/dev-docs/worker-control-channel.md).
+  **Vendored `deep6` 1.4.0 — assertions compare by value.** The vendored `deep6` moved from 1.2.0 to
+  1.4.0 (headline changes: shared-reference equality fixed, `circular` is now a semantics enum,
+  `EnvMap` default). tape-six pins its comparison semantics explicitly: `t.deepEqual` and friends
+  pass `circular: true` — the cheapest value-preserving mode (bisimulation) — making value equality
+  the stated contract (`'graph'`, strict pointer-structure comparison, is deliberately not used).
+  Object-pattern matchers (`t.throws`/`t.rejects`/`t.resolves` patterns, `t.match`/`t.doesNotMatch`)
+  now use open-mode `unify()` directly instead of `match()`: plain patterns match class instances by
+  their own properties — an `Error`'s `code`, its own non-enumerable `message`, and nested `cause`
+  chains all work — while a pattern key the target does not own constrains nothing, prototype
+  getters are not read, and registered types (`Date`, `RegExp`, typed arrays, `URL`) never match
+  plain patterns. Semantics documented in `TESTING.md` and the AI docs; matcher tests extended to
+  pin them. **Internal:** the code-transformation moonshot design note moved out of the repo to
+  continue as its own project; retired `.windsurf` skill copies removed; `prettier` refreshed to
+  `^3.9.6`._
 - 1.15.0 _**Request recorder.** `record(handler?)` joins the HTTP test harness
   (`tape-six/server.js`): it wraps (or replaces) a request listener and eagerly buffers every
   request it serves as a plain `{method, url, headers, body}` object onto its `requests` array —
@@ -212,23 +216,23 @@
   `--start-server` self-launch). A driver package now supplies only a four-member adapter
   (`supportedBrowsers`, `launchBrowser`, `newContext`, `pageErrorEvent`) and a one-call bin;
   `tape-six-puppeteer` and `tape-six-playwright` adopt it at their next releases. Design note:
-  `dev-docs/browser-driver-kit.md`. **Bug fix: failing `todo` assertions no longer crash the run.**
-  A failing assert inside `test.todo()` hit a missing stack trace and threw inside the reporter —
-  killing the process mid-run under the default reporter and truncating TAP output. Stacks are now
-  collected for all displayed failures and both reporters tolerate their absence. **TAP
-  conformance.** The TAP stream was audited against `tap-parser` (strict) and Perl's
-  `prove`/TAP::Harness across both output variants and all event shapes, and fixed: test-point ids
-  are now sequential `1..N` (nested tests and multi-file runs previously emitted duplicates — the
-  TAP reporter renumbers by default), monochrome (`NO_COLOR`) output is no longer corrupted by
-  internal style names, YAML diagnostics quote hostile strings/keys/dates correctly, an internal
-  marker key no longer leaks into `expected`/`actual`, and stack frames are emitted as a quoted YAML
-  list so Perl's YAMLish parser reads them (it has no block scalars). **Typings.**
-  `EventServerReporter.state` declares `failed`; `Tape6Config` declares the core-owned `server`
-  section (`Tape6ServerConfig`); `TestEvent` declares its protocol spine (`type`, `test`).
-  **Internal:** cross-runtime conformance, recorder, and fake-driver test suites; a real-Playwright
-  end-to-end validation of the kit; the console-interception demo moved to `tests/manual/` so
-  `npm test` output is fully silent (a spawn-based capture test keeps the coverage);
-  `ARCHITECTURE.md`/`AGENTS.md` layout updates._
+  [`dev-docs/browser-driver-kit.md`](https://github.com/uhop/tape-six/blob/27f25073c4c7e671ca3b4851624d4ea1c3f2a289/dev-docs/browser-driver-kit.md).
+  **Bug fix: failing `todo` assertions no longer crash the run.** A failing assert inside
+  `test.todo()` hit a missing stack trace and threw inside the reporter — killing the process
+  mid-run under the default reporter and truncating TAP output. Stacks are now collected for all
+  displayed failures and both reporters tolerate their absence. **TAP conformance.** The TAP stream
+  was audited against `tap-parser` (strict) and Perl's `prove`/TAP::Harness across both output
+  variants and all event shapes, and fixed: test-point ids are now sequential `1..N` (nested tests
+  and multi-file runs previously emitted duplicates — the TAP reporter renumbers by default),
+  monochrome (`NO_COLOR`) output is no longer corrupted by internal style names, YAML diagnostics
+  quote hostile strings/keys/dates correctly, an internal marker key no longer leaks into
+  `expected`/`actual`, and stack frames are emitted as a quoted YAML list so Perl's YAMLish parser
+  reads them (it has no block scalars). **Typings.** `EventServerReporter.state` declares `failed`;
+  `Tape6Config` declares the core-owned `server` section (`Tape6ServerConfig`); `TestEvent` declares
+  its protocol spine (`type`, `test`). **Internal:** cross-runtime conformance, recorder, and
+  fake-driver test suites; a real-Playwright end-to-end validation of the kit; the
+  console-interception demo moved to `tests/manual/` so `npm test` output is fully silent (a
+  spawn-based capture test keeps the coverage); `ARCHITECTURE.md`/`AGENTS.md` layout updates._
 - 1.14.1 _**Bare-run keep-alive.** A test file executed directly (`node tests/test-foo.js` — no
   runner) could exit with code 0 mid-suite, silently truncating output: when a test awaited only
   unref'd timers (`AbortSignal.timeout()` is unref'd on Node and Bun), the event loop drained and
@@ -274,14 +278,14 @@
   `(reporter, numberOfTasks?, options?)`, the DATA-plane machinery (`report` / `close` /
   `createTask` / `execute`), and the CONTROL-plane transport hooks `makeTask` / `destroyTask` with
   the `DestroyReason` contract (`done | failOnce | timeout`, per
-  `dev-docs/worker-control-channel.md`); plus the structural `EventServerReporter` interface (any
-  tape-six reporter qualifies), `EventServerOptions` (`graceTimeout` / `workerTimeout` and
-  runner-specific passthrough keys), and the runner-assigned `done` completion hook. Task ids are
-  typed as strings, matching every runner. This lets the driver siblings (`tape-six-proc`,
-  `tape-six-puppeteer`, `tape-six-playwright`) drop their `/** @type {*} */` casts on
-  `extends EventServer` and adopt `.d.ts` sidecars themselves. **Internal:** an explicit
-  least-privilege `permissions` block on the manual Windows CI workflow; a comment-convention
-  cleanup pass._
+  [`dev-docs/worker-control-channel.md`](https://github.com/uhop/tape-six/blob/27f25073c4c7e671ca3b4851624d4ea1c3f2a289/dev-docs/worker-control-channel.md));
+  plus the structural `EventServerReporter` interface (any tape-six reporter qualifies),
+  `EventServerOptions` (`graceTimeout` / `workerTimeout` and runner-specific passthrough keys), and
+  the runner-assigned `done` completion hook. Task ids are typed as strings, matching every runner.
+  This lets the driver siblings (`tape-six-proc`, `tape-six-puppeteer`, `tape-six-playwright`) drop
+  their `/** @type {*} */` casts on `extends EventServer` and adopt `.d.ts` sidecars themselves.
+  **Internal:** an explicit least-privilege `permissions` block on the manual Windows CI workflow; a
+  comment-convention cleanup pass._
 - 1.12.0 _**Pluggable test server (`tape6-server` v2).** The browser-test server now hosts fixture
   plugins for real-wire testing (chunked streaming with controlled timing, SSE, stateful ETag
   resources, upload sinks). A plugin claims a URL prefix and handles requests with a WHATWG
@@ -313,12 +317,13 @@
   and direct runs lingered until the largest pending per-test timeout expired (up to 30 s once the
   new test-server tests started using the option); the timer is now cleared when a test completes in
   time, and the uncancellable `src/utils/timeout.js` helper was removed. **Docs:** new
-  `dev-docs/pluggable-test-server.md` design note; the wiki `tape6-server` page rewritten (plugins,
-  embedding, HTTP/2); `TESTING.md` + AI docs updated. **Internal:** fleet-conventions compliance
-  pass — internal default-export modules gained named export mirrors (`TestWorker` ×4,
-  `EventServer`, `defer`, `yamlFormatter`, `timeout`, `echo`), legacy per-project `.claude/commands`
-  / `.windsurf/workflows` copies removed in favor of the global skills; `prettier` pinned as a
-  devDependency (`^3.9.4`); `@types/node` bumped to `^26.1.0`._
+  [`dev-docs/pluggable-test-server.md`](https://github.com/uhop/tape-six/blob/27f25073c4c7e671ca3b4851624d4ea1c3f2a289/dev-docs/pluggable-test-server.md)
+  design note; the wiki `tape6-server` page rewritten (plugins, embedding, HTTP/2); `TESTING.md` +
+  AI docs updated. **Internal:** fleet-conventions compliance pass — internal default-export modules
+  gained named export mirrors (`TestWorker` ×4, `EventServer`, `defer`, `yamlFormatter`, `timeout`,
+  `echo`), legacy per-project `.claude/commands` / `.windsurf/workflows` copies removed in favor of
+  the global skills; `prettier` pinned as a devDependency (`^3.9.4`); `@types/node` bumped to
+  `^26.1.0`._
 - 1.11.0 _**Invariant host hooks.** Three small additions let an external library route assertions
   into a running tape6 test. `index.js` installs an invariant host at
   `globalThis[Symbol.for('tape6.invariant.host.v1')]` (`{version, report(assertion)}`) **at module
@@ -330,15 +335,16 @@
   These are the coordination point for the new **zero-dependency `tape-six-invariant` companion
   package**, whose `check()` calls materialize as real assertions on the current test under a tape6
   run and are inert/configurable otherwise — they are integration primitives, not user-facing
-  assertions. Full design: `dev-docs/sister-assert-library.md`. **Deno 2.9.0 workaround.** Deno
-  2.9.0 stopped realpath-ing a symlinked `node_modules/.bin` entry **when a `package.json` is
-  present** (node-compat mode), so `tape6-deno`'s relative `../src/…` imports resolved one directory
-  wrong and `test:deno` broke (Deno 2.8.x and Node/Bun are unaffected). `bin/tape6-deno.js` is now a
-  thin realpath shim that loads the actual runner `bin/tape6-deno-main.js` (original clean static
-  imports, untouched) — chosen over inlining dynamic imports into the runner so the working code
-  stays pristine. Restores the Deno runner on 2.9.0 while staying correct on 2.8.x; confirmed a
-  clean regression with faithful and minimal repros and filed
-  [denoland/deno#35551](https://github.com/denoland/deno/issues/35551). **Internal:**
+  assertions. Full design:
+  [`dev-docs/sister-assert-library.md`](https://github.com/uhop/tape-six/blob/27f25073c4c7e671ca3b4851624d4ea1c3f2a289/dev-docs/sister-assert-library.md).
+  **Deno 2.9.0 workaround.** Deno 2.9.0 stopped realpath-ing a symlinked `node_modules/.bin` entry
+  **when a `package.json` is present** (node-compat mode), so `tape6-deno`'s relative `../src/…`
+  imports resolved one directory wrong and `test:deno` broke (Deno 2.8.x and Node/Bun are
+  unaffected). `bin/tape6-deno.js` is now a thin realpath shim that loads the actual runner
+  `bin/tape6-deno-main.js` (original clean static imports, untouched) — chosen over inlining dynamic
+  imports into the runner so the working code stays pristine. Restores the Deno runner on 2.9.0
+  while staying correct on 2.8.x; confirmed a clean regression with faithful and minimal repros and
+  filed [denoland/deno#35551](https://github.com/denoland/deno/issues/35551). **Internal:**
   fleet-conventions conformance pass (AI-docs sync for the new exports, a ~90-comment
   narrating-comment sweep, `.gitmodules` SSH→HTTPS); `@types/node` bumped to `^26.0.1`._
 - 1.10.1 _**Bun stdout workaround.** Bun's native `console.log` to a subprocess-piped stdout
@@ -372,9 +378,10 @@
   Bun stdout-flush race (parent-driven child exit reads `end` before requesting exit). Provider
   halves shipped alongside in `tape-six-proc`, `tape-six-puppeteer`, and `tape-six-playwright`; each
   provider's cooperative-drain goes live once it depends on this release. **Docs:** new
-  `dev-docs/worker-control-channel.md` design note; wiki `Supported flags` (`O` flag) and `tape6`
-  utility (env vars) updated; AI docs (`AGENTS.md`, `llms.txt`, `llms-full.txt`, `ARCHITECTURE.md`)
-  carry the channel + env vars. **Internal:** `@types/node` bumped to `^25.9.1`._
+  [`dev-docs/worker-control-channel.md`](https://github.com/uhop/tape-six/blob/27f25073c4c7e671ca3b4851624d4ea1c3f2a289/dev-docs/worker-control-channel.md)
+  design note; wiki `Supported flags` (`O` flag) and `tape6` utility (env vars) updated; AI docs
+  (`AGENTS.md`, `llms.txt`, `llms-full.txt`, `ARCHITECTURE.md`) carry the channel + env vars.
+  **Internal:** `@types/node` bumped to `^25.9.1`._
 - 1.9.0 _New features around tester behavior and extensibility. **`t.plan(n)`** records the expected
   direct-assertion count and emits a `# plan != count: expected N, ran M` TAP comment at test end on
   mismatch — diagnostic only, doesn't fail the test. Subtest assertions don't count toward the
