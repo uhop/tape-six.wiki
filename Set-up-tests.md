@@ -144,7 +144,9 @@ The sections `tests`, `cli`, `browser`, `node`, `bun`, and `deno` are groups too
 for its own list alone, so `@browser` doesn't include `tests`. `importmap` and `server` aren't
 groups.
 
-A `!` inside a group affects the files of that group, and nothing else in the list that names it.
+A `!` inside a group affects the files of that group, and nothing else in the list that names it. A
+run with no list joins its lists into one, so there a `!` in `tests` also removes files that `cli`,
+`node`, or `browser` added.
 
 ### Lists of files
 
