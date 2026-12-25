@@ -86,6 +86,8 @@ The options can be one of the following:
   for details.
 - `--par N`, `-p N` &mdash; sets the number of parallel tests to run. See [TAPE6_PAR](#tape6_par)
   below for details.
+- `--filter TEXT` &mdash; runs only the tests whose names contain the text. See
+  [TAPE6_FILTER](#tape6_filter) below for details. _(Since the next release)_
 - `--info` &mdash; prints the current configuration (runtime, reporter, flags, parallelism, resolved
   files) and exits without running tests.
 - `--self` &mdash; prints its path to `stdout` and quits. It is used for scripting to avoid some
@@ -161,6 +163,31 @@ TAPE6_PAR=2 tape6
 // the same as:
 // tape6 --par 2
 ```
+
+### `TAPE6_FILTER`
+
+_(Since the next release)_
+
+`TAPE6_FILTER` is a text that picks tests by name, so you can run one test of a slow file without
+editing the file. The default is empty: all tests run.
+
+```bash
+TAPE6_FILTER='last line' node tests/test-general.js
+
+# the same with a runner, which works in any shell:
+npx tape6 --filter 'last line' tests/test-general.js
+```
+
+- The filter picks top-level tests whose names contain the text, with case respected. A matching
+  test runs with its embedded tests. You can't pick an embedded test by itself.
+- The report ends with a line such as `filter "last line": 1 of 7 tests matched`, which tells a
+  partial run from a full one.
+- When no name matches in any file, the run fails with `No test matches "last line"`.
+- A file with no match runs none of its hooks. A matching test marked `skip` counts as a match.
+- `--filter` wins over the variable. An empty text turns the filter off.
+- [tape6-server](./Utility-‐-tape6‐server) and the browser drivers use neither.
+- A test that starts `tape-six` in another process passes the variable on, unless the test clears
+  it.
 
 ### `TAPE6_TAP`
 
