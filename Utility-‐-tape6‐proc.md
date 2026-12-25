@@ -82,7 +82,8 @@ worker mid-run &mdash; not just stop launching new files.
   ```
 
 - **Grace period before force-kill.** After asking a worker to stop, the runner waits
-  `TAPE6_GRACE_TIMEOUT` milliseconds (default `5000`) for it to drain and exit, then force-kills it.
+  `TAPE6_GRACE_TIMEOUT` milliseconds (default `5000`) for it to drain and exit, then force-kills it:
+  it sends `SIGTERM`, and `SIGKILL` if the process is still running after the same period again.
   Raise it if your cleanup hooks need longer (tearing down servers, containers, temp dirs); a test
   that ignores its signal entirely is force-killed once the grace period elapses.
 
