@@ -99,9 +99,10 @@ Options that take a value accept both `--flags FO` (space-separated) and `--flag
 > **Note:** the `=` form does not support shell-style quoting of the value (e.g. `--flags="FO"`
 > won't work as expected). Use the space-separated form when values need quoting: `--flags "FO"`.
 
-All other arguments are treated as test files. If files are specified they are used as tests.
-Otherwise, the tests are taken from the configuration. See [Set-up tests](./Set-up-tests) for
-details.
+All other arguments are treated as test files: names, patterns, folders, and
+[named groups](./Set-up-tests#named-groups). If files are specified they are used as tests.
+Otherwise, the tests are taken from the configuration. For what an argument can hold, see
+[Lists of files](./Set-up-tests#lists-of-files).
 
 ## Examples
 
