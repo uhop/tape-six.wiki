@@ -64,22 +64,26 @@ The following methods are available (all `msg` arguments are optional):
   - `deepLooseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are deeply loosely equal.
     - Individual components of `a` and `b` are compared recursively using the loose equality.
   - `notDeepLooseEqual(a, b, msg)` &mdash; asserts that `a` and `b` are not deeply loosely equal.
-  - `throws(fn, msg)` &mdash; asserts that `fn` throws. Returns the thrown value for further checks,
-    or `undefined` when nothing was thrown.
+  - `throws(fn, matcher, msg)` &mdash; asserts that `fn` throws. Returns the thrown value for
+    further checks, or `undefined` when nothing was thrown.
     - `fn` is called with no arguments in the global context.
+    - `matcher` is optional and checks the thrown value. See [Matchers](#matchers).
   - `doesNotThrow(fn, msg)` &mdash; asserts that `fn` does not throw.
   - `matchString(string, regexp, msg)` &mdash; asserts that `string` matches `regexp`.
   - `doesNotMatchString(string, regexp, msg)` &mdash; asserts that `string` does not match `regexp`.
   - `match(a, b, msg)` &mdash; asserts that `a` matches `b`.
+    - A plain-object pattern doesn't match a class instance, such as an `Error`.
     - See [deep6's match()](<https://github.com/uhop/deep6/wiki/match()>) for details.
   - `doesNotMatch(a, b, msg)` &mdash; asserts that `a` does not match `b`.
-  - `rejects(promise, msg)` &mdash; asserts that `promise` rejects. Resolves to the rejection reason
-    for further checks, or `undefined` when the promise resolved.
+  - `rejects(promise, matcher, msg)` &mdash; asserts that `promise` rejects. Resolves to the
+    rejection reason for further checks, or `undefined` when the promise resolved.
     - This is an asynchronous method. It is likely to be waited for.
+    - `matcher` is optional and checks the rejection reason, as in `throws()`.
     - `doesNotResolve()` &mdash; an alias of `rejects()`.
-  - `resolves(promise, msg)` &mdash; asserts that `promise` resolves. Resolves to the resolved value
-    for further checks, or `undefined` when the promise rejected.
+  - `resolves(promise, matcher, msg)` &mdash; asserts that `promise` resolves. Resolves to the
+    resolved value for further checks, or `undefined` when the promise rejected.
     - This is an asynchronous method. It is likely to be waited for.
+    - `matcher` is optional and checks the resolved value, as in `throws()`.
     - `doesNotReject()` &mdash; an alias of `resolves()`.
 - Embedded test suites (all of them are asynchronous and should be waited for):
   - `test(name, options, testFn)` &mdash; runs a test suite asynchronously. See `test()` above.
@@ -136,6 +140,34 @@ The following methods are available (all `msg` arguments are optional):
 
 In all cases, the `msg` message is optional. If it is not provided, some suitable generic message
 will be used.
+
+# Matchers
+
+`throws()`, `rejects()`, and `resolves()` take an optional matcher before `msg`. It checks the
+thrown value, the rejection reason, or the resolved value as is, since code can throw any value, not
+only an `Error`. A matcher is one of the following:
+
+- An `Error` class &mdash; matches its instances (`instanceof`).
+- A regular expression &mdash; tested against the message of an `Error`, or against `String(value)`
+  for any other value.
+- Any other function &mdash; a predicate. A truthy result is a match.
+- An object &mdash; a pattern for [deep6's match()](<https://github.com/uhop/deep6/wiki/match()>).
+  Every key that the pattern names must be present in the value, and other keys are ignored.
+- `null` or a primitive &mdash; compared with `===`. A string with no `msg` after it is the message.
+
+A plain-object pattern doesn't match a class instance, such as an `Error`. To check a property of an
+error, use a predicate, or check the value that the assertion returns:
+
+```js
+test('Check an error', async t => {
+  t.throws(() => JSON.parse('{'), SyntaxError);
+  t.throws(() => JSON.parse('{'), /JSON/);
+  await t.rejects(readFile('no-such-file'), error => error.code === 'ENOENT');
+
+  const error = await t.rejects(readFile('no-such-file'));
+  t.equal(error?.code, 'ENOENT');
+});
+```
 
 # Examples
 
