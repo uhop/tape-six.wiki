@@ -29,6 +29,19 @@ tester — `beforeEach(fn)` inside a test body is equivalent to `t.beforeEach(fn
 `t.beforeEach()` directly is still preferred because it makes the delegation explicit. The top-level
 form is convenient when porting tests from Mocha or Jest.
 
+# When a hook throws
+
+An error in a hook is reported as a failure that names the hook, and the rest of the run goes on:
+
+- `beforeAll` &mdash; no test of its scope runs. The report lists each one as `NOT RUN`, and the
+  `afterAll` hooks still run.
+- `beforeEach` &mdash; its test fails without running. The next test runs.
+- `afterEach` &mdash; the failure follows its test and names it. The next test runs.
+- `afterAll` &mdash; the test that holds the hook fails, or the file does.
+
+`afterEach` and `afterAll` hooks run from the last to the first, and one that throws doesn't keep
+the others from running.
+
 # Examples for nested tests
 
 All hooks are strictly scoped. Example of two-level hooks:
