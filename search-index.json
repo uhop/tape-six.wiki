@@ -890,12 +890,20 @@
       "id": 110,
       "page": "Utility-‐-tape6‐server",
       "title": "Usage",
+      "heading": "Recording requests",
+      "anchor": "recording-requests",
+      "text": "A test in a page can't read the answer to a beacon, to a form that loads another frame, or to a request that a worker makes. To check such a request, let the server remember it. Save this plugin in your project, for example as tests/fixtures/recorder.js, and add that path to tape6.server.plugins: const scopes = new Map(); export default { name: 'recorder', prefix: '/--record/', async fetch(request) { const {pathname, search} = new URL(request.url); const [scope, ...path] = pathname.slice('/--record/'.length).split('/'); if (!path.length) return Response.json(scopes.get(scope) ?? []); const entry = { method: request.method, url: '/' + path.join('/') + search, headers: Object.fromEntries(request.headers), body: await request.text() }; if (scopes.has(scope)) scopes.get(scope).push(entry); else scopes.set(scope, [entry]); if (scopes.size > 1000) scopes.delete(scopes.keys().next().value); return new Response(null, {status: 204}); } }; The plugin records each request sent under /--record/ / and answers with the status 204. A GET of /--record/ returns the list as JSON. Give each test a name of its own, so that tests that run at the same time don't mix their requests: import test from 'tape-six'; test('the page says goodbye with a beacon', {timeout: 5000}, async t => { const log = '/--record/' + Math.random().toString(36).slice(2); navigator.sendBeacon(log + '/goodbye', 'bye'); let requests = []; while (!requests.length) { const response = await fetch(log, {signal: t.signal}); requests = await response.json(); } t.equal(requests.length, 1); t.equal(requests[0].method, 'POST'); t.equal(requests[0].url, '/goodbye'); t.equal(requests[0].body, 'bye'); }); The loop waits for the request. If the request never comes, the test runs past its timeout, t.signal aborts the read, and the loop ends. The recorder sees only what is sent under /--record/, so let the code under test take the address as a parameter or a setting. When the test can read the answer, use the echo plugin instead. Register a service worker from an .html test file. A .js test file runs in a frame with no address of its own, and Playwright's WebKit refuses to register a service worker there."
+    },
+    {
+      "id": 111,
+      "page": "Utility-‐-tape6‐server",
+      "title": "Usage",
       "heading": "Dynamic registration",
       "anchor": "dynamic-registration",
       "text": "The /--plugins endpoint manages the registry at runtime: GET /--plugins — list mounted plugins as {name, prefix, source}. PUT /--plugins with {\"module\": \"path\", \"options\": {}, \"name\": \"...\"} — import and mount a module. The path is resolved against the server root and must stay inside it. Re-PUT with the same name replaces the plugin (the old instance's close() runs first), and the module is re-imported — pleasant for watch-mode iteration. DELETE /--plugins/ — deregister. New requests stop routing to the plugin immediately; in-flight streams finish unless its close() ends them. Browser tests can mount server-side fixtures before running: a same-origin fetch('/--plugins', {method: 'PUT', ...}) from the page. Use --no-remote-plugins to disable mutations (the GET listing stays available)."
     },
     {
-      "id": 111,
+      "id": 112,
       "page": "Utility-‐-tape6‐server",
       "title": "Usage",
       "heading": "State isolation",
@@ -903,7 +911,7 @@
       "text": "Parallel test files may share one server. Stateful fixtures should key their state by an explicit scope (a query parameter or an X-Scope header) minted per test, and sweep scopes by TTL. This keeps ETag/SSE-resume fixtures safe under parallel workers."
     },
     {
-      "id": 112,
+      "id": 113,
       "page": "Utility-‐-tape6‐server",
       "title": "Usage",
       "heading": "Embedding",
@@ -911,7 +919,7 @@
       "text": "For hermetic integration tests on CLI runtimes, embed the server core instead of spawning the utility — with port: 0 (the default) every test file gets its own server on an OS-assigned port, collision-free by construction: import {createTestServer, withTestServer} from 'tape-six/test-server.js'; const server = await createTestServer({plugins: [myPlugin]}); // server: {base, host, port, protocol, server, register, deregister, plugins, close} await server.close(); // or scoped: await withTestServer({plugins: [myPlugin]}, async (base, server) => { const res = await fetch(base + '/--fixtures/data'); // the server closes when this handler settles }); Inline plugins — factories, handler records, bare handlers, and (async) generator functions — are accepted in the plugins array and via server.register(). The full option and plugin types are declared in test-server.d.ts."
     },
     {
-      "id": 113,
+      "id": 114,
       "page": "Utility-‐-tape6‐server",
       "title": "Usage",
       "heading": "HTTP/2 mode {#http2-mode}",
@@ -919,7 +927,7 @@
       "text": "--h2 (or TAPE6PROTOCOL=h2, or \"protocol\": \"h2\" in the config) switches the server to HTTPS with HTTP/2 and HTTP/1.1 negotiated via ALPN on one port. Plugins are unaffected: the same handlers run under either protocol. HTTP/1.1 stays the default: h2 in browsers requires TLS, and self-signed certificates tax manual debugging (security interstitials) and service workers (they refuse to register on cert-error origins). Use h2 when a test needs it — notably browser fetch() request body streaming (duplex: 'half'), which Chromium supports over h2/h3 only — or to lift the 6-connections-per-origin HTTP/1.1 cap for parallel SSE fixtures. Certificates are resolved in order: TAPE6CERT/TAPE6KEY (or the cert/key config keys) — use mkcert for locally-trusted certificates; otherwise a self-signed certificate is auto-generated with openssl and cached under nodemodules/.cache/tape6/, reused until expiry; otherwise the server fails to start with a message naming both options. The HTTP/2 server mode requires Node (node:http2 support is uneven elsewhere); the server is a separate process, so this does not restrict which runtime executes the tests."
     },
     {
-      "id": 114,
+      "id": 115,
       "page": "Utility-‐-tape6‐server",
       "title": "Usage",
       "heading": "Implementation details",
@@ -927,7 +935,7 @@
       "text": "All tests are executed in a separate newly created IFRAME. The web application supports the following query parameters: flags — the flags to pass to the test harness. See TAPE6FLAGS for details. par — the parameters to pass to the test harness. See TAPE6PAR for details. Defaults to 1. q — an entry of the list of files to run, such as a file, a pattern, or a named group. It can be specified multiple times. If not specified, the configured tests will run. The web application is served when accessing the root via a redirect. tape6-server is written using a portable subset of Node API and can be run by Node, Deno, and Bun in the default HTTP/1.1 mode (the HTTP/2 mode is Node-only). The embeddable core runs on all three CLI runtimes. See Environment - Browsers for details."
     },
     {
-      "id": 115,
+      "id": 116,
       "page": "Working-on-this-project",
       "title": "Details",
       "heading": "Details",
@@ -935,7 +943,7 @@
       "text": "This project uses git submodules, so the correct way to get it is: git clone --recursive git@github.com:uhop/tape-six.git cd tape-six For older versions of git: git clone git@github.com:uhop/tape-six.git cd tape-six git submodule update --init --recursive Don't forget to install dependencies and run a build: npm install npm run build"
     },
     {
-      "id": 116,
+      "id": 117,
       "page": "Working-on-this-project",
       "title": "Details",
       "heading": "Details",
@@ -943,7 +951,7 @@
       "text": "When this project started (circa 2020), ES6 modules were still in their infancy — surprising given that they had been around for about 5 years. To wit: ES6 In Depth: Modules written in 2015. Even if we disregard for a moment CommonJS modules and consider just ES6 ones, modules that happily work on Node fail in browsers and vice versa. While Node relies on a local repository of dependencies created by npm and has a notion of a package, which can be delivered, unpacked, and installed, browsers have no such infrastructure. They rely on canonical URLs meaning that someone who publishes a package should take care of serving them using HTTP. It brings forward a multitude of well-known issues: Uptime: availability. Bandwidth: it should be fast. (Pre)compression. Geographic distribution. And more... Alternatively, all dependent packages should be copied and served locally. Unfortunately, it doesn't solve the problem of libraries: if a library has dependencies, developers should know them recursively to copy and arrange properly. Likely a source code should be modified locally to accommodate the placement of referred dependencies. It breaks updating/upgrading that dependencies and introduces too much burden on developers. Of course, there are solutions specifically for browsers: npm + webpack + babel or similar toolchains. While they clearly work, they require a complicated setup, and introduce even more dependencies with their hell: constant security warnings, updates, upgrades, deprecations, not supporting new versions of other tools, and so on. They make life hard for simple things. Like running a test. Internally tape-six uses files from deep6. I wanted tape-six to be used in browsers without requiring transpilers, bundlers, or any other tools. That's why I decided to use a time-tested technique of git submodules. Yet, because I provide modules transpiled to CommonJS, so you don't have to do it, I have to transpile the dependency (deep6) selectively. So I decided to do the following: The only dependency is a git submodule outside of a source tree. Submodule controls what version of the dependency we use. I copy relevant files from deep6/src to a separate directory in a source tree. That directory is excluded from saving in the git repository (.gitignore). Files in this directory are referred by sources. When I run the CommonJS conversion, all files, including the dependency, are converted properly. The second step (copying files from a submodule to the source tree) is done by a small utility scripts/copyFolder.js, which is used as a part of \"build\". Hence npm run build."
     },
     {
-      "id": 117,
+      "id": 118,
       "page": "Writing-plugins",
       "title": "Writing tape-six plugins",
       "heading": "Writing tape-six plugins",
@@ -951,7 +959,7 @@
       "text": "A plugin is any module that, when imported, attaches one or more methods to Tester.prototype. After the import, every tester instance — every t passed to a test() callback — gains those methods. tape-six ships registerTesterMethod for the registration step. The built-in t.OK() evaluator in src/OK.js uses this exact pattern and is the canonical worked example."
     },
     {
-      "id": 118,
+      "id": 119,
       "page": "Writing-plugins",
       "title": "Writing tape-six plugins",
       "heading": "When to write a plugin",
@@ -959,7 +967,7 @@
       "text": "Helpers that depend on a specific runtime (node:childprocess, node:fs) or a third-party library you don't want to pull into tape-six core. Domain-specific assertion helpers (HTTP, database, filesystem) that compose existing t. calls. Reporting helpers that emit comment/stdout/assert events through t.reporter.report(...). If the helper is pure JS, cross-platform, and has at least two consumers in different projects, propose it as a tape-six core feature instead."
     },
     {
-      "id": 119,
+      "id": 120,
       "page": "Writing-plugins",
       "title": "Writing tape-six plugins",
       "heading": "registerTesterMethod",
@@ -967,7 +975,7 @@
       "text": "import {registerTesterMethod} from 'tape-six'; Signature: registerTesterMethod(name: string, fn: (...args: any[]) => any): void; Idempotency rules: Same name + same function — no-op. Re-imports of the same plugin module don't fail. Same name + different function — throws. Collisions between plugins surface loudly at registration time, not when a test calls the method. New name — installed on Tester.prototype. The name must be a non-empty string; the fn must be a function. Type errors are thrown synchronously."
     },
     {
-      "id": 120,
+      "id": 121,
       "page": "Writing-plugins",
       "title": "Writing tape-six plugins",
       "heading": "Per-file installation — important",
@@ -975,7 +983,7 @@
       "text": "Plugin installation lives in the JS module graph, which is per-context. Each runner uses a different isolation model: Runner Isolation ------------------------ -------------------------------------------------------- tape6-seq All test files share one process context. tape6 (default) Each test file (or batch) runs in its own worker thread. tape6-proc Each test file runs in its own subprocess. browser (tape6-server) Each test file runs in its own iframe. A plugin imported in test file A is only visible in test file B if A and B share the same context. That happens to be true under tape6-seq but is not true under tape6, tape6-proc, or in the browser. Tests that pass locally under one runner can fail under another. The rule: every test file that uses a plugin must import it directly. import 'tape-six-spawn'; // ← in every file that calls t.spawnBin() import test from 'tape-six'; test('cli exits 0', async t => { const {code} = await t.spawnBin('node', ['-v']); t.equal(code, 0); }); Module imports dedupe within a single context, so the plugin's side-effect runs once per context. registerTesterMethod's idempotency (same fn → no-op) keeps repeated imports safe — never a \"plugin already installed\" error from a normal import graph. Don't put plugin imports in a \"test setup\" file you load once and forget. There is no \"once\" across all the contexts a single npm test invocation can spin up."
     },
     {
-      "id": 121,
+      "id": 122,
       "page": "Writing-plugins",
       "title": "Writing tape-six plugins",
       "heading": "Worked example: a t.spawnBin() plugin",
@@ -983,7 +991,7 @@
       "text": "A complete plugin that adds a subprocess helper to every tester: // tape-six-spawn.js import {spawn} from 'node:childprocess'; import {registerTesterMethod} from 'tape-six'; const spawnBin = function spawnBin(bin, args = [], {env, cwd, input} = {}) { return new Promise((resolve, reject) => { const child = spawn(bin, args, { env: {...process.env, ...env}, cwd, stdio: input === undefined ? ['ignore', 'pipe', 'pipe'] : ['pipe', 'pipe', 'pipe'] }); let stdout = ''; let stderr = ''; child.stdout.on('data', chunk => (stdout += chunk)); child.stderr.on('data', chunk => (stderr += chunk)); child.on('error', reject); child.on('close', (code, signal) => resolve({code, signal, stdout, stderr})); if (input !== undefined) { child.stdin.end(input); } }); }; registerTesterMethod('spawnBin', spawnBin); Consumer code: import 'tape-six-spawn'; // side-effect: registers t.spawnBin import test from 'tape-six'; test('CLI prints --version', async t => { const {code, stdout} = await t.spawnBin('node', ['-e', 'console.log(\"v1\")']); t.equal(code, 0); t.equal(stdout.trim(), 'v1'); });"
     },
     {
-      "id": 122,
+      "id": 123,
       "page": "Writing-plugins",
       "title": "Writing tape-six plugins",
       "heading": "TypeScript: declare your method on Tester",
@@ -991,7 +999,7 @@
       "text": "A plugin's prototype mutation is invisible to TS unless you declare it. Use module augmentation alongside the registration: // tape-six-spawn.d.ts import 'tape-six'; declare module 'tape-six' { interface Tester { spawnBin( bin: string, args?: string[], options?: {env?: NodeJS.ProcessEnv; cwd?: string; input?: string} ): Promise ; } } tape-six's Tester is declared as an interface (not a class) in index.d.ts precisely to make this kind of augmentation natural — adding methods doesn't require declaring the full class shape."
     },
     {
-      "id": 123,
+      "id": 124,
       "page": "Writing-plugins",
       "title": "Writing tape-six plugins",
       "heading": "Emitting events from a plugin",
@@ -999,7 +1007,7 @@
       "text": "Tester methods that produce assertions should call this.reporter.report({...}) with the standard event shape: { type: 'assert', // omit to default to 'assert' name: 'should match', // assertion description (string) test: this.testNumber, // current test number marker: new Error(), // for stack-trace location on failure time: this.timer.now(), // millisecond timestamp operator: 'spawnBinExit', // a short operator name (your choice) fail: code !== 0, // truthy → assertion failed data: {expected: 0, actual: code} } For comment-style events that don't count as assertions, use t.comment(msg) directly. For pass/fail/equality, you can also delegate to the existing t. methods rather than emitting events directly: registerTesterMethod('expectExitCode', async function (bin, args, expected) { const {code} = await this.spawnBin(bin, args); this.equal(code, expected, ${bin} exited with ${expected}); });"
     },
     {
-      "id": 124,
+      "id": 125,
       "page": "Writing-plugins",
       "title": "Writing tape-six plugins",
       "heading": "Aliases",
@@ -1007,7 +1015,7 @@
       "text": "Tape-six's setAliases(source, aliases) is built on registerTesterMethod, so it's idempotent for free: import {setAliases} from 'tape-six/Tester.js'; registerTesterMethod('expectExitCode', expectExitCode); setAliases('expectExitCode', 'exitCodeShouldBe, expectExit');"
     },
     {
-      "id": 125,
+      "id": 126,
       "page": "Writing-plugins",
       "title": "Writing tape-six plugins",
       "heading": "Naming",
@@ -1015,7 +1023,7 @@
       "text": "Plugins augmenting Tester.prototype share a flat namespace. Two strategies prevent collisions: Use specific names. Prefer t.spawnBin() over t.spawn(), t.withTempDir() over t.tempDir(). Group under a sub-object. Register a single method that returns a namespace: registerTesterMethod('proc', function () { return { spawnBin: (...args) => spawnBin(...args), which: name => / ... / }; }); // Usage: const proc = t.proc(); await proc.spawnBin('ls'); The second pattern keeps top-level t. clean when a plugin contributes many helpers."
     },
     {
-      "id": 126,
+      "id": 127,
       "page": "Writing-plugins",
       "title": "Writing tape-six plugins",
       "heading": "See also",
@@ -1023,7 +1031,7 @@
       "text": "Tester — full list of built-in methods on Tester.prototype. 3rd-party assertion libraries — for assertion libs that don't need a plugin (they throw, tape-six catches). src/OK.js — the in-tree worked example."
     },
     {
-      "id": 127,
+      "id": 128,
       "page": "server",
       "title": "tape-six/server",
       "heading": "tape-six/server",
@@ -1031,7 +1039,7 @@
       "text": "HTTP server harness for tests: spin up a real node:http server on an ephemeral port, run your client code against it, and tear it down reliably — plus a request recorder for asserting what your code sent over the wire. Works on Node, Bun, and Deno. Not to be confused with tape6-server, the CLI web server that hosts browser-based test runs. This page is about the tape-six/server.js module you import inside test files to create HTTP fixtures. import {withServer, setupServer, startServer, record} from 'tape-six/server.js';"
     },
     {
-      "id": 128,
+      "id": 129,
       "page": "server",
       "title": "tape-six/server",
       "heading": "Quick start",
@@ -1039,7 +1047,7 @@
       "text": "import test from 'tape-six'; import {withServer, record} from 'tape-six/server.js'; test('client sends the right requests', async t => { const rec = record(); // records every request, answers 204 await withServer(rec, async base => { await fetch(base + '/upload', { method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({a: 1}) }); t.equal(rec.requests.length, 1, 'one call made'); t.match(rec.requests[0], {method: 'POST', url: '/upload', body: '{\"a\":1}'}); }); }); port: 0 (the default) asks the OS for a free port, so parallel test files get collision-free servers by construction."
     },
     {
-      "id": 129,
+      "id": 130,
       "page": "server",
       "title": "tape-six/server",
       "heading": "API",
@@ -1047,7 +1055,7 @@
       "text": "API"
     },
     {
-      "id": 130,
+      "id": 131,
       "page": "server",
       "title": "tape-six/server",
       "heading": "withServer(serverHandler, clientHandler, opts?)",
@@ -1055,7 +1063,7 @@
       "text": "Scoped resource for a single test: creates an http.Server with serverHandler, starts it, runs clientHandler(base, lifecycle), and closes the server in finally — cleanup runs whether clientHandler resolves, rejects, or throws. Returns the clientHandler result. serverHandler — a standard node:http request listener (req, res). Node calls it once per incoming request. clientHandler(base, lifecycle) — the test body; base is the bound URL, e.g. \"http://127.0.0.1:54321\". opts — {host = '127.0.0.1', port = 0}."
     },
     {
-      "id": 131,
+      "id": 132,
       "page": "server",
       "title": "tape-six/server",
       "heading": "setupServer(serverHandler, opts?)",
@@ -1063,7 +1071,7 @@
       "text": "Suite-shared variant: registers beforeAll to start the server and afterAll to close it, and returns a frozen context with live getters — server, base, port, host. Don't destructure it at module load: the properties read the running server at access time, and destructuring captures stale undefined values. Per-test state reset stays on your side (compose your own beforeEach); setupServer owns the lifecycle, the caller owns state."
     },
     {
-      "id": 132,
+      "id": 133,
       "page": "server",
       "title": "tape-six/server",
       "heading": "startServer(server, opts?)",
@@ -1071,7 +1079,7 @@
       "text": "The procedural primitive under both helpers: takes an existing http.Server, starts listening, and resolves to a lifecycle handle {server, base, port, host, close}. It races 'listening' against 'error', so a busy port or EACCES rejects instead of hanging. close() is idempotent and calls server.closeAllConnections() (when available) so keep-alive sockets don't delay teardown."
     },
     {
-      "id": 133,
+      "id": 134,
       "page": "server",
       "title": "tape-six/server",
       "heading": "record(handler?)",
@@ -1079,7 +1087,7 @@
       "text": "Recording wrapper: returns a request listener that captures every request it serves onto its own requests array, then answers 204 — or delegates to handler when one is given. Each entry is a plain object: interface RecordedRequest { method: string; url: string; headers: Record ; // lower-cased names body: string; // eagerly buffered UTF-8 text; '' when empty } Eager by design: the body is fully read before anything responds, so entries are always complete plain objects — assert with t.match and t.any wildcards. Delegates read entry.body: a handler(req, res, entry) receives the captured entry as its third argument; the req stream is already drained — don't try to read it again. Reset between tests with rec.requests.length = 0 (e.g. in a beforeEach when paired with setupServer). const rec = record((req, res, entry) => { res.setHeader('content-type', 'text/plain'); res.end('len:' + entry.body.length); });"
     },
     {
-      "id": 134,
+      "id": 135,
       "page": "server",
       "title": "tape-six/server",
       "heading": "Cross-runtime notes",
@@ -1087,7 +1095,7 @@
       "text": "The harness is built on node:http, which Node, Bun, and Deno all provide — one implementation, three CLI runtimes. It is not for browsers: keep tests that import it under a CLI-only pattern (the cli test set in your tape6 config) so browser runs don't pick them up. See Set up tests. The default host is an explicit '127.0.0.1' rather than 'localhost', avoiding dual-stack surprises on macOS where localhost may resolve to ::1."
     },
     {
-      "id": 135,
+      "id": 136,
       "page": "server",
       "title": "tape-six/server",
       "heading": "Troubleshooting",
@@ -1095,7 +1103,7 @@
       "text": "A test hangs waiting for the server — it won't: startServer rejects on 'error' (port busy, permissions). If you pass a fixed port, prefer 0 unless the test genuinely needs a known port. setupServer values are undefined — the context was destructured at module load, before beforeAll ran. Keep the object and read ctx.base inside tests. A record() delegate sees an empty request stream — expected: the body was buffered eagerly; read entry.body instead. Teardown is slow with keep-alive clients — close() already force-closes connections on runtimes that support closeAllConnections(); on others, make sure clients don't hold sockets open past the test."
     },
     {
-      "id": 136,
+      "id": 137,
       "page": "server",
       "title": "tape-six/server",
       "heading": "See Also",
@@ -1103,7 +1111,7 @@
       "text": "Tester — t.match and t.any pair naturally with recorded entries. test()>) — registering tests and hooks. Writing plugins — when a helper should (and shouldn't) become a t. method. tape6-server — the browser-test web server (a different tool). Response helpers source — asText/asJson/asBytes/header/headers for reading both Response and IncomingMessage. Reference tests: tests/cli/test-server.js, tests/cli/test-record.js."
     },
     {
-      "id": 137,
+      "id": 138,
       "page": "test()",
       "title": "Signatures",
       "heading": "Signatures",
@@ -1111,7 +1119,7 @@
       "text": "test is the entry point to the test suite, exported both as the default and by name: import test from 'tape-six'; // CommonJS (named import is recommended): // const {test} = require('tape-six'); To help port tests from other frameworks, test() is aliased as suite(), describe() and it(). The aliases are exported from the package. When called inside a test body, test() and its aliases automatically delegate to the current tester's t.test() method. The same applies to test.skip(), test.todo(), and test.asPromise(). Using t.test() directly is still preferred because it makes the delegation explicit."
     },
     {
-      "id": 138,
+      "id": 139,
       "page": "test()",
       "title": "Signatures",
       "heading": "Signatures",
@@ -1119,7 +1127,7 @@
       "text": "This function registers a test suite. Available options: async test(name, options, testFn) — registers a test suite to be executed asynchronously. The returned promise is resolved when the test suite is finished. In most cases no need to wait for the returned promise. The test function has the following signature: async testFn(tester) - The test function can be async or sync. No need to return a promise. test.skip(name, options, testFn) — registers a test suite to be skipped. It is used to mark a test suite to be skipped. It will not be executed. test.todo(name, options, testFn) — registers a test suite that is marked as work in progress. Tests in this suite will be executed, errors will be reported but not counted as failures. It is used to mark tests for incomplete features under development. test.asPromise(name, options, testPromiseFn) — registers a test suite to be executed asynchronously using the callback-style API to notify that the test suite is finished. The test function is expected to be synchronous: it wires resolve() and reject() into callback-based code, and asynchronous logic belongs in a plain test(). The test function has a different signature: testPromiseFn(tester, resolve, reject). - The whole resolve/reject pair is modeled after the Promise API. - The resolve function is used to notify that the test suite is finished successfully. - The value passed to resolve() will be ignored. - The reject function is used to notify that the test suite is finished with an error. - The error passed to reject() will be reported as a failure. All three arguments (name, options, testFn or testPromiseFn) are optional and can be used in any order (they are recognized by their types)."
     },
     {
-      "id": 139,
+      "id": 140,
       "page": "test()",
       "title": "Signatures",
       "heading": "Arguments",
@@ -1127,7 +1135,7 @@
       "text": "The arguments mentioned above are: name — the optional name of the test suite. If not provided, it will be set to the name of the test function or '(anonymous)'. options — the optional options object. Available options: name — the optional name of the test suite. If not provided, it will be set to the name of the test function or '(anonymous)'. - Can be overridden by the name argument. testFn — the optional test function to be executed (see below). - Can be overridden by the testFn argument. skip — if true, the test suite will be skipped. todo — if true, the test suite will be marked as work in progress. timeout — the optional timeout in milliseconds. It is used for asynchronous tests. - If the timeout is exceeded, the test suite will be marked as failed, and tape6 stops waiting for it and goes on to the next test. - Important: JavaScript does not provide a generic way to cancel asynchronous operations. When the timeout is exceeded, tape6 will use signal property of the tester object to indicate that the test should be cancelled. See Tester for more details. - An assert the test makes after it has ended is reported under the test running then, its message prefixed with LATE (from \" \"): . - The default: no timeout. Hooks (see below for details): - beforeAll — a function to be executed before all tests in the suite. - afterAll — a function to be executed after all tests in the suite. - beforeEach — a function to be executed before each test in the suite. - afterEach — a function to be executed after each test in the suite. - before — an alias for beforeAll. - If both are set, beforeAll will be executed before before. - after — an alias for afterAll. - If both are set, afterAll will be executed after after. testFn — a test function to be executed. It will be called with the tester object. The result will be ignored. This function can be synchronous or asynchronous. testPromiseFn — a callback-based test function to be executed (see below). It will be called with the tester object and two callbacks: resolve and reject modeled on the Promise API. Value supplied to resolve() will be ignored. Value supplied to reject() will be used as the error message. All hooks are functions with no arguments returning void or a Promise : () => void | Promise ; Read more on hooks and their use in before and after hooks."
     },
     {
-      "id": 140,
+      "id": 141,
       "page": "test()",
       "title": "Signatures",
       "heading": "Examples",
@@ -1135,7 +1143,7 @@
       "text": "Given all that test and its helpers can be called like this: test(name, options, testFn); test(name, testFn); test(testFn); test(name, options); test(options, testFn); test(options); // examples: test('foo', t => { t.pass(); }); test('bar', async t => { t.fail(); }); test(function baz(t) { t.ok(1 { t.ok(1 { t.pass(); t.fail(); }); test.todo('foo2', t => { t.pass(); t.fail(); }); test.asPromise('foo3', (t, resolve, reject) => { const stream = fs.readStream('foo.txt'); let buffer = ''; stream.on('data', chunk => { buffer += chunk; }); stream.on('end', () => { t.equal(buffer, 'foo'); resolve(); }); stream.on('error', error => reject(error)); });"
     },
     {
-      "id": 141,
+      "id": 142,
       "page": "test()",
       "title": "Signatures",
       "heading": "Embedded tests",
@@ -1143,7 +1151,7 @@
       "text": "The preferred way to embed tests is to use the test method of the tester object: test('top', async t => { t.pass(); await t.test('nested #1', async t => { t.pass(); }); await t.test('nested #2', async t => { t.pass(); await t.test('even more nested', async t => { t.pass(); }); }); }); Since top-level test() (and its aliases describe(), it(), suite()) automatically delegate to the current tester when called inside a test body, the following is equivalent: test('top', async t => { t.pass(); await test('nested #1', async t => { t.pass(); }); await test('nested #2', async t => { t.pass(); await test('even more nested', async t => { t.pass(); }); }); }); Using t.test() is preferred because it makes the delegation explicit. The top-level form is convenient when porting tests from frameworks like Mocha or Jest that use describe()/it() without a tester object. The same delegation applies to test.skip(), test.todo(), and test.asPromise()."
     },
     {
-      "id": 142,
+      "id": 143,
       "page": "test()",
       "title": "Signatures",
       "heading": "Asynchronous tests",

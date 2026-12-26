@@ -130,6 +130,70 @@ A tiny reference plugin ships with `tape-six`: registering
 `node_modules/tape-six/src/test-server/plugins/echo.js` mounts `/--echo`, which reflects the request
 method, query, headers, and body as JSON.
 
+## Recording requests
+
+A test in a page can't read the answer to a beacon, to a form that loads another frame, or to a
+request that a worker makes. To check such a request, let the server remember it. Save this plugin
+in your project, for example as `tests/fixtures/recorder.js`, and add that path to
+`tape6.server.plugins`:
+
+```js
+const scopes = new Map();
+
+export default {
+  name: 'recorder',
+  prefix: '/--record/',
+  async fetch(request) {
+    const {pathname, search} = new URL(request.url);
+    const [scope, ...path] = pathname.slice('/--record/'.length).split('/');
+    if (!path.length) return Response.json(scopes.get(scope) ?? []);
+    const entry = {
+      method: request.method,
+      url: '/' + path.join('/') + search,
+      headers: Object.fromEntries(request.headers),
+      body: await request.text()
+    };
+    if (scopes.has(scope)) scopes.get(scope).push(entry);
+    else scopes.set(scope, [entry]);
+    if (scopes.size > 1000) scopes.delete(scopes.keys().next().value);
+    return new Response(null, {status: 204});
+  }
+};
+```
+
+The plugin records each request sent under `/--record/<name>/` and answers with the status 204. A
+`GET` of `/--record/<name>` returns the list as JSON. Give each test a name of its own, so that
+tests that run at the same time don't mix their requests:
+
+```js
+import test from 'tape-six';
+
+test('the page says goodbye with a beacon', {timeout: 5000}, async t => {
+  const log = '/--record/' + Math.random().toString(36).slice(2);
+
+  navigator.sendBeacon(log + '/goodbye', 'bye');
+
+  let requests = [];
+  while (!requests.length) {
+    const response = await fetch(log, {signal: t.signal});
+    requests = await response.json();
+  }
+  t.equal(requests.length, 1);
+  t.equal(requests[0].method, 'POST');
+  t.equal(requests[0].url, '/goodbye');
+  t.equal(requests[0].body, 'bye');
+});
+```
+
+The loop waits for the request. If the request never comes, the test runs past its `timeout`,
+`t.signal` aborts the read, and the loop ends.
+
+- The recorder sees only what is sent under `/--record/`, so let the code under test take the
+  address as a parameter or a setting.
+- When the test can read the answer, use the `echo` plugin instead.
+- Register a service worker from an `.html` test file. A `.js` test file runs in a frame with no
+  address of its own, and Playwright's WebKit refuses to register a service worker there.
+
 ## Dynamic registration
 
 The `/--plugins` endpoint manages the registry at runtime:
