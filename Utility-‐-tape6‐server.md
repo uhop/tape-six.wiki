@@ -274,8 +274,8 @@ The web application supports the following query parameters:
 - `par` &mdash; the parameters to pass to the test harness. See
   [TAPE6_PAR](./Utility-‐-tape6#tape6_par) for details. Defaults to `1`.
 - `q` &mdash; an entry of the [list of files](./Set-up-tests#lists-of-files) to run, such as a file,
-  a pattern, or a [named group](./Set-up-tests#named-groups). It can be specified multiple times. If
-  not specified, the configured tests will run.
+  a pattern, or a [named group](./Set-up-tests#named-groups) _(since 1.19.0)_. It can be specified
+  multiple times. If not specified, the configured tests will run.
 
 The web application is served when accessing the root via a redirect.
 

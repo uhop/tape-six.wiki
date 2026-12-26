@@ -87,7 +87,7 @@ The options can be one of the following:
 - `--par N`, `-p N` &mdash; sets the number of parallel tests to run. See [TAPE6_PAR](#tape6_par)
   below for details.
 - `--filter TEXT` &mdash; runs only the tests whose names contain the text. See
-  [TAPE6_FILTER](#tape6_filter) below for details. _(Since the next release)_
+  [TAPE6_FILTER](#tape6_filter) below for details. _(Since 1.19.0)_
 - `--info` &mdash; prints the current configuration (runtime, reporter, flags, parallelism, resolved
   files) and exits without running tests.
 - `--self` &mdash; prints its path to `stdout` and quits. It is used for scripting to avoid some
@@ -166,7 +166,7 @@ TAPE6_PAR=2 tape6
 
 ### `TAPE6_FILTER`
 
-_(Since the next release)_
+_(Since 1.19.0)_
 
 `TAPE6_FILTER` is a text that picks tests by name, so you can run one test of a slow file without
 editing the file. The default is empty: all tests run.

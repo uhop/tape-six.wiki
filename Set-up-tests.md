@@ -77,9 +77,9 @@ sections. The pattern resolution rules from the start of this page combine the r
 section with `cli` (for non-browser runners) and `tests` (for everyone), so a Node-only test is
 invisible to Bun and Deno.
 
-Example: `node:test` mock (`mock.fn`, `mock.method`, `mock.timers`) is fully implemented in Node,
-partially in Deno (no timers), and not at all in Bun. Pinning the test file to the `node` section
-keeps the rest of the suite green on Bun and Deno:
+Example: `node:test` mock (`mock.fn`, `mock.method`, `mock.timers`) works in Node, and in recent
+versions of Bun and Deno; earlier ones lacked parts of it. Pinning the test file to the `node`
+section keeps the rest of the suite green on any version of Bun and Deno:
 
 ```jsonc
 {
@@ -116,7 +116,7 @@ Example of `tape6` section of `package.json` with tests for different environmen
 
 ### Named groups
 
-_(Since the next release)_
+_(Since 1.19.0)_
 
 A group is an entry of the configuration that holds a pattern or a list of patterns. Pick any name
 for it that isn't one of the sections described earlier:
@@ -161,7 +161,7 @@ entries:
 | `@dom`               | The files of a [group](#named-groups).                                    |
 | `!` before any entry | Removes the files of that entry from what the list has so far.            |
 
-_(Since the next release)_ Folders, groups, and the following rules:
+_(Since 1.19.0)_ Folders, groups, and the following rules:
 
 - The runtime finds the files of a pattern. Patterns can use `*`, `**` for any depth of folders,
   `?`, `[ab]`, and `{a,b}`. They don't match a name that starts with a dot, and they skip

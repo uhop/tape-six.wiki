@@ -1,5 +1,49 @@
 # The current version: 1.x
 
+- 1.19.0 _**Some runs that passed before now fail, each for a problem that 1.18.1 hid.** A test that
+  runs past its `timeout` fails with `Timed out after <n>ms`, and the run goes on without waiting
+  for it; it used to pass with a `TIMED OUT` comment. A test file that doesn't exist, named on the
+  command line or in the configuration, fails the run before its first test; it used to be skipped.
+  `tape6-proc` fails a file with no tests, as `tape6` and `tape6-seq` do. A file that can't load
+  fails at once in the browser runners and the web application. **Changed defaults.** Every runner
+  gives a file 30 s to start its first test and fails it at that limit: `TAPE6_WORKER_START_TIMEOUT`
+  was 5 s, and only `tape6` and `tape6-seq` used it. A file that loads and registers no test still
+  fails after 5 s. `TAPE6_WORKER_TIMEOUT` counts from the file's first report, so loading no longer
+  uses it up. **File patterns need Node 22, Bun 1.2.2, or Deno 2.4.** The runtime's own `glob`
+  replaces tape-six's matcher, so a pattern can also use `?`, `[ab]`, and `{a,b}`, and `**` no
+  longer enters `node_modules` or a folder that starts with a dot. Files named in full still work on
+  older versions of Bun and Deno. Node before 22.17, and Node 24.0, print a warning that `glob` is
+  experimental. See [Lists of files](./Set-up-tests#lists-of-files). **New: named test groups.** Any
+  other list in the `tape6` section is a group: `npx tape6 '@dom' tests/test-a.js` runs the group
+  `dom` and one more file, and `'!@dom'` runs the configured tests without the group. A folder in a
+  list on the command line stands for the configured tests in it. **New: a filter by test name.**
+  `npx tape6 --filter 'last line'` runs the top-level tests whose names contain the text, and
+  `TAPE6_FILTER` does the same for a file that you run directly. The report says how many tests
+  matched, and a run with no match fails. **Bug fixes: a run ends, and reports everything.** A file
+  stuck before its first test no longer holds up `tape6-seq`, `tape6-proc`, or a browser run.
+  `tape6-proc` sends `SIGKILL` to a stuck file that ignores `SIGTERM`. A browser run ends when a
+  page or the runner itself breaks, and a failed run in Firefox no longer hangs under `--flags FO`.
+  An assert in a callback after a fail-once stop no longer crashes its worker. **Bug fix: an error
+  in a hook costs only its own tests.** The report names the hook, and the rest of the run goes on;
+  the file's remaining tests used to be lost. See
+  [When a hook throws](./Before-and-after-hooks#when-a-hook-throws). **Bug fix: a test that the run
+  stops is not a failure.** When one file failed under fail-once, a test in another file that passes
+  `t.signal` on was reported as failed too, with an `AbortError`. **Bug fix: a test's fakes no
+  longer reach tape-six's own timers.** A test that fakes `setTimeout` or `requestIdleCallback`
+  keeps its `timeout`, and can't hang the run; on Deno, `mock.timers` still stops them.
+  **Improvements.** An assert that a test makes after its end is labeled
+  `LATE (from "<test name>")`. A run in which no file matches names the patterns it tried. A direct
+  run under the TAP reporter honors fail-once, and `tape6-seq` stops a test at its next assert.
+  `--start-server` always starts a server for its own run, on a free port when the usual one is
+  taken. **Compatibility:** the separate `tape-six-proc` 1.3.1 still runs against this release, but
+  when a named file doesn't exist it prints the error, runs nothing, and exits 0. Use tape-six's own
+  `tape6-proc` instead. **Docs:** how to
+  [record what a page sends](./Utility-‐-tape6‐server#recording-requests), when to use a fake, which
+  matchers fit a thrown value, and how Node's compile cache shortens a large suite; the
+  `write-tests` skill says what makes a test worth keeping. **Internal:** `resolvePatterns()` takes
+  a runtime's name and throws a `FileListError`, `src/utils/find-files.js` replaces `listing.js`,
+  `EventServer` holds the start limit (`startTimeout`) and the report of a file that didn't load,
+  one module holds the body of every worker, and the design documents left the repository._
 - 1.18.1 _**Bug fix: `TAPE6_WORKER_TIMEOUT` fails the file that reaches it, once, and only that
   file.** A worker that stopped on its own at its deadline (its test honored `t.signal`, or the
   deadline landed before the test started) reported no failure, so the run exited 1 while its report
